@@ -3,9 +3,9 @@ import siteConfig from "../config/siteConfig.js";
 
 const NAV = [
   { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
   { href: "#building", label: "Building" },
-  { href: "#projects", label: "Work" },
+  { href: "#experience", label: "Experience" },
+  { href: "#credentials", label: "Proof" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -28,13 +28,17 @@ export default function Header({ mobileOpen, setMobileOpen }) {
             : "border border-transparent bg-transparent shadow-none"
         }`}
       >
-        <a href="#hero" className="font-display text-[1.7rem] leading-none tracking-[-0.02em] text-forest">
+        <a
+          href="#hero"
+          className="font-display text-[1.7rem] leading-none tracking-[-0.03em] text-forest focus-ring"
+          aria-label="Zaid Khan — back to top"
+        >
           ZK
         </a>
 
         <nav className="nav-pill" aria-label="Primary">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} data-nav className="nav-link">
+            <a key={item.href} href={item.href} data-nav className="nav-link focus-ring">
               {item.label}
             </a>
           ))}
@@ -43,25 +47,25 @@ export default function Header({ mobileOpen, setMobileOpen }) {
         <div className="hidden items-center gap-2 lg:flex">
           <a
             href={siteConfig.resumeUrl}
-            className="btn btn-ghost track-cta"
+            className="btn btn-ghost track-cta focus-ring"
             data-track="Resume Header"
             download={siteConfig.resumeDownloadName}
           >
             Resume
           </a>
-          <a href="#contact" className="btn btn-green track-cta" data-track="Contact Header">
+          <a href="#contact" className="btn btn-green track-cta focus-ring" data-track="Contact Header">
             Contact
           </a>
         </div>
 
         <button
           type="button"
-          className="grid h-10 w-10 place-items-center rounded-full border border-forest/25 text-forest lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full border border-forest/25 text-forest focus-ring lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(!mobileOpen)}
         >
-          <span className="relative block h-3.5 w-5">
+          <span className="relative block h-3.5 w-5" aria-hidden="true">
             <span
               className={`absolute left-0 block h-px w-5 bg-current transition-all duration-200 ease-[cubic-bezier(0.65,0,0.35,1)] ${
                 mobileOpen ? "top-1.5 rotate-[38deg]" : "top-0.5 rotate-0"
