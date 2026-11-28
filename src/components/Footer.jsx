@@ -21,7 +21,8 @@ export default function Footer() {
               href={siteConfig.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-green"
+              className="inline-flex min-h-11 items-center hover:text-green focus-ring"
+              aria-label="LinkedIn profile"
             >
               LinkedIn
             </a>
@@ -29,13 +30,14 @@ export default function Footer() {
               href={siteConfig.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-green"
+              className="inline-flex min-h-11 items-center hover:text-green focus-ring"
+              aria-label="GitHub profile"
             >
               GitHub
             </a>
             <a
               href={siteConfig.resumeUrl}
-              className="hover:text-green track-cta"
+              className="inline-flex min-h-11 items-center hover:text-green track-cta focus-ring"
               data-track="Resume Footer"
               download={siteConfig.resumeDownloadName}
             >
