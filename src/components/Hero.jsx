@@ -77,7 +77,7 @@ export default function Hero() {
             <div className="hero-meta grid grid-cols-3 gap-3 border-t border-cream/15 pt-4 md:border-t-0 md:pt-0 md:text-right">
               {[
                 ["4.0", "GPA"],
-                ["47%", "Wait ↓"],
+                ["47%", "Wait ↓ CVS (manager-tracked)"],
                 ["CPhT", "Licensed"],
               ].map(([v, l]) => (
                 <div key={l}>
