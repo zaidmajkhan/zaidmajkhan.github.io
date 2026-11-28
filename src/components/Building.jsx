@@ -6,6 +6,7 @@ const SceneCanvas = lazy(() => import("./SceneCanvas.jsx"));
 const TAG_CLASS = {
   Shipped: "chip chip--shipped",
   Built: "chip chip--shipped",
+  Complete: "chip chip--shipped",
   Live: "chip chip--live",
   Active: "chip chip--live",
   Deploying: "chip chip--deploying",
@@ -38,8 +39,8 @@ const PROJECTS = [
   {
     num: "04",
     title: "PharmaSense",
-    tag: "Built",
-    body: "Mobile app for drug reference and over-the-counter guidance, built on the Claude API. Informed by my work as a certified pharmacy technician. A reference tool, not medical advice.",
+    tag: "Complete",
+    body: "Drug reference and OTC guidance app with label scan, local drug cache, Claude-powered Ask AI, flashcards, and sodium and blood pressure flags. Claude calls run through a server proxy. A reference tool, not medical advice.",
     href: "https://github.com/zaidmajkhan/PharmaSense",
   },
   {
