@@ -33,7 +33,7 @@ const CREDS = [
 
 const STATS = [
   { val: "4.0", label: "GPA", count: "4", decimals: "1" },
-  { val: "47%*", label: "Wait ↓ at CVS", count: null },
+  { val: "47%", label: "Wait ↓ CVS", count: "47", suffix: "%" },
   { val: "Winner", label: "Resume Ch.", count: null },
   { val: "CPhT", label: "Licensed", count: null },
 ];
@@ -68,9 +68,6 @@ export default function Credentials() {
             </div>
           ))}
         </div>
-        <p className="reveal mt-3 text-center text-[0.68rem] text-mute md:text-left">
-          *per my manager&apos;s tracking
-        </p>
 
         <ul className="cred-grid stagger-children mt-10 border-t border-forest/12 pt-2">
           {CREDS.map((c) => (
