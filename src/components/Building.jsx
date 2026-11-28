@@ -8,6 +8,7 @@ const TAG_CLASS = {
   Live: "chip chip--live",
   Active: "chip chip--live",
   Deploying: "chip chip--deploying",
+  "In progress": "chip chip--deploying",
   Planned: "chip chip--planned",
 };
 
@@ -30,8 +31,22 @@ const PROJECTS = [
     num: "03",
     title: "CVS Pharmacy Workflow",
     tag: "Live",
-    body: "High-volume RxConnect ops for 200+ patients daily. Peak-hour sequencing rewrite drove a 47% wait-time cut — measured from floor data.",
+    body: "High-volume RxConnect ops for 200+ patients daily. Peak-hour sequencing rewrite drove a 47% wait-time cut — per my manager's tracking.",
     href: "#experience",
+  },
+  {
+    num: "04",
+    title: "PharmaSense",
+    tag: "Shipped",
+    body: "Mobile app for drug reference and over-the-counter guidance, built on the Claude API. Informed by my work as a certified pharmacy technician. A reference tool, not medical advice.",
+    href: "https://github.com/zaidmajkhan/PharmaSense",
+  },
+  {
+    num: "05",
+    title: "Supply Chain Ops Copilot",
+    tag: "In progress",
+    body: "Python LLM agent that answers operations questions over a SQL database and supports demand forecasting and optimization. In progress.",
+    href: "https://github.com/zaidmajkhan/supply-chain-copilot",
   },
 ];
 
@@ -64,36 +79,41 @@ export default function Building() {
           </div>
 
           <div className="stagger-children mt-8 grid border-y border-forest/12 md:grid-cols-3">
-            {PROJECTS.map((p, i) => (
-              <article
-                key={p.num}
-                className={`depth-card flex min-h-[14rem] flex-col justify-between p-5 transition-colors duration-500 hover:bg-forest/[0.03] ${
-                  i < 2 ? "md:border-r md:border-forest/12" : ""
-                } border-b border-forest/12 last:border-b-0 md:border-b-0`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-3xl text-forest">{p.num}</span>
-                  <span className={TAG_CLASS[p.tag] || "chip"}>{p.tag}</span>
-                </div>
-                <div className="mt-8">
-                  <h3 className="font-display text-xl leading-snug tracking-[-0.02em] text-forest">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-mute">{p.body}</p>
-                  {p.href ? (
-                    <a
-                      href={p.href}
-                      {...(p.href.startsWith("http")
-                        ? { target: "_blank", rel: "noreferrer" }
-                        : {})}
-                      className="mt-4 inline-block text-xs font-extrabold tracking-[0.12em] text-green uppercase transition-opacity hover:opacity-70"
-                    >
-                      Open ↗
-                    </a>
-                  ) : null}
-                </div>
-              </article>
-            ))}
+            {PROJECTS.map((p, i) => {
+              const isLastRowStart = i >= PROJECTS.length - ((PROJECTS.length % 3) || 3);
+              return (
+                <article
+                  key={p.num}
+                  className={`depth-card flex min-h-[14rem] flex-col justify-between p-5 transition-colors duration-500 hover:bg-forest/[0.03] ${
+                    i % 3 !== 2 ? "md:border-r md:border-forest/12" : ""
+                  } border-b border-forest/12 last:border-b-0 ${
+                    isLastRowStart ? "md:border-b-0" : "md:border-b md:border-forest/12"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-3xl text-forest">{p.num}</span>
+                    <span className={TAG_CLASS[p.tag] || "chip"}>{p.tag}</span>
+                  </div>
+                  <div className="mt-8">
+                    <h3 className="font-display text-xl leading-snug tracking-[-0.02em] text-forest">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-mute">{p.body}</p>
+                    {p.href ? (
+                      <a
+                        href={p.href}
+                        {...(p.href.startsWith("http")
+                          ? { target: "_blank", rel: "noreferrer" }
+                          : {})}
+                        className="mt-4 inline-block text-xs font-extrabold tracking-[0.12em] text-green uppercase transition-opacity hover:opacity-70"
+                      >
+                        Open ↗
+                      </a>
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           <div className="reveal mt-7">

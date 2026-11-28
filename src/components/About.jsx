@@ -1,5 +1,5 @@
 const CURRENTLY = [
-  ["Studying", "ISEN @ Texas A&M", "4.0 GPA · May 2029"],
+  ["Studying", "ISEN @ Texas A&M", "4.0 GPA · Dec 2028"],
   [
     "Researching",
     "ACE Lab + HFCS Lab",
@@ -10,7 +10,11 @@ const CURRENTLY = [
     "AI Lead Follow-Up Agent",
     "Python, Claude API, Gmail API · GitHub Actions CI/CD",
   ],
-  ["Working", "CPhT · CVS Health", "200+ patients/day · 47% wait reduction"],
+  [
+    "Working",
+    "CPhT · CVS Health",
+    "200+ patients/day · 47% wait reduction per my manager's tracking",
+  ],
   [
     "Also",
     "Handshake AI · Project Lighthouse",
