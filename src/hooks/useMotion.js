@@ -31,8 +31,8 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
     if (!reduced) {
       try {
         lenis = new Lenis({
-          duration: 1.45,
-          easing: (t) => 1 - Math.pow(1 - t, 4),
+          duration: 1.7,
+          easing: (t) => 1 - Math.pow(1 - t, 5),
           smoothWheel: true,
           touchMultiplier: 1,
           // Sync to display refresh without stacking extra work inside Lenis
@@ -91,12 +91,12 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       });
 
       heroTl
-        .to(".hero-canvas", { opacity: 0.85, scale: 1, duration: 1.15 }, 0)
-        .to(heroBits, { opacity: 1, y: 0, duration: 0.85, stagger: 0.1 }, 0.1)
-        .to(heroLines, { opacity: 1, y: 0, scale: 1, duration: 1.05, stagger: 0.14 }, 0.16)
-        .to(heroBtns, { opacity: 1, y: 0, duration: 0.75, stagger: 0.1 }, 0.42);
+        .to(".hero-canvas", { opacity: 0.85, scale: 1, duration: 1.4 }, 0)
+        .to(heroBits, { opacity: 1, y: 0, duration: 1.05, stagger: 0.12 }, 0.12)
+        .to(heroLines, { opacity: 1, y: 0, scale: 1, duration: 1.25, stagger: 0.16 }, 0.2)
+        .to(heroBtns, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.5);
 
-      const heroFailsafe = window.setTimeout(showHero, 2800);
+      const heroFailsafe = window.setTimeout(showHero, 3400);
       cleanups.push(() => clearTimeout(heroFailsafe));
     } else {
       showHero();
@@ -109,7 +109,7 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       if (!target) return;
       e.preventDefault();
       const top = target.getBoundingClientRect().top + window.scrollY - 72;
-      if (lenis) lenis.scrollTo(top, { duration: 1.35 });
+      if (lenis) lenis.scrollTo(top, { duration: 1.55 });
       else window.scrollTo({ top, behavior: "smooth" });
     };
     const anchors = document.querySelectorAll('a[href^="#"]');
