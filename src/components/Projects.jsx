@@ -31,7 +31,7 @@ const ROWS = [
     title: "CVS Pharmacy Workflow",
     cat: "Process",
     year: "2025",
-    flag: "47% ↓",
+    flag: "47% ↓ mgr",
     href: "#experience",
   },
   {
@@ -50,7 +50,32 @@ const ROWS = [
     flag: "Top 6%",
     href: "#credentials",
   },
+  {
+    num: "07",
+    title: "PharmaSense",
+    cat: "Mobile · Claude API",
+    year: "2026",
+    flag: "Shipped",
+    href: "https://github.com/zaidmajkhan/PharmaSense",
+    external: true,
+  },
+  {
+    num: "08",
+    title: "Supply Chain Ops Copilot",
+    cat: "Python · SQL · LLM agent",
+    year: "2026",
+    flag: "In progress",
+    href: "https://github.com/zaidmajkhan/supply-chain-copilot",
+    external: true,
+  },
 ];
+
+function flagClass(flag) {
+  if (flag === "Done" || flag === "Shipped") return "chip chip--shipped";
+  if (flag === "Live" || flag === "Active") return "chip chip--live";
+  if (flag === "Soon" || flag === "In progress") return "chip chip--deploying";
+  return "chip";
+}
 
 export default function Projects() {
   return (
@@ -80,19 +105,7 @@ export default function Projects() {
               </span>
               <span className="hidden text-sm text-mute md:block">{row.cat}</span>
               <span className="hidden text-sm text-mute md:block">{row.year}</span>
-              <span
-                className={
-                  row.flag === "Done"
-                    ? "chip chip--shipped"
-                    : row.flag === "Live" || row.flag === "Active"
-                      ? "chip chip--live"
-                      : row.flag === "Soon"
-                        ? "chip chip--deploying"
-                        : "chip"
-                }
-              >
-                {row.flag}
-              </span>
+              <span className={flagClass(row.flag)}>{row.flag}</span>
             </a>
           ))}
         </div>
