@@ -33,7 +33,7 @@ const PROJECTS = [
     title: "CVS Pharmacy Workflow",
     tag: "Live",
     tags: ["Process"],
-    body: "High-volume RxConnect ops for 200+ patients daily. Peak-hour sequencing rewrite drove a 47% wait-time cut — per my manager's tracking.",
+    body: "High-volume RxConnect ops for 200+ patients daily. Peak-hour sequencing rewrite drove a 47% wait-time cut.",
     href: "#experience",
   },
   {
