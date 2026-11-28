@@ -44,7 +44,7 @@ export default function Credentials() {
           <div className="grid border-b border-forest/12 md:grid-cols-4">
             {[
               { val: "4.0", label: "GPA", count: "4", decimals: "1" },
-              { val: "47%", label: "Wait ↓ CVS", count: "47", suffix: "%" },
+              { val: "47%", label: "Wait ↓ CVS (manager-tracked)", count: "47", suffix: "%" },
               { val: "Winner", label: "Resume Ch.", count: null },
               { val: "CPhT", label: "Licensed", count: null },
             ].map((s, i) => (
