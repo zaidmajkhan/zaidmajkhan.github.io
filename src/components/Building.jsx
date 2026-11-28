@@ -1,7 +1,4 @@
-import { lazy, Suspense } from "react";
 import siteConfig from "../config/siteConfig.js";
-
-const SceneCanvas = lazy(() => import("./SceneCanvas.jsx"));
 
 const TAG_CLASS = {
   Shipped: "chip chip--shipped",
@@ -19,6 +16,7 @@ const PROJECTS = [
     num: "01",
     title: "AI Lead Follow-Up Agent",
     tag: "Shipped",
+    tags: ["Python", "Claude", "Gmail"],
     body: "Autonomous outreach: JSON leads → Claude-personalized campaigns → Gmail OAuth. Dry-run mode, sent-tracking dedup, rate limiting, structured errors, GitHub Actions CI/CD.",
     href: "https://github.com/zaidmajkhan/lead-followup-agent",
   },
@@ -26,6 +24,7 @@ const PROJECTS = [
     num: "02",
     title: "ACE Lab + HFCS Lab",
     tag: "Active",
+    tags: ["Human-centered design"],
     body: "Parent/caregiver interviews for a coaching app (CITI/IRB). Multi-year plan with Dr. Ferris on haptic teleoperation for remote medical exam.",
     href: "#experience",
   },
@@ -33,6 +32,7 @@ const PROJECTS = [
     num: "03",
     title: "CVS Pharmacy Workflow",
     tag: "Live",
+    tags: ["Process"],
     body: "High-volume RxConnect ops for 200+ patients daily. Peak-hour sequencing rewrite drove a 47% wait-time cut — per my manager's tracking.",
     href: "#experience",
   },
@@ -40,6 +40,7 @@ const PROJECTS = [
     num: "04",
     title: "PharmaSense",
     tag: "Complete",
+    tags: ["Mobile", "Claude API"],
     body: "Drug reference and OTC guidance app with label scan, local drug cache, Claude-powered Ask AI, flashcards, and sodium and blood pressure flags. Claude calls run through a server proxy. A reference tool, not medical advice.",
     href: "https://github.com/zaidmajkhan/PharmaSense",
   },
@@ -47,6 +48,7 @@ const PROJECTS = [
     num: "05",
     title: "Supply Chain Ops Copilot",
     tag: "In progress",
+    tags: ["Python", "SQL", "LLM agent"],
     body: "Python LLM agent that answers operations questions over a SQL database and supports demand forecasting and optimization. In progress.",
     href: "https://github.com/zaidmajkhan/supply-chain-copilot",
   },
@@ -56,79 +58,62 @@ export default function Building() {
   return (
     <section id="building" className="section scroll-mt-24">
       <div className="wrap">
-        <div className="surface mx-auto overflow-hidden p-5 md:p-8 lg:p-10">
-          <div className="grid items-end gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <p className="eyebrow reveal text-green">03 — Building</p>
-              <h2 className="pin-title display-lg mt-3 text-forest">
-                Projects, labs, pharmacy floor.
-              </h2>
-              <p className="body reveal mt-4 max-w-lg text-mute">
-                A shipped Python agent, human-centered lab research, and process work under real
-                patient load — same toolkit.
-              </p>
-            </div>
-            <div className="reveal relative hidden h-48 overflow-hidden rounded-xl bg-forest lg:block">
-              <Suspense fallback={null}>
-                <SceneCanvas
-                  variant="rocket"
-                  tone="forest"
-                  compact
-                  className="absolute inset-0 h-full w-full opacity-90"
-                />
-              </Suspense>
-            </div>
-          </div>
+        <div className="mb-8 max-w-2xl">
+          <p className="eyebrow reveal text-green">02 — Building</p>
+          <h2 className="pin-title display-lg mt-3 text-forest">
+            Projects, labs, pharmacy floor.
+          </h2>
+          <p className="body reveal mt-4 max-w-lg text-mute">
+            A shipped Python agent, human-centered lab research, and process work under real
+            patient load — same toolkit.
+          </p>
+        </div>
 
-          <div className="stagger-children mt-8 grid border-y border-forest/12 md:grid-cols-3">
-            {PROJECTS.map((p, i) => {
-              const isLastRowStart = i >= PROJECTS.length - ((PROJECTS.length % 3) || 3);
-              return (
-                <article
-                  key={p.num}
-                  className={`depth-card flex min-h-[14rem] flex-col justify-between p-5 transition-colors duration-500 hover:bg-forest/[0.03] ${
-                    i % 3 !== 2 ? "md:border-r md:border-forest/12" : ""
-                  } border-b border-forest/12 last:border-b-0 ${
-                    isLastRowStart ? "md:border-b-0" : "md:border-b md:border-forest/12"
-                  }`}
+        <div className="stagger-children grid gap-4 sm:gap-5 md:grid-cols-2">
+          {PROJECTS.map((p) => (
+            <article key={p.num} className="project-card depth-card surface flex flex-col p-5 md:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-display text-2xl tracking-[-0.03em] text-forest/35 md:text-3xl">
+                  {p.num}
+                </span>
+                <span className={TAG_CLASS[p.tag] || "chip"}>{p.tag}</span>
+              </div>
+              <h3 className="mt-6 font-display text-xl leading-snug tracking-[-0.03em] text-forest md:text-[1.45rem]">
+                {p.title}
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-[1.6] text-mute">{p.body}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {p.tags.map((tag) => (
+                  <span key={tag} className="project-tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              {p.href ? (
+                <a
+                  href={p.href}
+                  {...(p.href.startsWith("http")
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
+                  className="project-open mt-5 inline-flex min-h-11 items-center text-xs font-extrabold tracking-[0.12em] text-green uppercase"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-3xl text-forest">{p.num}</span>
-                    <span className={TAG_CLASS[p.tag] || "chip"}>{p.tag}</span>
-                  </div>
-                  <div className="mt-8">
-                    <h3 className="font-display text-xl leading-snug tracking-[-0.02em] text-forest">
-                      {p.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-mute">{p.body}</p>
-                    {p.href ? (
-                      <a
-                        href={p.href}
-                        {...(p.href.startsWith("http")
-                          ? { target: "_blank", rel: "noreferrer" }
-                          : {})}
-                        className="mt-4 inline-block text-xs font-extrabold tracking-[0.12em] text-green uppercase transition-opacity hover:opacity-70"
-                      >
-                        Open ↗
-                      </a>
-                    ) : null}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                  Open ↗
+                </a>
+              ) : null}
+            </article>
+          ))}
+        </div>
 
-          <div className="reveal mt-7">
-            <a
-              href={siteConfig.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-green track-cta"
-              data-track="GitHub Building"
-            >
-              View GitHub
-            </a>
-          </div>
+        <div className="reveal mt-8">
+          <a
+            href={siteConfig.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-green track-cta"
+            data-track="GitHub Building"
+          >
+            View GitHub
+          </a>
         </div>
       </div>
     </section>

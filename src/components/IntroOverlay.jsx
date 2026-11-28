@@ -8,12 +8,11 @@ const INTERESTS = [
 ];
 
 /**
- * Loading intro — rocket launch 3D + ZK + progress.
+ * Loading intro — capped at 1s total. Skipped instantly under reduced motion.
  */
 export default function IntroOverlay({ active, onPrepare, onDone }) {
   const countRef = useRef(null);
   const barRef = useRef(null);
-  const canvasRef = useRef(null);
   const preparedRef = useRef(false);
   const onPrepareRef = useRef(onPrepare);
   const onDoneRef = useRef(onDone);
@@ -26,22 +25,18 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.classList.remove("intro-seen", "intro-leaving");
 
-    let disposeScene = () => {};
-    let cancelled = false;
-
-    if (!reduced) {
-      (async () => {
-        try {
-          const { initIntroScene } = await import("../lib/scene3d.js");
-          if (cancelled || !canvasRef.current) return;
-          disposeScene = initIntroScene(canvasRef.current) || (() => {});
-        } catch {
-          disposeScene = () => {};
-        }
-      })();
+    if (reduced) {
+      if (!preparedRef.current) {
+        preparedRef.current = true;
+        onPrepareRef.current?.();
+      }
+      document.documentElement.classList.add("intro-seen");
+      onDoneRef.current?.();
+      return undefined;
     }
 
-    const duration = reduced ? 1.2 : 2.05;
+    const duration = 0.72;
+    const leaveMs = 220;
     const obj = { v: 0 };
     const tween = gsap.to(obj, {
       v: 100,
@@ -54,36 +49,33 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
       },
     });
 
-    const chipsTl = gsap.timeline();
-    if (!reduced) {
-      chipsTl
-        .fromTo(
-          ".intro-chip",
-          { opacity: 0, y: 14, scale: 0.96 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.48,
-            stagger: 0.08,
-            delay: 0.12,
-            ease: "power3.out",
-          },
-        )
-        .to(
-          ".intro-chip",
-          { opacity: 0, y: -10, duration: 0.32, stagger: 0.04, ease: "power2.in" },
-          duration * 0.62,
-        );
-    }
+    const chipsTl = gsap
+      .timeline()
+      .fromTo(
+        ".intro-chip",
+        { opacity: 0, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.28,
+          stagger: 0.05,
+          delay: 0.04,
+          ease: "power3.out",
+        },
+      )
+      .to(
+        ".intro-chip",
+        { opacity: 0, y: -6, duration: 0.18, stagger: 0.03, ease: "power2.in" },
+        duration * 0.55,
+      );
 
-    const leaveAt = Math.round(duration * 1000) + 50;
+    const leaveAt = Math.round(duration * 1000);
     const prepare = window.setTimeout(() => {
       if (!preparedRef.current) {
         preparedRef.current = true;
         onPrepareRef.current?.();
       }
-    }, Math.max(400, leaveAt - 250));
+    }, Math.max(200, leaveAt - 180));
 
     const done = window.setTimeout(() => {
       document.documentElement.classList.add("intro-leaving");
@@ -91,16 +83,14 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
         document.documentElement.classList.add("intro-seen");
         document.documentElement.classList.remove("intro-leaving");
         onDoneRef.current?.();
-      }, 550);
+      }, leaveMs);
     }, leaveAt);
 
     return () => {
-      cancelled = true;
       tween.kill();
       chipsTl.kill();
       clearTimeout(prepare);
       clearTimeout(done);
-      disposeScene();
     };
   }, [active]);
 
@@ -108,8 +98,6 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
 
   return (
     <div className="intro-overlay" id="introOverlay" aria-hidden="true">
-      <div ref={canvasRef} className="intro-canvas" />
-
       <div className="intro-chips" aria-hidden="true">
         {INTERESTS.map((item) => (
           <div key={item.key} className={`intro-chip intro-chip--${item.key}`}>
