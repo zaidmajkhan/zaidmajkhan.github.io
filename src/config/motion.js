@@ -1,7 +1,7 @@
 /** Shared motion tokens — keep site-wide animation consistent. */
-export const EASE_ENTER = "cubic-bezier(0.16, 1, 0.3, 1)";
-export const EASE_HOVER = "cubic-bezier(0.65, 0, 0.35, 1)";
-export const DURATION_MAJOR_MS = 300;
-export const DURATION_MICRO_MS = 200;
-export const REVEAL_RISE_PX = 10;
-export const REVEAL_STAGGER_MS = 60;
+export const EASE_ENTER = "cubic-bezier(0.22, 1, 0.36, 1)";
+export const EASE_HOVER = "cubic-bezier(0.33, 1, 0.68, 1)";
+export const DURATION_MAJOR_MS = 650;
+export const DURATION_MICRO_MS = 320;
+export const REVEAL_RISE_PX = 14;
+export const REVEAL_STAGGER_MS = 95;
