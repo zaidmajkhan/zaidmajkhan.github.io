@@ -8,7 +8,7 @@ const INTERESTS = [
 ];
 
 /**
- * Loading intro — capped at 1s total. Skipped instantly under reduced motion.
+ * Loading intro — slower paced. Instant under reduced motion.
  */
 export default function IntroOverlay({ active, onPrepare, onDone }) {
   const countRef = useRef(null);
@@ -35,8 +35,8 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
       return undefined;
     }
 
-    const duration = 0.72;
-    const leaveMs = 220;
+    const duration = 2.1;
+    const leaveMs = 480;
     const obj = { v: 0 };
     const tween = gsap.to(obj, {
       v: 100,
@@ -53,20 +53,20 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
       .timeline()
       .fromTo(
         ".intro-chip",
-        { opacity: 0, y: 10 },
+        { opacity: 0, y: 14 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.28,
-          stagger: 0.05,
-          delay: 0.04,
+          duration: 0.55,
+          stagger: 0.1,
+          delay: 0.12,
           ease: "power3.out",
         },
       )
       .to(
         ".intro-chip",
-        { opacity: 0, y: -6, duration: 0.18, stagger: 0.03, ease: "power2.in" },
-        duration * 0.55,
+        { opacity: 0, y: -8, duration: 0.4, stagger: 0.06, ease: "power2.in" },
+        duration * 0.62,
       );
 
     const leaveAt = Math.round(duration * 1000);
@@ -75,7 +75,7 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
         preparedRef.current = true;
         onPrepareRef.current?.();
       }
-    }, Math.max(200, leaveAt - 180));
+    }, Math.max(400, leaveAt - 320));
 
     const done = window.setTimeout(() => {
       document.documentElement.classList.add("intro-leaving");

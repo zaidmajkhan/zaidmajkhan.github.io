@@ -20,11 +20,11 @@
   --color-void: #f7e9dc;
   --font-display: "Newsreader", "Instrument Serif", Georgia, serif;
   --font-sans: "Figtree", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-hover: cubic-bezier(0.33, 1, 0.68, 1);
-  --duration-major: 0.65s;
-  --duration-micro: 0.32s;
-  --reveal-rise: 14px;
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-hover: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-major: 0.85s;
+  --duration-micro: 0.42s;
+  --reveal-rise: 16px;
 }
 
 @layer base {
@@ -449,7 +449,7 @@
     display: none;
   }
   html.intro-leaving .intro-overlay {
-    animation: intro-up 0.22s var(--ease-enter) forwards;
+    animation: intro-up 0.48s var(--ease-enter) forwards;
   }
   .intro-canvas {
     position: absolute;
@@ -473,7 +473,7 @@
     line-height: 1;
     letter-spacing: -0.03em;
     opacity: 0;
-    animation: intro-mark-in 0.5s var(--ease-enter) 0.06s forwards;
+    animation: intro-mark-in 0.85s var(--ease-enter) 0.1s forwards;
   }
   .intro-chips {
     position: absolute;
@@ -575,7 +575,7 @@
     text-transform: uppercase;
     color: var(--color-mute);
     opacity: 0;
-    animation: intro-fade 0.45s var(--ease-enter) 0.12s forwards;
+    animation: intro-fade 0.7s var(--ease-enter) 0.18s forwards;
   }
   .intro-count {
     display: flex;
@@ -585,7 +585,7 @@
     font-size: clamp(1.65rem, 3.2vw, 2.75rem);
     letter-spacing: -0.02em;
     opacity: 0;
-    animation: intro-fade 0.45s var(--ease-enter) 0.12s forwards;
+    animation: intro-fade 0.7s var(--ease-enter) 0.18s forwards;
   }
   .intro-count i {
     font-style: normal;
