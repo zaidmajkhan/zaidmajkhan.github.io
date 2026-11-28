@@ -55,7 +55,7 @@ const ROWS = [
     title: "PharmaSense",
     cat: "Mobile · Claude API",
     year: "2026",
-    flag: "Built",
+    flag: "Complete",
     href: "https://github.com/zaidmajkhan/PharmaSense",
     external: true,
   },
@@ -71,7 +71,8 @@ const ROWS = [
 ];
 
 function flagClass(flag) {
-  if (flag === "Done" || flag === "Shipped" || flag === "Built") return "chip chip--shipped";
+  if (flag === "Done" || flag === "Shipped" || flag === "Built" || flag === "Complete")
+    return "chip chip--shipped";
   if (flag === "Live" || flag === "Active") return "chip chip--live";
   if (flag === "Soon" || flag === "In progress") return "chip chip--deploying";
   return "chip";
