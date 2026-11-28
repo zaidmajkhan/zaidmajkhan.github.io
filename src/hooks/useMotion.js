@@ -6,7 +6,7 @@ import { REVEAL_STAGGER_MS } from "../config/motion.js";
 const REVEAL_SELECTOR =
   ".reveal, .pin-title, .rule-grow, .stagger-children > *, .stat-cell, #experience article, .scene-mount, .depth-card, .project-card, .cred-item, .timeline-item";
 
-const ENTER_EASE = "power1.out";
+const ENTER_EASE = "power3.out";
 
 /**
  * Unified motion: calm scroll reveals, restrained hero entrance, smooth Lenis.
@@ -31,8 +31,8 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
     if (!reduced) {
       try {
         lenis = new Lenis({
-          duration: 1.05,
-          easing: (t) => 1 - (1 - t) ** 3,
+          duration: 1.45,
+          easing: (t) => 1 - Math.pow(1 - t, 4),
           smoothWheel: true,
           touchMultiplier: 1,
           // Sync to display refresh without stacking extra work inside Lenis
@@ -76,13 +76,13 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
     };
 
     if (heroLines.length && waitedForIntro && !reduced) {
-      gsap.set(heroBits, { y: 14, opacity: 0 });
-      gsap.set(heroLines, { y: 22, opacity: 0, scale: 0.96 });
-      gsap.set(heroBtns, { y: 12, opacity: 0 });
-      gsap.set(".hero-canvas", { opacity: 0, scale: 0.92 });
+      gsap.set(heroBits, { y: 18, opacity: 0 });
+      gsap.set(heroLines, { y: 28, opacity: 0, scale: 0.97 });
+      gsap.set(heroBtns, { y: 16, opacity: 0 });
+      gsap.set(".hero-canvas", { opacity: 0, scale: 0.94 });
 
       heroTl = gsap.timeline({
-        delay: 0.18,
+        delay: 0.22,
         defaults: { ease: ENTER_EASE },
         onComplete: () => {
           gsap.set(heroTargets, { clearProps: "transform" });
@@ -91,12 +91,12 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       });
 
       heroTl
-        .to(".hero-canvas", { opacity: 0.85, scale: 1, duration: 0.85 }, 0)
-        .to(heroBits, { opacity: 1, y: 0, duration: 0.55, stagger: 0.07 }, 0.08)
-        .to(heroLines, { opacity: 1, y: 0, scale: 1, duration: 0.72, stagger: 0.1 }, 0.12)
-        .to(heroBtns, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07 }, 0.32);
+        .to(".hero-canvas", { opacity: 0.85, scale: 1, duration: 1.15 }, 0)
+        .to(heroBits, { opacity: 1, y: 0, duration: 0.85, stagger: 0.1 }, 0.1)
+        .to(heroLines, { opacity: 1, y: 0, scale: 1, duration: 1.05, stagger: 0.14 }, 0.16)
+        .to(heroBtns, { opacity: 1, y: 0, duration: 0.75, stagger: 0.1 }, 0.42);
 
-      const heroFailsafe = window.setTimeout(showHero, 1800);
+      const heroFailsafe = window.setTimeout(showHero, 2800);
       cleanups.push(() => clearTimeout(heroFailsafe));
     } else {
       showHero();
@@ -109,7 +109,7 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       if (!target) return;
       e.preventDefault();
       const top = target.getBoundingClientRect().top + window.scrollY - 72;
-      if (lenis) lenis.scrollTo(top, { duration: 0.9 });
+      if (lenis) lenis.scrollTo(top, { duration: 1.35 });
       else window.scrollTo({ top, behavior: "smooth" });
     };
     const anchors = document.querySelectorAll('a[href^="#"]');
