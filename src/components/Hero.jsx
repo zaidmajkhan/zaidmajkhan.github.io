@@ -124,7 +124,7 @@ export default function Hero() {
             <div className="hero-meta grid grid-cols-3 gap-2 border-t border-cream/15 pt-4 sm:gap-3 md:border-t-0 md:pt-0 md:text-right">
               {[
                 ["4.0", "GPA"],
-                ["47%", "Wait ↓ at CVS*"],
+                ["47%", "Wait ↓ CVS"],
                 ["CPhT", "Licensed"],
               ].map(([v, l]) => (
                 <div key={l}>
@@ -138,9 +138,6 @@ export default function Hero() {
               ))}
             </div>
           </div>
-          <p className="hero-footnote relative z-10 mt-3 text-[0.68rem] leading-relaxed text-cream/45 md:text-right">
-            *per my manager&apos;s tracking
-          </p>
         </div>
       </div>
     </section>
