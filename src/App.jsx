@@ -10,7 +10,7 @@ import Hero from "./components/Hero.jsx";
 import IntroOverlay from "./components/IntroOverlay.jsx";
 import MobileNav from "./components/MobileNav.jsx";
 import PlanetBackdrop from "./components/PlanetBackdrop.jsx";
-import Projects from "./components/Projects.jsx";
+import ScrollProgress from "./components/ScrollProgress.jsx";
 import { useMotion } from "./hooks/useMotion.js";
 
 /**
@@ -92,16 +92,16 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
+      <ScrollProgress />
       <IntroOverlay active={introActive} onPrepare={onIntroPrepare} onDone={onIntroDone} />
       <PlanetBackdrop visible={!introActive} />
       <Header mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
       <MobileNav mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      <main id="main-content">
+      <main id="main-content" className="site-main">
         <Hero />
         <About />
-        <Experience />
         <Building />
-        <Projects />
+        <Experience />
         <Credentials />
         <Contact />
       </main>
