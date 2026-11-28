@@ -8,11 +8,12 @@ const INTERESTS = [
 ];
 
 /**
- * Loading intro — slower paced. Instant under reduced motion.
+ * Loading intro — rocket launch 3D + ZK + progress. Instant under reduced motion.
  */
 export default function IntroOverlay({ active, onPrepare, onDone }) {
   const countRef = useRef(null);
   const barRef = useRef(null);
+  const canvasRef = useRef(null);
   const preparedRef = useRef(false);
   const onPrepareRef = useRef(onPrepare);
   const onDoneRef = useRef(onDone);
@@ -25,6 +26,9 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.classList.remove("intro-seen", "intro-leaving");
 
+    let disposeScene = () => {};
+    let cancelled = false;
+
     if (reduced) {
       if (!preparedRef.current) {
         preparedRef.current = true;
@@ -34,6 +38,16 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
       onDoneRef.current?.();
       return undefined;
     }
+
+    (async () => {
+      try {
+        const { initIntroScene } = await import("../lib/scene3d.js");
+        if (cancelled || !canvasRef.current) return;
+        disposeScene = initIntroScene(canvasRef.current) || (() => {});
+      } catch {
+        disposeScene = () => {};
+      }
+    })();
 
     const duration = 2.1;
     const leaveMs = 480;
@@ -87,10 +101,12 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
     }, leaveAt);
 
     return () => {
+      cancelled = true;
       tween.kill();
       chipsTl.kill();
       clearTimeout(prepare);
       clearTimeout(done);
+      disposeScene();
     };
   }, [active]);
 
@@ -98,6 +114,8 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
 
   return (
     <div className="intro-overlay" id="introOverlay" aria-hidden="true">
+      <div ref={canvasRef} className="intro-canvas" />
+
       <div className="intro-chips" aria-hidden="true">
         {INTERESTS.map((item) => (
           <div key={item.key} className={`intro-chip intro-chip--${item.key}`}>
