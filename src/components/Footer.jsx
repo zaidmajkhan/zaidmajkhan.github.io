@@ -10,7 +10,7 @@ export default function Footer() {
             <p className="eyebrow text-green">Next</p>
             <a
               href="#contact"
-              className="mt-2 block font-display text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.15] tracking-[-0.025em] text-forest track-cta"
+              className="mt-2 inline-flex min-h-11 items-center font-display text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.15] tracking-[-0.025em] text-forest track-cta focus-ring"
               data-track="Footer CTA"
             >
               Let&apos;s work <span className="text-green">together ↗</span>
@@ -48,7 +48,7 @@ export default function Footer() {
 
         <div className="mt-7 flex flex-col gap-2 border-t border-line pt-5 text-sm text-mute sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Zaid Khan · McKinney, TX</p>
-          <a href="#hero" className="font-semibold text-green">
+          <a href="#hero" className="inline-flex min-h-11 items-center font-semibold text-green focus-ring">
             Back to top ↑
           </a>
         </div>

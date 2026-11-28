@@ -30,7 +30,7 @@ export default function Header({ mobileOpen, setMobileOpen }) {
       >
         <a
           href="#hero"
-          className="font-display text-[1.7rem] leading-none tracking-[-0.03em] text-forest focus-ring"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center font-display text-[1.7rem] leading-none tracking-[-0.03em] text-forest focus-ring"
           aria-label="Zaid Khan — back to top"
         >
           ZK

@@ -194,7 +194,7 @@ export default function Contact() {
                         <button
                           key={t.value}
                           type="button"
-                          className={`min-h-11 text-[0.68rem] font-bold tracking-[0.12em] uppercase transition ${
+                          className={`inline-flex min-h-11 min-w-11 items-center px-1 text-[0.68rem] font-bold tracking-[0.12em] uppercase transition ${
                             topic === t.value
                               ? "text-lime"
                               : "text-cream/45 hover:text-cream/75"
