@@ -10,10 +10,11 @@ export default function Footer() {
             <p className="eyebrow text-green">Next</p>
             <a
               href="#contact"
-              className="mt-2 inline-flex min-h-11 items-center font-display text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.15] tracking-[-0.025em] text-forest track-cta focus-ring"
+              className="footer-cta mt-2 inline-flex min-h-11 flex-wrap items-baseline gap-x-[0.35em] font-display text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.2] tracking-[-0.01em] text-forest track-cta focus-ring"
               data-track="Footer CTA"
             >
-              Let&apos;s work <span className="text-green">together ↗</span>
+              <span>Let&apos;s work</span>
+              <span className="text-green">together ↗</span>
             </a>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-forest">
