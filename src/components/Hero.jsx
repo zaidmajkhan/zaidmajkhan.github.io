@@ -121,7 +121,7 @@ export default function Hero() {
                 </a>
               </div>
             </div>
-            <div className="hero-meta grid grid-cols-3 gap-3 border-t border-cream/15 pt-4 md:border-t-0 md:pt-0 md:text-right">
+            <div className="hero-meta grid grid-cols-3 gap-2 border-t border-cream/15 pt-4 sm:gap-3 md:border-t-0 md:pt-0 md:text-right">
               {[
                 ["4.0", "GPA"],
                 ["47%", "Wait ↓ at CVS*"],
@@ -131,7 +131,7 @@ export default function Hero() {
                   <p className="font-display text-2xl leading-none tracking-[-0.035em] text-cream md:text-[1.75rem]">
                     {v}
                   </p>
-                  <p className="mt-1.5 text-[0.62rem] font-semibold tracking-[0.14em] text-cream/50 uppercase">
+                  <p className="mt-1.5 text-[0.58rem] font-semibold tracking-[0.1em] text-cream/50 uppercase sm:text-[0.62rem] sm:tracking-[0.12em]">
                     {l}
                   </p>
                 </div>
