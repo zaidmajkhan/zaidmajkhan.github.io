@@ -43,7 +43,7 @@ export default function Experience() {
       <div className="wrap relative z-10">
         <div className="grid gap-5 md:grid-cols-[1.15fr_0.85fr] md:items-end">
           <div>
-            <p className="eyebrow reveal text-lime">02 — Experience</p>
+            <p className="eyebrow reveal text-lime">03 — Experience</p>
             <h2 className="pin-title display-lg mt-3 text-cream">
               Research labs, pharmacy floors, shipped software.
             </h2>
@@ -53,32 +53,26 @@ export default function Experience() {
           </p>
         </div>
 
-        <div className="mt-10 border-t border-cream/15">
-          {ITEMS.map((item, i) => (
-            <article
-              key={item.title}
-              className="exp-row grid gap-3 border-b border-cream/15 py-5 md:grid-cols-[9.5rem_1fr] md:gap-8"
-            >
-              <div>
-                <p className="text-sm font-bold text-lime">{item.date}</p>
-                <p className="mt-0.5 text-[0.62rem] font-extrabold tracking-[0.14em] text-cream/45 uppercase">
-                  {item.type}
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <span className="mt-1 font-display text-sm text-cream/40">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-display text-xl leading-snug tracking-[-0.02em] text-cream md:text-[1.45rem]">
+        <ol className="timeline mt-10">
+          {ITEMS.map((item) => (
+            <li key={item.title} className="timeline-item">
+              <article className="exp-row grid gap-3 md:grid-cols-[10rem_1fr] md:gap-8">
+                <div className="timeline-meta">
+                  <p className="text-sm font-bold text-lime">{item.date}</p>
+                  <p className="mt-0.5 text-[0.62rem] font-extrabold tracking-[0.14em] text-cream/45 uppercase">
+                    {item.type}
+                  </p>
+                </div>
+                <div className="timeline-body">
+                  <h3 className="font-display text-xl leading-snug tracking-[-0.03em] text-cream md:text-[1.45rem]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-cream/60">{item.body}</p>
+                  <p className="mt-2 max-w-3xl text-sm leading-[1.6] text-cream/60">{item.body}</p>
                 </div>
-              </div>
-            </article>
+              </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

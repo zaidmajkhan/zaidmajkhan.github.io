@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { REVEAL_STAGGER_MS } from "../config/motion.js";
 
 const REVEAL_SELECTOR =
-  ".reveal, .pin-title, .rule-grow, .stagger-children > *, .stat-cell, #experience article, #projects .interactive-row, .scene-mount, .depth-card";
+  ".reveal, .pin-title, .rule-grow, .stagger-children > *, .stat-cell, #experience article, .scene-mount, .depth-card, .project-card, .cred-item, .timeline-item";
 
 const ENTER_EASE = "power1.out";
 
@@ -116,22 +116,29 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
     anchors.forEach((a) => a.addEventListener("click", onAnchor));
     cleanups.push(() => anchors.forEach((a) => a.removeEventListener("click", onAnchor)));
 
-    const sections = document.querySelectorAll("section[id]");
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
     const onScroll = () => {
-      let current = "";
-      const y = window.scrollY;
-      sections.forEach((section) => {
-        if (y >= section.offsetTop - 140) current = section.id;
-      });
+      const y =
+        typeof window.__lenis?.scroll === "number" ? window.__lenis.scroll : window.scrollY || 0;
+      const marker = y + Math.min(160, window.innerHeight * 0.22);
+      let current = sections[0]?.id || "";
+      for (const section of sections) {
+        if (section.offsetTop <= marker) current = section.id;
+      }
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) {
+        current = sections[sections.length - 1]?.id || current;
+      }
       document.querySelectorAll("[data-nav]").forEach((a) => {
         a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     if (lenis) lenis.on("scroll", onScroll);
     onScroll();
     cleanups.push(() => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (lenis) lenis.off("scroll", onScroll);
     });
 
