@@ -13,7 +13,7 @@ const CURRENTLY = [
   [
     "Working",
     "CPhT · CVS Health",
-    "200+ patients/day · 47% wait reduction per my manager's tracking",
+    "200+ patients/day · 47% wait reduction",
   ],
   [
     "Also",
