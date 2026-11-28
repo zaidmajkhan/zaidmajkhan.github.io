@@ -15,7 +15,7 @@ const ITEMS = [
     date: "Mar 2025 — Now",
     type: "Healthcare",
     title: "CVS Health — Certified Pharmacy Technician",
-    body: "RxConnect for 200+ patients daily. Peak-hour task sequencing rewrite — 47% wait reduction per my manager's tracking. Licensed CPhT (PTCB) + Texas RPhT.",
+    body: "RxConnect for 200+ patients daily. Peak-hour task sequencing rewrite — 47% wait reduction. Licensed CPhT (PTCB) + Texas RPhT.",
   },
   {
     date: "Jun 2026 — Now",
