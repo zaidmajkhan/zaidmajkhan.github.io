@@ -3,7 +3,11 @@ const ITEMS = [
     date: "Jul 2026 — Now",
     type: "Research",
     title: "ACE Lab, Texas A&M — Undergraduate Researcher (Dr. Sasangohar, Dr. Smith)",
-    body: "CITI human-subjects + Huron IRB certified. Structured parent/caregiver interviews for a parenting coaching app — qualitative methods and human-centered design on usability and engagement.",
+    body: "Analyzing data from HyperCoach, a remote 90-day hypertension coaching study using a mobile app and a Bluetooth blood pressure cuff and scale, to build a predictive model that personalizes patient coaching. CITI human-subjects + Huron IRB certified; conducting parent/caregiver interviews for a parenting coaching app usability study. WordPress site admin for the lab website.",
+    link: {
+      href: "https://acelab.tamu.edu",
+      label: "acelab.tamu.edu",
+    },
   },
   {
     date: "Jul 2026 — Now",
@@ -68,6 +72,16 @@ export default function Experience() {
                     {item.title}
                   </h3>
                   <p className="mt-2 max-w-3xl text-sm leading-[1.6] text-cream/60">{item.body}</p>
+                  {item.link ? (
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-3 inline-flex min-h-11 items-center text-sm font-bold tracking-[0.08em] text-lime uppercase transition-opacity hover:opacity-80 focus-ring"
+                    >
+                      {item.link.label} ↗
+                    </a>
+                  ) : null}
                 </div>
               </article>
             </li>
