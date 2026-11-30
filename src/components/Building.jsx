@@ -24,9 +24,9 @@ const PROJECTS = [
     num: "02",
     title: "ACE Lab + HFCS Lab",
     tag: "Active",
-    tags: ["Human-centered design"],
-    body: "Parent/caregiver interviews for a coaching app (CITI/IRB). Multi-year plan with Dr. Ferris on haptic teleoperation for remote medical exam.",
-    href: "#experience",
+    tags: ["Human-centered design", "WordPress"],
+    body: "HyperCoach hypertension study analysis toward a predictive coaching model; CITI/IRB parent/caregiver interviews. WordPress site admin for acelab.tamu.edu. Multi-year plan with Dr. Ferris on haptic teleoperation for remote medical exam.",
+    href: "https://acelab.tamu.edu",
   },
   {
     num: "03",
