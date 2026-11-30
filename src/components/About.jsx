@@ -3,7 +3,7 @@ const CURRENTLY = [
   [
     "Researching",
     "ACE Lab + HFCS Lab",
-    "HyperCoach analysis · parenting-app interviews · lab web admin · haptic teleoperation (Dr. Ferris)",
+    "HyperCoach analysis · parenting-app interviews · lab web admin · haptic teleoperation",
   ],
   [
     "Building",
