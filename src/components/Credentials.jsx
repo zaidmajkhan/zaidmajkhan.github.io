@@ -32,7 +32,7 @@ const CREDS = [
 ];
 
 const STATS = [
-  { val: "4.0", label: "GPA", count: "4", decimals: "1" },
+  { val: "3.8", label: "GPA", count: "3.8", decimals: "1" },
   { val: "47%", label: "Wait ↓ CVS", count: "47", suffix: "%" },
   { val: "Winner", label: "Resume Ch.", count: null },
   { val: "CPhT", label: "Licensed", count: null },

@@ -1,6 +1,6 @@
 # zaidmajkhan.github.io
 
-Personal portfolio for **Zaid Khan** — ISEN @ Texas A&M (4.0). Research labs, shipped Python agents, and pharmacy-floor systems work.
+Personal portfolio for **Zaid Khan** — ISEN @ Texas A&M (3.8). Research labs, shipped Python agents, and pharmacy-floor systems work.
 
 **Live:** https://zaidmajkhan.dev
 
