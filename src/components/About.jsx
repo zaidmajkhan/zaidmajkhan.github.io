@@ -1,5 +1,5 @@
 const CURRENTLY = [
-  ["Studying", "ISEN @ Texas A&M", "4.0 GPA · Dec 2028"],
+  ["Studying", "ISEN @ Texas A&M", "3.8 GPA · Dec 2028"],
   [
     "Researching",
     "ACE Lab + HFCS Lab",
