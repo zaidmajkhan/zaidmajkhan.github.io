@@ -31,7 +31,7 @@ const ITEMS = [
     date: "2025 — Dec 2028",
     type: "Education",
     title: "Texas A&M — B.S. Industrial & Systems Engineering",
-    body: "4.0 GPA. Coursework includes CSCE 111, ISEN 210, STAT 211, Java. Sole winner of the TAMU Engineering Academies Resume Challenge across 13 Academy campuses.",
+    body: "3.8 GPA. Coursework includes CSCE 111, ISEN 210, STAT 211, Java. Sole winner of the TAMU Engineering Academies Resume Challenge across 13 Academy campuses.",
   },
   {
     date: "2021 — 2026",
