@@ -80,7 +80,7 @@ export default function Hero() {
           <div className="relative z-10 grid shrink-0 gap-5 border-t border-cream/20 pt-5 md:grid-cols-[1.35fr_0.65fr] md:items-end">
             <div>
               <p className="hero-copy max-w-xl text-base leading-[1.6] text-cream/75 md:text-lg">
-                ISEN @ Texas A&M (4.0). Research labs in motion, a shipped Python agent, and
+                ISEN @ Texas A&M (3.8). Research labs in motion, a shipped Python agent, and
                 pharmacy-floor systems engineered under pressure.
               </p>
               <div className="hero-actions mt-5 flex flex-wrap items-center gap-2.5">
@@ -123,7 +123,7 @@ export default function Hero() {
             </div>
             <div className="hero-meta grid grid-cols-3 gap-2 border-t border-cream/15 pt-4 sm:gap-3 md:border-t-0 md:pt-0 md:text-right">
               {[
-                ["4.0", "GPA"],
+                ["3.8", "GPA"],
                 ["47%", "Wait ↓ CVS"],
                 ["CPhT", "Licensed"],
               ].map(([v, l]) => (
