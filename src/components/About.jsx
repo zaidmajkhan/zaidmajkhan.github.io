@@ -2,8 +2,8 @@ const CURRENTLY = [
   ["Studying", "ISEN @ Texas A&M", "3.8 GPA · Dec 2028"],
   [
     "Researching",
-    "ACE Lab + HFCS Lab",
-    "HyperCoach analysis · parenting-app interviews · lab web admin · haptic teleoperation",
+    "ACE Lab",
+    "HyperCoach analysis · parenting-app interviews · lab web admin",
   ],
   [
     "Building",
@@ -17,8 +17,8 @@ const CURRENTLY = [
   ],
   [
     "Also",
-    "Handshake AI · Project Lighthouse",
-    "Finance prompts + grading rubrics for frontier models",
+    "Handshake AI · LLM Evaluation",
+    "Finance prompts, grading rubrics, and image/video evaluation",
   ],
 ];
 
@@ -29,6 +29,7 @@ const SKILLS = [
   "Claude API",
   "CI/CD",
   "Prompt engineering",
+  "LLM evaluation",
   "Process improvement",
   "Root cause analysis",
   "Operations leadership",
