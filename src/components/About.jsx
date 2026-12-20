@@ -24,6 +24,7 @@ const CURRENTLY = [
 
 const SKILLS = [
   "Python",
+  "SQL",
   "Java",
   "JavaScript",
   "Claude API",
