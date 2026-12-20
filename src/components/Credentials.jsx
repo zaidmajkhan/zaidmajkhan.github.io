@@ -24,15 +24,15 @@ const CREDS = [
     desc: "Sole winner across all 13 TAMU Engineering Academy campuses.",
   },
   {
-    year: "Jun '26",
-    title: "Handshake AI — Project Lighthouse Fellow",
-    badge: "Active",
-    desc: "Frontier model evaluation: finance prompts and grading rubrics.",
+    year: "Jun–Nov '26",
+    title: "Handshake AI — LLM Evaluation Specialist",
+    badge: "2026",
+    desc: "Projects Lighthouse, Lizard, and Hedgehog: finance prompts, grading rubrics, and image/video evaluation.",
   },
 ];
 
 const STATS = [
-  { val: "4.0", label: "GPA", count: "4", decimals: "1" },
+  { val: "3.8", label: "GPA", count: "3.8", decimals: "1" },
   { val: "47%", label: "Wait ↓ CVS", count: "47", suffix: "%" },
   { val: "Winner", label: "Resume Ch.", count: null },
   { val: "CPhT", label: "Licensed", count: null },

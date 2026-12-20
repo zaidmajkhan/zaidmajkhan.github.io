@@ -10,10 +10,10 @@ const ITEMS = [
     },
   },
   {
-    date: "Jul 2026 — Now",
+    date: "Jul 2026 — Dec 2026",
     type: "Research",
     title: "Human Factors & Cognitive Systems Lab — Research Volunteer (Dr. Ferris)",
-    body: "Developing a multi-year research plan with Dr. Thomas Ferris, focused on the lab’s haptic teleoperation project for remote medical examination.",
+    body: "Collected and analyzed data for the lab’s haptic teleoperation project on remote medical examination, in which a caregiver wearing touch-sensitive gloves is guided by a remote physician using a physical examination cockpit. Attended lab meetings with Dr. Ferris and his research group.",
   },
   {
     date: "Mar 2025 — Now",
@@ -22,22 +22,22 @@ const ITEMS = [
     body: "RxConnect for 200+ patients daily. Peak-hour task sequencing rewrite — 47% wait reduction. Licensed CPhT (PTCB) + Texas RPhT.",
   },
   {
-    date: "Jun 2026 — Now",
+    date: "Jun 2026 — Nov 2026",
     type: "AI",
-    title: "Handshake AI — Fellow, Project Lighthouse",
-    body: "Write persona-grounded finance prompts that stress-test frontier models against synthetic financial workspace data. Build and score grading rubrics (Critical Elements, Failure Justifications, Golden Trajectory) for accuracy and reasoning quality.",
+    title: "Handshake AI — LLM Evaluation Specialist (Projects Lighthouse, Lizard, Hedgehog)",
+    body: "Designed LLM evaluation rubrics (Critical Elements, Failure Justifications, Golden Trajectory) to score three frontier model responses per task against persona-grounded personal finance prompts. Evaluated AI-generated image and video outputs against prompts across text-to-image, text-to-video, and reference-to-image tasks, and wrote visual question-and-answer pairs used to train models.",
   },
   {
     date: "2025 — Dec 2028",
     type: "Education",
     title: "Texas A&M — B.S. Industrial & Systems Engineering",
-    body: "4.0 GPA. Coursework includes CSCE 111, ISEN 210, STAT 211, Java. Sole winner of the TAMU Engineering Academies Resume Challenge across 13 Academy campuses.",
+    body: "3.8 GPA. Coursework includes CSCE 111, ISEN 210, STAT 211, Java. Sole winner of the TAMU Engineering Academies Resume Challenge across 13 Academy campuses.",
   },
   {
     date: "2021 — 2026",
     type: "Operations",
     title: "IACC Sunday School — Operations Team Leader / Teacher",
-    body: "Facility and classroom ops for 600+ students weekly. Teacher setup redesign — 73% time cut, adopted program-wide.",
+    body: "Facility and classroom ops for 600+ students weekly. Teacher setup redesign — 73% time cut, measured with surveys and timing, adopted program-wide.",
   },
 ];
 
