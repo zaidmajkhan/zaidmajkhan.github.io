@@ -43,7 +43,7 @@ const ITEMS = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="section band-forest scroll-mt-24 relative overflow-hidden">
+    <section id="experience" className="section band-forest relative overflow-hidden">
       <div className="wrap relative z-10">
         <div className="grid gap-5 md:grid-cols-[1.15fr_0.85fr] md:items-end">
           <div>

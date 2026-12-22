@@ -38,7 +38,7 @@ const SKILLS = [
 
 export default function About() {
   return (
-    <section id="about" className="section section-quiet scroll-mt-24 relative overflow-hidden">
+    <section id="about" className="section section-quiet relative overflow-hidden">
       <div className="wrap relative z-10">
         <div className="mx-auto max-w-3xl lg:mx-0 lg:max-w-3xl">
           <p className="eyebrow reveal text-green">01 — About</p>
