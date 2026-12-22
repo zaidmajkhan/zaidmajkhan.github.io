@@ -1,53 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import SaturnLogo from "./SaturnLogo.jsx";
 
 /**
  * Scroll-linked watermark. No perpetual rAF — updates on scroll/resize only.
- * Hidden while the hero is on screen so it never sits behind the nav.
+ * Stays on for the whole page and moves with scroll progress.
  */
 export default function PlanetBackdrop({ visible = true }) {
   const ref = useRef(null);
-  const [pastHero, setPastHero] = useState(false);
-
-  useEffect(() => {
-    if (!visible) {
-      setPastHero(false);
-      return undefined;
-    }
-
-    const update = () => {
-      const hero = document.getElementById("hero");
-      if (!hero) {
-        setPastHero(true);
-        return;
-      }
-      setPastHero(hero.getBoundingClientRect().bottom <= 96);
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    const lenis = window.__lenis;
-    lenis?.on?.("scroll", update);
-    const timer = window.setInterval(() => {
-      const current = window.__lenis;
-      if (!current) return;
-      current.on("scroll", update);
-      window.clearInterval(timer);
-    }, 250);
-
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      try {
-        window.__lenis?.off?.("scroll", update);
-        lenis?.off?.("scroll", update);
-      } catch {
-        /* ignore */
-      }
-    };
-  }, [visible]);
+  const washRef = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -67,15 +27,29 @@ export default function PlanetBackdrop({ visible = true }) {
       const size = el.offsetHeight || 1;
       const vh = window.innerHeight;
       const vw = window.innerWidth;
-      const pad = Math.max(72, vh * 0.08);
-      const centerY = pad + progress * Math.max(0, vh - pad * 2);
-      const y = centerY - size / 2;
+      const topClear = Math.max(108, vh * 0.14);
+      const bottomPad = Math.max(36, vh * 0.06);
+      const travel = Math.max(0, vh - topClear - bottomPad - size);
+      const y = topClear + progress * travel;
       const scrollX = Math.sin(progress * Math.PI * 2) * Math.min(44, vw * 0.034);
 
       el.style.setProperty("--planet-x", `${scrollX}px`);
       el.style.setProperty("--planet-y", `${y}px`);
       el.style.setProperty("--planet-scale", "1");
       el.dataset.progress = progress.toFixed(3);
+
+      const band = document.getElementById("experience");
+      const rect = band?.getBoundingClientRect();
+      const overForest = !!rect && rect.top < vh * 0.72 && rect.bottom > vh * 0.28;
+      el.classList.toggle("is-on-forest", overForest);
+      const wash = washRef.current;
+      if (wash && rect) {
+        const top = Math.max(0, rect.top);
+        const bottom = Math.min(vh, rect.bottom);
+        wash.style.top = `${top}px`;
+        wash.style.height = `${Math.max(0, bottom - top)}px`;
+        wash.style.opacity = bottom > top ? "1" : "0";
+      }
     };
 
     const schedule = () => {
@@ -116,16 +90,17 @@ export default function PlanetBackdrop({ visible = true }) {
     };
   }, [visible]);
 
-  const show = visible && pastHero;
-
   return (
-    <div
-      ref={ref}
-      className={`planet-backdrop${show ? " is-on" : ""}`}
-      aria-hidden="true"
-      role="presentation"
-    >
-      <SaturnLogo className="planet-logo" style={{ color: "var(--color-forest)" }} />
-    </div>
+    <>
+      <div ref={washRef} className="forest-wash" aria-hidden="true" />
+      <div
+        ref={ref}
+        className={`planet-backdrop${visible ? " is-on" : ""}`}
+        aria-hidden="true"
+        role="presentation"
+      >
+        <SaturnLogo className="planet-logo" />
+      </div>
+    </>
   );
 }
