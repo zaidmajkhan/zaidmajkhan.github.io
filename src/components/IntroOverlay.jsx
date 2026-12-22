@@ -117,7 +117,7 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
       <span className="intro-mark">ZK</span>
 
       <div className="intro-foot">
-        <span className="intro-label">Zaid Khan — Portfolio</span>
+        <span className="intro-label">Zaid Khan, Portfolio</span>
         <span className="intro-count">
           <span ref={countRef}>0</span>
           <i>%</i>

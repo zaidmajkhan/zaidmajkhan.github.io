@@ -1,8 +1,8 @@
 const ITEMS = [
   {
-    date: "Jul 2026 — Now",
+    date: "Jul 2026 to Now",
     type: "Research",
-    title: "ACE Lab, Texas A&M — Undergraduate Researcher",
+    title: "ACE Lab, Texas A&M, Undergraduate Researcher",
     body: "Analyzed research data and supported lab operations.",
     link: {
       href: "https://acelab.tamu.edu",
@@ -10,33 +10,33 @@ const ITEMS = [
     },
   },
   {
-    date: "Jul 2026 — Dec 2026",
+    date: "Jul 2026 to Dec 2026",
     type: "Research",
-    title: "Human Factors & Cognitive Systems Lab — Research Volunteer",
+    title: "Human Factors & Cognitive Systems Lab, Research Volunteer",
     body: "Collected and analyzed study data.",
   },
   {
-    date: "Mar 2025 — Now",
+    date: "Mar 2025 to Now",
     type: "Healthcare",
-    title: "CVS Health — Certified Pharmacy Technician",
+    title: "CVS Health, Certified Pharmacy Technician",
     body: "Pharmacy operations, including a 47% wait reduction.",
   },
   {
-    date: "Jun 2026 — Nov 2026",
+    date: "Jun 2026 to Nov 2026",
     type: "AI",
-    title: "Handshake AI — LLM Evaluation Specialist",
+    title: "Handshake AI, LLM Evaluation Specialist",
     body: "Evaluated model responses and generated image and video outputs.",
   },
   {
-    date: "2025 — Dec 2028",
+    date: "2025 to Dec 2028",
     type: "Education",
-    title: "Texas A&M — B.S. Industrial & Systems Engineering",
-    body: "3.8 GPA. Sole winner of the Engineering Academies Resume Challenge across 13 campuses.",
+    title: "Texas A&M, B.S. Industrial & Systems Engineering",
+    body: "Craig and Galen Brown Engineering Honors Program. 3.8 GPA. Sole winner of the Engineering Academies Resume Challenge across 13 campuses.",
   },
   {
-    date: "2021 — 2026",
+    date: "2021 to 2026",
     type: "Operations",
-    title: "IACC Sunday School — Operations Team Leader / Teacher",
+    title: "IACC Sunday School, Operations Team Leader / Teacher",
     body: "Led classroom operations and teaching.",
   },
 ];
@@ -47,7 +47,7 @@ export default function Experience() {
       <div className="wrap relative z-10">
         <div className="grid gap-5 md:grid-cols-[1.15fr_0.85fr] md:items-end">
           <div>
-            <p className="eyebrow reveal text-lime">03 — Experience</p>
+            <p className="eyebrow reveal text-lime">03 Experience</p>
             <h2 className="display-lg mt-3 text-cream reveal" style={{ transitionDelay: "40ms" }}>
               Research labs, pharmacy floors, shipped software.
             </h2>
