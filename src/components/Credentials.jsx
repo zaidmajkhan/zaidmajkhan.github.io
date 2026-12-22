@@ -3,7 +3,6 @@ const CREDS = [
   { year: "Oct '25", title: "CPhT (PTCB) + Texas RPhT", badge: "Licensed", desc: "National PTCB exam and Texas State Board of Pharmacy registration." },
   { year: "Aug '26", title: "Nebius Agentic AI Builder", badge: "Certified", desc: "Agentic AI builder certification." },
   { year: "Fall '25", title: "Engineering Academies Resume Challenge", badge: "Winner", desc: "Sole winner across all 13 TAMU Engineering Academy campuses." },
-  { year: "Jun–Nov '26", title: "Handshake AI — LLM Evaluation Specialist", badge: "2026", desc: "Projects Lighthouse, Lizard, and Hedgehog: finance prompts, grading rubrics, and image/video evaluation." },
 ];
 
 const STATS = [

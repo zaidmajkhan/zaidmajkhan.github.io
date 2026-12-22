@@ -1,11 +1,53 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import SaturnLogo from "./SaturnLogo.jsx";
 
 /**
  * Scroll-linked watermark. No perpetual rAF — updates on scroll/resize only.
+ * Hidden while the hero is on screen so it never sits behind the nav.
  */
 export default function PlanetBackdrop({ visible = true }) {
   const ref = useRef(null);
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    if (!visible) {
+      setPastHero(false);
+      return undefined;
+    }
+
+    const update = () => {
+      const hero = document.getElementById("hero");
+      if (!hero) {
+        setPastHero(true);
+        return;
+      }
+      setPastHero(hero.getBoundingClientRect().bottom <= 96);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    const lenis = window.__lenis;
+    lenis?.on?.("scroll", update);
+    const timer = window.setInterval(() => {
+      const current = window.__lenis;
+      if (!current) return;
+      current.on("scroll", update);
+      window.clearInterval(timer);
+    }, 250);
+
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      try {
+        window.__lenis?.off?.("scroll", update);
+        lenis?.off?.("scroll", update);
+      } catch {
+        /* ignore */
+      }
+    };
+  }, [visible]);
 
   useEffect(() => {
     const el = ref.current;
@@ -74,10 +116,12 @@ export default function PlanetBackdrop({ visible = true }) {
     };
   }, [visible]);
 
+  const show = visible && pastHero;
+
   return (
     <div
       ref={ref}
-      className={`planet-backdrop${visible ? " is-on" : ""}`}
+      className={`planet-backdrop${show ? " is-on" : ""}`}
       aria-hidden="true"
       role="presentation"
     >

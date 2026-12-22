@@ -8,7 +8,7 @@ const INTERESTS = [
 ];
 
 /**
- * Loading intro — rocket launch 3D + ZK + progress. Instant under reduced motion.
+ * Loading intro — rocket launch 3D + ZK + progress. Always plays for 2.1s.
  */
 export default function IntroOverlay({ active, onPrepare, onDone }) {
   const countRef = useRef(null);
@@ -23,21 +23,10 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
   useEffect(() => {
     if (!active) return undefined;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.documentElement.classList.remove("intro-seen", "intro-leaving");
 
     let disposeScene = () => {};
     let cancelled = false;
-
-    if (reduced) {
-      if (!preparedRef.current) {
-        preparedRef.current = true;
-        onPrepareRef.current?.();
-      }
-      document.documentElement.classList.add("intro-seen");
-      onDoneRef.current?.();
-      return undefined;
-    }
 
     (async () => {
       try {
