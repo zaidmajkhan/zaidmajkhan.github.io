@@ -667,22 +667,23 @@ export function initMotifScene(
  * Hero — systems lattice + orbiting rocket (kept lean for scroll FPS).
  */
 export function initHeroScene(container) {
-  if (!container || prefersReduced()) return () => {};
-  if (isNarrow()) return () => {};
+  if (!container) return () => {};
 
   try {
     const colors = palette("forest");
-    const systems = buildSystems(colors, 1.12);
-    const rocket = buildRocket(colors, 0.42);
+    const narrow = isNarrow();
+    const reduced = prefersReduced();
+    const systems = buildSystems(colors, narrow ? 0.34 : 1.05);
+    const rocket = buildRocket(colors, narrow ? 0.2 : 0.42);
 
-    systems.group.position.set(1.45, 0.05, -0.15);
+    systems.group.position.set(narrow ? 0.55 : 1.7, narrow ? 1.18 : 0.28, -0.15);
 
     const extras = { dust: null };
 
     const { dispose, world, renderer } = runScene(container, {
       fov: 36,
-      z: 5.0,
-      pointer: 0.16,
+      z: narrow ? 5.8 : 5.15,
+      pointer: reduced ? 0 : 0.16,
       antialias: true,
       maxDpr: 1.5,
       tick: 0.007,
@@ -690,12 +691,12 @@ export function initHeroScene(container) {
         w.rotation.y = target.x * 0.18;
         w.rotation.x = target.y * 0.12;
         systems.tick(t * 0.72);
-        systems.group.position.y = 0.08 + Math.sin(t * 0.5) * 0.04;
+        systems.group.position.y = (narrow ? 1.18 : 0.28) + Math.sin(t * 0.5) * 0.04;
 
         const a = t * 0.55;
         rocket.group.position.set(
-          Math.cos(a) * 2.15 + 0.35,
-          Math.sin(a * 1.15) * 0.85 + 0.15,
+          Math.cos(a) * (narrow ? 0.55 : 2.05) + (narrow ? 0.85 : 0.55),
+          Math.sin(a * 1.15) * (narrow ? 0.22 : 0.8) + (narrow ? 1.12 : 0.28),
           Math.sin(a) * 0.9 - 0.4,
         );
         rocket.group.rotation.z = -0.9 + Math.sin(a) * 0.25;
@@ -709,13 +710,19 @@ export function initHeroScene(container) {
     if (!renderer || !world) return dispose || (() => {});
 
     world.add(systems.group, rocket.group);
-    extras.dust = makeParticles(world, 24, colors.primary, 3.6, 0.011, 0.18);
+    extras.dust = makeParticles(world, narrow ? 16 : 24, colors.primary, 3.6, 0.011, 0.28);
+
+    if (reduced) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => dispose.setPaused?.(true));
+      });
+    }
 
     /* Pause when hero leaves the viewport */
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries.some((e) => e.isIntersecting);
-        dispose.setPaused?.(!visible);
+        dispose.setPaused?.(reduced || !visible);
       },
       { rootMargin: "10% 0px", threshold: 0.01 },
     );
