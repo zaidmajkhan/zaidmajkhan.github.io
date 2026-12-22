@@ -1,18 +1,18 @@
 # zaidmajkhan.github.io
 
-Personal portfolio for **Zaid Khan** — ISEN @ Texas A&M (3.8). Research labs, shipped Python agents, and pharmacy-floor systems work.
+Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, a shipped Python agent, and pharmacy-floor systems work.
 
 **Live:** https://zaidmajkhan.dev
 
 ## Stack
 
-- React 19 + Vite 6 + Tailwind CSS v4
-- **Lenis** — smooth scroll
-- **GSAP + ScrollTrigger** — scroll / entrance animations
-- **Three.js** — hero 3D wireframe
-- **Rive** — vector motion (swap `.riv` files in `public/assets/`)
-- Syne + Space Grotesk typography
-- Neutral dark base + electric green accent
+- React 19, Vite 6, and Tailwind CSS v4
+- Lenis for smooth scroll
+- GSAP for entrance motion
+- CSS and canvas for the hero queue flow
+- Three.js for the intro loader
+- Figtree and Newsreader typography
+- Forest and cream palette
 
 ## Develop
 
@@ -25,7 +25,3 @@ npm run build
 ## Config
 
 Edit [`src/config/siteConfig.js`](src/config/siteConfig.js).
-
-Replace Rive files:
-- `public/assets/motion.riv` — hero mark
-- `public/assets/vehicles.riv` — building section showcase

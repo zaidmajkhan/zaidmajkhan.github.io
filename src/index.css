@@ -299,8 +299,8 @@
 
   /* Section rhythm — alternate bands + soft paper grain */
   .section {
-    padding-top: 6.5rem;
-    padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
+    padding-top: 5.75rem;
+    padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
     position: relative;
     scroll-margin-top: 0;
   }
@@ -326,8 +326,8 @@
   }
   @media (min-width: 1024px) {
     .section {
-      padding-top: 6.75rem;
-      padding-bottom: clamp(3rem, 4.2vw, 4.5rem);
+      padding-top: 6rem;
+      padding-bottom: clamp(2.75rem, 4vw, 4rem);
     }
   }
 
@@ -916,8 +916,23 @@
   .surface-card:hover,
   .project-card:hover {
     border-color: color-mix(in srgb, var(--color-green) 32%, var(--color-line));
-    transform: translateY(-4px);
     box-shadow: 0 14px 32px rgba(0, 40, 0, 0.09);
+  }
+  .depth-card:hover,
+  .surface-card:hover {
+    transform: translateY(-4px);
+  }
+  .project-card {
+    transform-style: preserve-3d;
+    transition:
+      transform 0.18s var(--ease-hover),
+      border-color var(--duration-major) var(--ease-enter),
+      box-shadow var(--duration-major) var(--ease-enter);
+  }
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .project-card {
+      transform: none !important;
+    }
   }
   .project-card .project-open {
     transition:
@@ -1153,6 +1168,9 @@ html:not(.motion-on) .timeline-item {
 /* Odd item in 2-col stagger grid spans full width */
 .stagger-children > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
+}
+.project-grid.stagger-children > :last-child:nth-child(odd) {
+  grid-column: auto;
 }
 
 @media print {
