@@ -14,7 +14,7 @@ const STATS = [
 
 export default function Credentials() {
   return (
-    <section id="credentials" className="section section-quiet scroll-mt-24 relative overflow-hidden">
+    <section id="credentials" className="section section-quiet relative overflow-hidden">
       <div className="wrap relative z-10">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow reveal text-green">04 — Proof</p>
