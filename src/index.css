@@ -395,7 +395,7 @@
     -webkit-mask-image: radial-gradient(ellipse 72% 68% at 58% 48%, #000 42%, transparent 90%);
   }
   .planet-backdrop.is-on {
-    opacity: 0.12;
+    opacity: 0.2;
   }
   .planet-logo {
     display: block;
@@ -417,7 +417,7 @@
       z-index: 0;
     }
     .planet-backdrop.is-on {
-      opacity: 0.08;
+      opacity: 0.15;
     }
     .motif-bleed {
       display: none !important;
