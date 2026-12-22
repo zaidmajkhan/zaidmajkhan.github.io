@@ -3,7 +3,7 @@ const ITEMS = [
     date: "Jul 2026 — Now",
     type: "Research",
     title: "ACE Lab, Texas A&M — Undergraduate Researcher (Dr. Sasangohar, Dr. Smith)",
-    body: "Analyzing data from HyperCoach, a remote 90-day hypertension coaching study using a mobile app and a Bluetooth blood pressure cuff and scale, to build a predictive model that personalizes patient coaching. CITI human-subjects + Huron IRB certified; conducting parent/caregiver interviews for a parenting coaching app usability study. WordPress site admin for the lab website.",
+    body: "Analyzing HyperCoach hypertension data to build a predictive coaching model. Parent/caregiver interviews and lab website admin.",
     link: {
       href: "https://acelab.tamu.edu",
       label: "acelab.tamu.edu",
@@ -13,31 +13,31 @@ const ITEMS = [
     date: "Jul 2026 — Dec 2026",
     type: "Research",
     title: "Human Factors & Cognitive Systems Lab — Research Volunteer (Dr. Ferris)",
-    body: "Collected and analyzed data for the lab’s haptic teleoperation project on remote medical examination, in which a caregiver wearing touch-sensitive gloves is guided by a remote physician using a physical examination cockpit. Attended lab meetings with Dr. Ferris and his research group.",
+    body: "Collected and analyzed haptic teleoperation data for remote medical examination project.",
   },
   {
     date: "Mar 2025 — Now",
     type: "Healthcare",
     title: "CVS Health — Certified Pharmacy Technician",
-    body: "RxConnect for 200+ patients daily. Peak-hour task sequencing rewrite — 47% wait reduction. Licensed CPhT (PTCB) + Texas RPhT.",
+    body: "RxConnect for 200+ patients daily. Peak-hour sequencing rewrite — 47% wait reduction. CPhT (PTCB) + Texas RPhT.",
   },
   {
     date: "Jun 2026 — Nov 2026",
     type: "AI",
     title: "Handshake AI — LLM Evaluation Specialist (Projects Lighthouse, Lizard, Hedgehog)",
-    body: "Designed LLM evaluation rubrics (Critical Elements, Failure Justifications, Golden Trajectory) to score three frontier model responses per task against persona-grounded personal finance prompts. Evaluated AI-generated image and video outputs against prompts across text-to-image, text-to-video, and reference-to-image tasks, and wrote visual question-and-answer pairs used to train models.",
+    body: "Designed LLM evaluation rubrics to score frontier model responses on finance prompts. Evaluated AI-generated image/video outputs.",
   },
   {
     date: "2025 — Dec 2028",
     type: "Education",
     title: "Texas A&M — B.S. Industrial & Systems Engineering",
-    body: "3.8 GPA. Coursework includes CSCE 111, ISEN 210, STAT 211, Java. Sole winner of the TAMU Engineering Academies Resume Challenge across 13 Academy campuses.",
+    body: "3.8 GPA. Coursework: Deterministic Optimization, Statistics, Linear Algebra, Programming (Java, Python). Sole winner of Engineering Academies Resume Challenge across 13 campuses.",
   },
   {
     date: "2021 — 2026",
     type: "Operations",
     title: "IACC Sunday School — Operations Team Leader / Teacher",
-    body: "Facility and classroom ops for 600+ students weekly. Teacher setup redesign — 73% time cut, measured with surveys and timing, adopted program-wide.",
+    body: "Facility/classroom ops for 600+ students weekly. Teacher setup redesign — 73% time cut, adopted program-wide.",
   },
 ];
 
