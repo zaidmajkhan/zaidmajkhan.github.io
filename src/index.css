@@ -430,7 +430,14 @@
     z-index: 0;
     pointer-events: none;
     opacity: 0;
+    overflow: hidden;
     color: var(--color-forest);
+    --planet-shade: #0a3318;
+    --planet-body: #0d6b48;
+    --planet-lit: #1d6b3a;
+    --planet-ring: #0d6b48;
+    --planet-ring-deep: #1d6b3a;
+    --planet-highlight: #34d399;
     transform: translate3d(var(--planet-x, 0px), var(--planet-y, 8vh), 0)
       scale(var(--planet-scale, 1));
     will-change: transform;
@@ -440,10 +447,16 @@
     -webkit-mask-image: radial-gradient(ellipse 72% 68% at 58% 48%, #000 42%, transparent 90%);
   }
   .planet-backdrop.is-on {
-    opacity: 0.42;
+    opacity: 0.58;
   }
   .planet-backdrop.is-on-forest {
     color: var(--color-cream);
+    --planet-shade: #efe0cf;
+    --planet-body: #f7e9dc;
+    --planet-lit: #fbf4ea;
+    --planet-ring: #c8e86a;
+    --planet-ring-deep: #f7e9dc;
+    --planet-highlight: #c8e86a;
   }
   .planet-logo {
     display: block;
@@ -465,7 +478,7 @@
       z-index: 0;
     }
     .planet-backdrop.is-on {
-      opacity: 0.34;
+      opacity: 0.48;
     }
     .motif-bleed {
       display: none !important;
