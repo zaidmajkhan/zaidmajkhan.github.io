@@ -172,32 +172,44 @@
     background: var(--color-forest-mid);
     box-shadow: 0 12px 28px rgba(0, 40, 0, 0.22);
   }
+  .btn-ink {
+    background: var(--color-forest) !important;
+    color: var(--color-cream) !important;
+    border-color: var(--color-forest) !important;
+  }
+  .btn-ink:hover {
+    background: var(--color-forest-bright) !important;
+    border-color: var(--color-forest-bright) !important;
+    box-shadow: 0 12px 28px rgba(29, 107, 58, 0.4);
+  }
   .btn-cream {
-    background: var(--color-cream) !important;
-    color: var(--color-forest) !important;
-    border-color: var(--color-cream) !important;
+    background: var(--color-forest) !important;
+    color: var(--color-cream) !important;
+    border-color: var(--color-forest) !important;
   }
   .btn-cream:hover {
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-    background: #fff !important;
+    background: var(--color-forest-bright) !important;
+    border-color: var(--color-forest-bright) !important;
+    box-shadow: 0 12px 28px rgba(29, 107, 58, 0.4);
   }
   .btn-ghost {
     background: transparent;
     color: var(--color-forest);
-    border-color: color-mix(in srgb, var(--color-forest) 28%, transparent);
+    border-color: var(--color-forest);
   }
   .btn-ghost:hover {
     border-color: var(--color-forest);
-    background: rgba(0, 40, 0, 0.04);
+    background: var(--color-line);
   }
   .btn-ghost-cream {
     background: transparent !important;
-    color: var(--color-cream) !important;
-    border-color: rgba(247, 233, 220, 0.45) !important;
+    color: var(--color-forest) !important;
+    border-color: var(--color-forest) !important;
   }
   .btn-ghost-cream:hover {
-    border-color: var(--color-cream) !important;
-    background: rgba(247, 233, 220, 0.1) !important;
+    border-color: var(--color-forest-bright) !important;
+    background: var(--color-forest) !important;
+    color: var(--color-cream) !important;
   }
 
   .chip {
@@ -342,18 +354,20 @@
     min-width: 44px;
     min-height: 44px;
     border-radius: 999px;
-    border: 1px solid rgba(247, 233, 220, 0.45);
-    color: var(--color-cream);
+    border: 2px solid var(--color-forest);
+    color: var(--color-forest);
     background: transparent;
     transition:
       transform var(--duration-micro) var(--ease-hover),
       background var(--duration-micro) var(--ease-hover),
-      border-color var(--duration-micro) var(--ease-hover);
+      border-color var(--duration-micro) var(--ease-hover),
+      color var(--duration-micro) var(--ease-hover);
   }
   .social-icon-btn:hover {
-    transform: translateY(-1px);
-    border-color: var(--color-cream);
-    background: rgba(247, 233, 220, 0.1);
+    transform: translateY(-2px);
+    background: var(--color-forest);
+    color: var(--color-cream);
+    border-color: var(--color-forest);
   }
 
   .scroll-progress {

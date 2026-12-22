@@ -41,7 +41,7 @@ export default function Hero() {
 
   return (
     <section id="hero" className="relative min-h-[85vh] flex items-center pt-16 pb-10 px-6 md:px-8">
-      <div ref={shellRef} className="relative w-full max-w-6xl mx-auto">
+      <div ref={shellRef} className="relative w-full wrap">
         <div ref={canvasRef} className="absolute inset-0 -z-10 hero-canvas" aria-hidden="true" />
 
         <div className="relative z-10 grid gap-7 md:grid-cols-[1fr_360px] md:items-end">
@@ -66,7 +66,7 @@ export default function Hero() {
           </div>
 
           <aside className="hidden lg:block reveal" style={{ transitionDelay: "120ms" }}>
-            <div className="grid grid-cols-3 gap-5 border-t border-line pt-6">
+            <div className="grid grid-cols-3 gap-6 border-t border-line pt-6">
               {[
                 ["3.8", "GPA"],
                 ["47%", "Wait ↓ CVS"],
@@ -74,23 +74,23 @@ export default function Hero() {
               ].map(([v, l]) => (
                 <div key={l} className="stat-cell text-center">
                   <p className="font-display text-4xl md:text-5xl leading-none tracking-[-0.02em]">{v}</p>
-                  <p className="text-[0.625rem] font-semibold tracking-[0.18em] uppercase text-ink-subtle mt-1">{l}</p>
+                  <p className="text-[0.58rem] font-semibold tracking-[0.14em] uppercase text-ink-subtle mt-1">{l}</p>
                 </div>
               ))}
             </div>
           </aside>
         </div>
 
-        <div className="lg:hidden reveal mt-8" style={{ transitionDelay: "160ms" }}>
-          <div className="grid grid-cols-2 gap-6 border-t border-line pt-6">
+        <div className="lg:hidden reveal mt-6" style={{ transitionDelay: "160ms" }}>
+          <div className="grid grid-cols-3 gap-4 border-t border-line pt-5">
             {[
               ["3.8", "GPA"],
               ["47%", "Wait ↓ CVS"],
               ["CPhT", "Licensed"],
             ].map(([v, l]) => (
               <div key={l} className="stat-cell text-center">
-                <p className="font-display text-3xl leading-none tracking-[-0.02em]">{v}</p>
-                <p className="text-[0.625rem] font-semibold tracking-[0.18em] uppercase text-ink-subtle mt-1">{l}</p>
+                <p className="font-display text-2xl leading-none tracking-[-0.02em]">{v}</p>
+                <p className="text-[0.55rem] font-semibold tracking-[0.14em] uppercase text-ink-subtle mt-1">{l}</p>
               </div>
             ))}
           </div>
