@@ -48,36 +48,32 @@ export default function Experience() {
         <div className="grid gap-5 md:grid-cols-[1.15fr_0.85fr] md:items-end">
           <div>
             <p className="eyebrow reveal text-lime">03 — Experience</p>
-            <h2 className="pin-title display-lg mt-3 text-cream">
+            <h2 className="display-lg mt-3 text-cream reveal" style={{ transitionDelay: "40ms" }}>
               Research labs, pharmacy floors, shipped software.
             </h2>
           </div>
-          <p className="reveal body max-w-md text-cream/65 md:justify-self-end md:text-right">
+          <p className="reveal body max-w-md text-cream/70 md:justify-self-end md:text-right" style={{ transitionDelay: "80ms" }}>
             Every role is practice in mapping how systems behave under constraint.
           </p>
         </div>
 
         <ol className="timeline mt-10">
           {ITEMS.map((item) => (
-            <li key={item.title} className="timeline-item">
+            <li key={item.title} className="timeline-item reveal">
               <article className="exp-row grid gap-3 md:grid-cols-[10rem_1fr] md:gap-8">
                 <div className="timeline-meta">
                   <p className="text-sm font-bold text-lime">{item.date}</p>
-                  <p className="mt-0.5 text-[0.62rem] font-extrabold tracking-[0.14em] text-cream/45 uppercase">
-                    {item.type}
-                  </p>
+                  <p className="mt-0.5 text-[0.62rem] font-extrabold tracking-[0.14em] text-cream/50 uppercase">{item.type}</p>
                 </div>
                 <div className="timeline-body">
-                  <h3 className="font-display text-xl leading-snug tracking-[-0.03em] text-cream md:text-[1.45rem]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 max-w-3xl text-sm leading-[1.6] text-cream/60">{item.body}</p>
+                  <h3 className="display-md text-cream">{item.title}</h3>
+                  <p className="mt-2 max-w-3xl text-sm leading-[1.6] text-cream/80">{item.body}</p>
                   {item.link ? (
                     <a
                       href={item.link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-3 inline-flex min-h-11 items-center text-sm font-bold tracking-[0.08em] text-lime uppercase transition-opacity hover:opacity-80 focus-ring"
+                      className="mt-3 inline-flex min-h-11 items-center text-sm font-bold tracking-[0.08em] text-lime uppercase hover:text-copper transition-colors focus-ring"
                     >
                       {item.link.label} ↗
                     </a>
