@@ -66,14 +66,14 @@ export default function Hero() {
           </div>
 
           <aside className="hidden lg:block reveal" style={{ transitionDelay: "120ms" }}>
-            <div className="grid grid-cols-3 gap-6 border-t border-line pt-6">
+            <div className="grid grid-cols-3 gap-4 border-t border-line pt-6">
               {[
                 ["3.8", "GPA"],
                 ["47%", "Wait ↓ CVS"],
                 ["CPhT", "Licensed"],
               ].map(([v, l]) => (
-                <div key={l} className="stat-cell text-center">
-                  <p className="font-display text-4xl md:text-5xl leading-none tracking-[-0.02em]">{v}</p>
+                <div key={l} className="stat-cell min-w-0 text-center">
+                  <p className="font-display text-[2.35rem] leading-none tracking-[-0.02em] whitespace-nowrap">{v}</p>
                   <p className="text-[0.58rem] font-semibold tracking-[0.14em] uppercase text-ink-subtle mt-1">{l}</p>
                 </div>
               ))}
