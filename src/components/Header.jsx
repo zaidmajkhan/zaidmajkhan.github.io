@@ -28,6 +28,23 @@ export default function Header({ mobileOpen, setMobileOpen }) {
     };
   }, []);
 
+  useEffect(() => {
+    const syncChrome = () => {
+      const hero = document.getElementById("hero");
+      const filling = !!hero && hero.getBoundingClientRect().bottom >= window.innerHeight - 2;
+      document.documentElement.classList.toggle("hero-open", filling);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", overHero ? "#002800" : "#f7e9dc");
+    };
+    syncChrome();
+    window.addEventListener("scroll", syncChrome, { passive: true });
+    window.addEventListener("resize", syncChrome);
+    return () => {
+      window.removeEventListener("scroll", syncChrome);
+      window.removeEventListener("resize", syncChrome);
+    };
+  }, [overHero]);
+
   const light = overHero && !scrolled && !mobileOpen;
 
   return (
