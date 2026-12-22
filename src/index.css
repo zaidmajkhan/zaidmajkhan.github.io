@@ -338,11 +338,10 @@
     min-height: 100lvh;
     color: var(--color-cream);
     background:
-      radial-gradient(ellipse 46% 52% at 88% 18%, rgba(52, 211, 153, 0.62), transparent 58%),
-      radial-gradient(ellipse 34% 30% at 74% 46%, rgba(16, 185, 129, 0.42), transparent 64%),
-      radial-gradient(ellipse 28% 24% at 62% 22%, rgba(200, 232, 106, 0.2), transparent 60%),
-      radial-gradient(ellipse 36% 28% at 8% 86%, rgba(200, 232, 106, 0.16), transparent 58%),
-      linear-gradient(122deg, #00140a 0%, #002800 32%, #0b4f32 58%, #12805a 78%, #04301c 100%);
+      radial-gradient(ellipse 34% 38% at 88% 24%, rgba(16, 185, 129, 0.26), transparent 62%),
+      radial-gradient(ellipse 24% 20% at 74% 36%, rgba(52, 211, 153, 0.12), transparent 68%),
+      radial-gradient(ellipse 20% 16% at 66% 16%, rgba(200, 232, 106, 0.07), transparent 64%),
+      linear-gradient(168deg, #001208 0%, #00240c 36%, #032616 70%, #00140a 100%);
   }
   .hero-forest::before {
     content: "";
@@ -351,8 +350,8 @@
     inset: 0;
     z-index: 0;
     background:
-      linear-gradient(112deg, transparent 34%, rgba(247, 233, 220, 0.05) 46%, rgba(167, 243, 208, 0.22) 52%, rgba(52, 211, 153, 0.16) 57%, transparent 68%),
-      radial-gradient(ellipse 70% 36% at 78% 8%, rgba(236, 253, 245, 0.16), transparent 62%);
+      linear-gradient(118deg, transparent 46%, rgba(167, 243, 208, 0.07) 58%, transparent 72%),
+      radial-gradient(ellipse 42% 26% at 84% 14%, rgba(236, 253, 245, 0.07), transparent 66%);
     mix-blend-mode: screen;
   }
   .hero-shell {
@@ -725,8 +724,14 @@
       border-top-color: transparent;
       padding-top: 0.15rem;
     }
+    .hero-forest {
+      background:
+        radial-gradient(ellipse 62% 28% at 82% 64%, rgba(16, 185, 129, 0.16), transparent 66%),
+        radial-gradient(ellipse 40% 22% at 70% 18%, rgba(52, 211, 153, 0.08), transparent 70%),
+        linear-gradient(180deg, #001208 0%, #00240c 46%, #032414 78%, #001208 100%);
+    }
     .hero-canvas {
-      opacity: 0.96;
+      opacity: 1;
       mask-image:
         linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 32%, #000 54%),
         linear-gradient(180deg, transparent 22%, #000 40%, #000 78%, transparent 92%);
