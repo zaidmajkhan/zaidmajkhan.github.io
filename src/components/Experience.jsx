@@ -63,7 +63,7 @@ export default function Experience() {
               <article className="exp-row grid gap-3 md:grid-cols-[10rem_1fr] md:gap-8">
                 <div className="timeline-meta">
                   <p className="text-sm font-bold text-lime">{item.date}</p>
-                  <p className="mt-0.5 text-[0.62rem] font-extrabold tracking-[0.14em] text-cream/50 uppercase">{item.type}</p>
+                  <p className="mt-0.5 text-[0.62rem] font-extrabold tracking-[0.14em] text-cream/70 uppercase">{item.type}</p>
                 </div>
                 <div className="timeline-body">
                   <h3 className="display-md text-cream">{item.title}</h3>
@@ -73,7 +73,7 @@ export default function Experience() {
                       href={item.link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-3 inline-flex min-h-11 items-center text-sm font-bold tracking-[0.08em] text-lime uppercase hover:text-copper transition-colors focus-ring"
+                      className="mt-3 inline-flex min-h-11 items-center text-sm font-bold tracking-[0.08em] text-lime uppercase hover:text-cream transition-colors focus-ring"
                     >
                       {item.link.label} ↗
                     </a>

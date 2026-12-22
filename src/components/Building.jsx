@@ -73,7 +73,7 @@ export default function Building() {
           {PROJECTS.map((p) => (
             <article key={p.num} className="project-card depth-card surface flex flex-col p-5 md:p-6">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-display text-2xl tracking-[-0.03em] text-forest/35 md:text-3xl">
+                <span className="font-display text-2xl tracking-[-0.03em] text-forest/68 md:text-3xl">
                   {p.num}
                 </span>
                 <span className={TAG_CLASS[p.tag] || "chip"}>{p.tag}</span>
