@@ -2,9 +2,6 @@
 const siteConfig = {
   url: "https://zaidmajkhan.dev",
   plausibleDomain: "zaidmajkhan.dev",
-  /** File lives at public/assets/Zaid Khan - Main Resume.pdf */
-  resumeUrl: "/assets/Zaid%20Khan%20-%20Main%20Resume.pdf",
-  resumeDownloadName: "Zaid Khan - Main Resume.pdf",
   contactEmail: "zaidmajkhan@gmail.com",
   /**
    * Contact form backend (pick one — first match wins):

@@ -1,11 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import siteConfig from "../config/siteConfig.js";
 
 const TOPICS = [
   { value: "recruiter", label: "Internship" },
+  { value: "resume", label: "Resume" },
   { value: "collab", label: "Collab" },
   { value: "other", label: "Other" },
 ];
+
+const RESUME_MESSAGE = "I would like to request your resume.";
 
 function getBackend() {
   if (siteConfig.formspreeEndpoint) return "formspree";
@@ -30,6 +33,16 @@ export default function Contact() {
   const [success, setSuccess] = useState(false);
   const [status, setStatus] = useState("");
 
+  useEffect(() => {
+    const openRequest = () => {
+      setSuccess(false);
+      setTopic("resume");
+      setMessage((current) => current || RESUME_MESSAGE);
+    };
+    window.addEventListener("resume-request", openRequest);
+    return () => window.removeEventListener("resume-request", openRequest);
+  }, []);
+
   async function onSubmit(e) {
     e.preventDefault();
     const backend = getBackend();
@@ -44,7 +57,7 @@ export default function Contact() {
         const data = await res.json(); if (!res.ok || data.success === false) throw new Error("fail");
         setSuccess(true); return;
       } else {
-        res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(siteConfig.formsubmitEmail)}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ name, email: formEmail, inquiry_type: topic, message, _subject: "New inquiry from zaidmajkhan.dev", _captcha: "false" }) });
+        res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(siteConfig.formsubmitEmail)}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ name, email: formEmail, inquiry_type: topic, message, _subject: topic === "resume" ? "Resume request from zaidmajkhan.dev" : "New inquiry from zaidmajkhan.dev", _captcha: "false" }) });
       }
       if (!res.ok) throw new Error("fail");
       setSuccess(true);
@@ -81,7 +94,7 @@ export default function Contact() {
               <div className="flex min-h-56 flex-col justify-center text-center">
                 <p className="eyebrow text-forest-bright">Sent</p>
                 <h3 className="mt-3 display-md">Message locked in.</h3>
-                <p className="mt-3 text-ink-muted">I&apos;ll reply within 24 hours on weekdays.</p>
+                <p className="mt-3 text-ink-muted">{topic === "resume" ? "I'll reply if I can share the resume." : "I'll reply within 24 hours on weekdays."}</p>
                 <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" className="btn btn-copper mx-auto mt-6 w-fit track-cta" data-track="LinkedIn After Submit">Open LinkedIn</a>
               </div>
             ) : (

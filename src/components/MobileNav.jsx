@@ -1,5 +1,3 @@
-import siteConfig from "../config/siteConfig.js";
-
 const LINKS = [
   { href: "#about", label: "About" },
   { href: "#building", label: "Building" },
@@ -14,13 +12,16 @@ export default function MobileNav({ mobileOpen, setMobileOpen }) {
     <div className="fixed inset-0 z-40 bg-cream/97 pt-24 backdrop-blur-xl lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
       <div className="wrap flex flex-col gap-1">
         <a
-          href={siteConfig.resumeUrl}
+          href="#contact"
           className="btn btn-green mb-4 min-h-11 w-full track-cta focus-ring"
-          data-track="Resume Mobile"
-          download={siteConfig.resumeDownloadName}
-          onClick={() => setMobileOpen(false)}
+          data-track="Request Resume Mobile"
+          data-resume-request
+          onClick={() => {
+            window.dispatchEvent(new CustomEvent("resume-request"));
+            setMobileOpen(false);
+          }}
         >
-          Download resume
+          Request resume
         </a>
         {LINKS.map((item) => (
           <a

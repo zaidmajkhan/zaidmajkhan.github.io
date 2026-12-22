@@ -70,7 +70,7 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 reveal" style={{ transitionDelay: "140ms" }}>
-              <a href={siteConfig.resumeUrl} className="btn btn-cream track-cta" data-track="Resume Hero" download={siteConfig.resumeDownloadName}>Download resume</a>
+              <a href="#contact" className="btn btn-cream track-cta" data-track="Request Resume Hero" data-resume-request>Request resume</a>
               <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" className="social-icon-btn track-cta" data-track="LinkedIn Hero" aria-label="LinkedIn profile"><IconLinkedIn className="w-5 h-5" /></a>
               <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer" className="social-icon-btn track-cta" data-track="GitHub Hero" aria-label="GitHub profile"><IconGitHub className="w-5 h-5" /></a>
               <a href="#experience" className="btn btn-ghost-cream track-cta" data-track="View Experience">See experience</a>
