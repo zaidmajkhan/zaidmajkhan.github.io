@@ -54,7 +54,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section section-quiet scroll-mt-24 relative overflow-hidden">
+    <section id="contact" className="section section-quiet relative overflow-hidden">
       <div className="wrap">
         <div className="card max-w-3xl mx-auto text-center reveal">
           <p className="eyebrow">05 — Contact</p>

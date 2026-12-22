@@ -108,7 +108,7 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       const target = document.getElementById(href.slice(1));
       if (!target) return;
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 72;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY);
       if (lenis) lenis.scrollTo(top, { duration: 1.55 });
       else window.scrollTo({ top, behavior: "smooth" });
     };

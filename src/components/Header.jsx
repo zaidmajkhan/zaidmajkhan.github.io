@@ -11,26 +11,39 @@ const NAV = [
 
 export default function Header({ mobileOpen, setMobileOpen }) {
   const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(true);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+      const hero = document.getElementById("hero");
+      setOverHero(!!hero && hero.getBoundingClientRect().bottom > 92);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
+  const light = overHero && !scrolled && !mobileOpen;
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
+    <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4 ${light ? "is-over-hero" : ""}`}>
       <div
         className={`wrap flex items-center justify-between rounded-2xl px-3 py-2 transition-[background,box-shadow,border-color,backdrop-filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:px-4 ${
-          scrolled
+          scrolled || mobileOpen
             ? "border border-forest/10 bg-cream/95 shadow-[0_10px_36px_rgba(0,40,0,0.08)] backdrop-blur-xl"
             : "border border-transparent bg-transparent shadow-none"
         }`}
       >
         <a
           href="#hero"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center font-display text-[1.7rem] leading-none tracking-[-0.03em] text-forest focus-ring"
+          className={`inline-flex min-h-11 min-w-11 items-center justify-center font-display text-[1.7rem] leading-none tracking-[-0.03em] focus-ring ${
+            light ? "text-cream" : "text-forest"
+          }`}
           aria-label="Zaid Khan — back to top"
         >
           ZK
@@ -47,20 +60,26 @@ export default function Header({ mobileOpen, setMobileOpen }) {
         <div className="hidden items-center gap-2 lg:flex">
           <a
             href={siteConfig.resumeUrl}
-            className="btn btn-ghost track-cta focus-ring"
+            className={`btn track-cta focus-ring ${light ? "btn-ghost-cream" : "btn-ghost"}`}
             data-track="Resume Header"
             download={siteConfig.resumeDownloadName}
           >
             Resume
           </a>
-          <a href="#contact" className="btn btn-green track-cta focus-ring" data-track="Contact Header">
+          <a
+            href="#contact"
+            className={`btn track-cta focus-ring ${light ? "btn-cream" : "btn-green"}`}
+            data-track="Contact Header"
+          >
             Contact
           </a>
         </div>
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-forest/25 text-forest focus-ring lg:hidden"
+          className={`grid h-11 w-11 place-items-center rounded-full border focus-ring lg:hidden ${
+            light ? "border-cream/70 text-cream" : "border-forest/25 text-forest"
+          }`}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(!mobileOpen)}
