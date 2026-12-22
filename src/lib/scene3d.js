@@ -451,75 +451,6 @@ function buildRocket(colors, scale = 1) {
   };
 }
 
-function solidMesh(group, geo, color, extras = {}) {
-  const mesh = new THREE.Mesh(
-    geo,
-    new THREE.MeshLambertMaterial({
-      color,
-      transparent: extras.opacity != null && extras.opacity < 1,
-      opacity: extras.opacity ?? 1,
-      depthWrite: extras.depthWrite ?? true,
-    }),
-  );
-  group.add(mesh);
-  return mesh;
-}
-
-/** Solid hero rocket — filled body, nose, fins, and window. */
-function buildSolidRocket(colors, scale = 1) {
-  const group = new THREE.Group();
-  group.scale.setScalar(scale);
-
-  const body = solidMesh(group, new THREE.CylinderGeometry(0.22, 0.28, 1.15, 20), 0xf7e9dc);
-  body.position.y = 0.1;
-
-  const nose = solidMesh(group, new THREE.ConeGeometry(0.22, 0.42, 20), colors.primary);
-  nose.position.y = 0.88;
-
-  const collar = solidMesh(group, new THREE.TorusGeometry(0.245, 0.028, 8, 28), colors.mid);
-  collar.rotation.x = Math.PI / 2;
-  collar.position.y = 0.55;
-
-  const window = solidMesh(group, new THREE.SphereGeometry(0.075, 16, 12), 0x0d6b48);
-  window.position.set(0, 0.28, 0.2);
-  window.scale.z = 0.45;
-
-  const rim = solidMesh(group, new THREE.TorusGeometry(0.09, 0.016, 8, 20), colors.primary);
-  rim.position.set(0, 0.28, 0.23);
-
-  const fins = [];
-  for (let i = 0; i < 3; i++) {
-    const fin = solidMesh(group, new THREE.ConeGeometry(0.14, 0.38, 4), colors.mid);
-    const a = (i / 3) * Math.PI * 2;
-    fin.position.set(Math.cos(a) * 0.32, -0.42, Math.sin(a) * 0.32);
-    fin.rotation.z = Math.cos(a) * 0.55;
-    fin.rotation.x = Math.sin(a) * 0.55;
-    fins.push(fin);
-  }
-
-  const nozzle = solidMesh(group, new THREE.CylinderGeometry(0.16, 0.22, 0.18, 16), 0x0a3318);
-  nozzle.position.y = -0.58;
-
-  const flame = solidMesh(group, new THREE.ConeGeometry(0.14, 0.45, 10), colors.primary, {
-    opacity: 0.85,
-    depthWrite: false,
-  });
-  flame.rotation.x = Math.PI;
-  flame.position.y = -0.92;
-
-  return {
-    group,
-    tick(t, thrust = 1) {
-      group.rotation.y = t * 0.55;
-      fins.forEach((f, i) => {
-        f.rotation.y = t * 0.4 + i;
-      });
-      flame.scale.setScalar(0.75 + Math.sin(t * 14) * 0.28 * thrust);
-      flame.material.opacity = 0.55 + Math.sin(t * 11) * 0.2 * thrust;
-    },
-  };
-}
-
 /** Wireframe locomotive — kept for compatibility. */
 function buildTrain(colors, scale = 1) {
   const group = new THREE.Group();
@@ -743,7 +674,7 @@ export function initHeroScene(container) {
     const narrow = isNarrow();
     const reduced = prefersReduced();
     const systems = buildSystems(colors, narrow ? 0.34 : 1.05);
-    const rocket = buildSolidRocket(colors, narrow ? 0.4 : 0.46);
+    const rocket = buildRocket(colors, narrow ? 0.2 : 0.42);
 
     systems.group.position.set(narrow ? 0.55 : 1.7, narrow ? 1.18 : 0.28, -0.15);
 
@@ -764,8 +695,8 @@ export function initHeroScene(container) {
 
         const a = t * 0.55;
         rocket.group.position.set(
-          Math.cos(a) * (narrow ? 0.2 : 1.85) + (narrow ? 0.55 : 0.7),
-          Math.sin(a * 1.15) * (narrow ? 0.1 : 0.48) + (narrow ? 0.96 : -0.05),
+          Math.cos(a) * (narrow ? 0.55 : 2.05) + (narrow ? 0.85 : 0.55),
+          Math.sin(a * 1.15) * (narrow ? 0.22 : 0.8) + (narrow ? 1.12 : 0.28),
           Math.sin(a) * 0.9 - 0.4,
         );
         rocket.group.rotation.z = -0.9 + Math.sin(a) * 0.25;
@@ -777,14 +708,6 @@ export function initHeroScene(container) {
     });
 
     if (!renderer || !world) return dispose || (() => {});
-
-    dispose.scene.add(new THREE.AmbientLight(0xf7e9dc, 0.72));
-    const key = new THREE.DirectionalLight(0xc8e86a, 1.15);
-    key.position.set(2.4, 3.2, 4);
-    dispose.scene.add(key);
-    const fill = new THREE.DirectionalLight(0x34d399, 0.45);
-    fill.position.set(-2.5, -0.4, 2);
-    dispose.scene.add(fill);
 
     world.add(systems.group, rocket.group);
     extras.dust = makeParticles(world, narrow ? 16 : 24, colors.primary, 3.6, 0.011, 0.28);
