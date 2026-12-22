@@ -26,9 +26,10 @@ export default function PlanetBackdrop({ visible = true }) {
       const size = el.offsetHeight || 1;
       const vh = window.innerHeight;
       const vw = window.innerWidth;
-      const pad = Math.max(72, vh * 0.08);
-      const centerY = pad + progress * Math.max(0, vh - pad * 2);
-      const y = centerY - size / 2;
+      const topClear = Math.max(108, vh * 0.14);
+      const bottomPad = Math.max(36, vh * 0.06);
+      const travel = Math.max(0, vh - topClear - bottomPad - size);
+      const y = topClear + progress * travel;
       const scrollX = Math.sin(progress * Math.PI * 2) * Math.min(44, vw * 0.034);
 
       el.style.setProperty("--planet-x", `${scrollX}px`);
