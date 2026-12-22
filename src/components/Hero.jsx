@@ -1,7 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import siteConfig from "../config/siteConfig.js";
 import { useHeroParallax } from "../hooks/useHeroParallax.js";
-import HeroNetwork from "./HeroNetwork.jsx";
 
 function IconLinkedIn({ className }) {
   return (
@@ -21,29 +20,11 @@ function IconGitHub({ className }) {
 
 export default function Hero() {
   const shellRef = useRef(null);
-  const canvasRef = useRef(null);
   useHeroParallax(shellRef);
-
-  useEffect(() => {
-    let cleanup = () => {};
-    let cancelled = false;
-    (async () => {
-      try {
-        const { initHeroScene } = await import("../lib/scene3d.js");
-        if (cancelled || !canvasRef.current) return;
-        cleanup = initHeroScene(canvasRef.current) || (() => {});
-      } catch {
-        cleanup = () => {};
-      }
-    })();
-    return () => { cancelled = true; cleanup(); };
-  }, []);
 
   return (
     <section id="hero" className="relative pt-[5.4rem] pb-8 px-6 md:px-8 md:pt-[6rem] md:pb-10">
       <div ref={shellRef} className="relative w-full wrap">
-        <div ref={canvasRef} className="absolute inset-0 -z-10 hero-canvas" aria-hidden="true" />
-
         <div className="relative z-10 grid gap-7 md:grid-cols-[1fr_360px] md:items-end">
           <div className="grid gap-5">
             <p className="eyebrow reveal">Applied AI · Operations · SWE · ISE · Summer 2027</p>
