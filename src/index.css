@@ -291,8 +291,10 @@
 
   /* Section rhythm — alternate bands + soft paper grain */
   .section {
-    padding-block: clamp(2.75rem, 5vw, 4.25rem);
+    padding-top: 6.5rem;
+    padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
     position: relative;
+    scroll-margin-top: 0;
   }
   .section::before {
     content: "";
@@ -316,7 +318,8 @@
   }
   @media (min-width: 1024px) {
     .section {
-      padding-block: clamp(3rem, 4.2vw, 4.5rem);
+      padding-top: 6.75rem;
+      padding-bottom: clamp(3rem, 4.2vw, 4.5rem);
     }
   }
 
