@@ -60,7 +60,6 @@ export default function PlanetBackdrop({ visible = true }) {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     if (!attachLenis()) {
-      /* Lenis may boot after this effect */
       lenisTimer = window.setInterval(() => {
         if (attachLenis()) window.clearInterval(lenisTimer);
       }, 250);
@@ -82,7 +81,7 @@ export default function PlanetBackdrop({ visible = true }) {
       aria-hidden="true"
       role="presentation"
     >
-      <SaturnLogo className="planet-logo" />
+      <SaturnLogo className="planet-logo" style={{ color: "var(--color-forest)" }} />
     </div>
   );
 }

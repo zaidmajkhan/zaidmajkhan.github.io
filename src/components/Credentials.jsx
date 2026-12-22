@@ -1,34 +1,9 @@
 const CREDS = [
-  {
-    year: "Jul '26",
-    title: "CITI / Huron IRB",
-    badge: "Certified",
-    desc: "Human subjects training for ACE Lab research.",
-  },
-  {
-    year: "Oct '25",
-    title: "CPhT (PTCB) + Texas RPhT",
-    badge: "Licensed",
-    desc: "National PTCB exam and Texas State Board of Pharmacy registration.",
-  },
-  {
-    year: "Aug '26",
-    title: "Nebius Agentic AI Builder",
-    badge: "Certified",
-    desc: "Agentic AI builder certification.",
-  },
-  {
-    year: "Fall '25",
-    title: "Engineering Academies Resume Challenge",
-    badge: "Winner",
-    desc: "Sole winner across all 13 TAMU Engineering Academy campuses.",
-  },
-  {
-    year: "Jun–Nov '26",
-    title: "Handshake AI — LLM Evaluation Specialist",
-    badge: "2026",
-    desc: "Projects Lighthouse, Lizard, and Hedgehog: finance prompts, grading rubrics, and image/video evaluation.",
-  },
+  { year: "Jul '26", title: "CITI / Huron IRB", badge: "Certified", desc: "Human subjects training for ACE Lab research." },
+  { year: "Oct '25", title: "CPhT (PTCB) + Texas RPhT", badge: "Licensed", desc: "National PTCB exam and Texas State Board of Pharmacy registration." },
+  { year: "Aug '26", title: "Nebius Agentic AI Builder", badge: "Certified", desc: "Agentic AI builder certification." },
+  { year: "Fall '25", title: "Engineering Academies Resume Challenge", badge: "Winner", desc: "Sole winner across all 13 TAMU Engineering Academy campuses." },
+  { year: "Jun–Nov '26", title: "Handshake AI — LLM Evaluation Specialist", badge: "2026", desc: "Projects Lighthouse, Lizard, and Hedgehog: finance prompts, grading rubrics, and image/video evaluation." },
 ];
 
 const STATS = [
@@ -44,14 +19,16 @@ export default function Credentials() {
       <div className="wrap relative z-10">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow reveal text-green">04 — Proof</p>
-          <h2 className="pin-title display-lg mt-3 text-forest">Proof, not posture.</h2>
+          <h2 className="pin-title display-lg mt-3 text-forest reveal" style={{ transitionDelay: "40ms" }}>
+            Proof, not posture.
+          </h2>
         </div>
 
         <div className="proof-stats stagger-children mt-10 grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-4">
           {STATS.map((s) => (
-            <div key={s.label} className="stat-cell text-center md:text-left">
+            <div key={s.label} className="stat-cell text-center md:text-left reveal">
               <span
-                className="font-display text-5xl leading-none tracking-[-0.04em] text-forest md:text-[3.25rem]"
+                className="font-display text-4xl md:text-5xl leading-none tracking-[-0.04em] text-forest md:text-[3.25rem]"
                 {...(s.count
                   ? {
                       "data-count": s.count,
@@ -62,7 +39,7 @@ export default function Credentials() {
               >
                 {s.val}
               </span>
-              <span className="mt-2 block text-[0.68rem] font-extrabold tracking-[0.12em] text-mute uppercase">
+              <span className="mt-2 block text-[0.75rem] font-extrabold tracking-[0.1em] text-ink uppercase">
                 {s.label}
               </span>
             </div>
@@ -71,15 +48,13 @@ export default function Credentials() {
 
         <ul className="cred-grid stagger-children mt-10 border-t border-forest/12 pt-2">
           {CREDS.map((c) => (
-            <li key={c.title} className="cred-item">
+            <li key={c.title} className="cred-item reveal">
               <span className="text-sm font-bold text-green">{c.year}</span>
               <div>
-                <p className="font-display text-lg leading-snug tracking-[-0.03em] text-forest">
-                  {c.title}
-                </p>
-                <p className="mt-1 text-sm leading-[1.6] text-mute">{c.desc}</p>
+                <p className="display-md text-forest">{c.title}</p>
+                <p className="mt-1 text-sm leading-[1.6] text-ink-muted">{c.desc}</p>
               </div>
-              <span className="chip w-fit">{c.badge}</span>
+              <span className="chip chip--planned justify-self-end">{c.badge}</span>
             </li>
           ))}
         </ul>
