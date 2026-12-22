@@ -200,7 +200,7 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       return observer;
     };
 
-    const io = makeObserver({ root: null, rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+    const io = makeObserver({ root: null, rootMargin: "0px 0px 18% 0px", threshold: 0.01 });
     const contactIo = makeObserver({ root: null, rootMargin: "0px 0px 32% 0px", threshold: 0.01 });
 
     const observeEl = (el) => {

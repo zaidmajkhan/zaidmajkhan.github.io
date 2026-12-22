@@ -1022,7 +1022,7 @@ html.reveals-armed.motion-on .depth-card.in,
 html.reveals-armed.motion-on .project-card.in,
 html.reveals-armed.motion-on .cred-item.in,
 html.reveals-armed.motion-on .timeline-item.in {
-  animation: reveal-up var(--duration-major) var(--ease-enter) both;
+  animation: reveal-up 0.26s var(--ease-enter) both;
   animation-delay: var(--reveal-delay, 0ms);
 }
 
@@ -1038,7 +1038,7 @@ html.reveals-armed.motion-on .timeline-item.in {
 }
 
 html.reveals-armed.motion-on #contact .reveal.in {
-  animation-duration: 0.28s;
+  animation-duration: 0.26s;
 }
 
 html.reveals-armed.motion-on .rule-grow:not(.in) {
@@ -1046,7 +1046,7 @@ html.reveals-armed.motion-on .rule-grow:not(.in) {
   transform: scaleX(0);
 }
 html.reveals-armed.motion-on .rule-grow.in {
-  animation: rule-grow-in var(--duration-major) var(--ease-enter) both;
+  animation: rule-grow-in 0.26s var(--ease-enter) both;
   animation-delay: var(--reveal-delay, 0ms);
 }
 @keyframes rule-grow-in {
