@@ -7,6 +7,10 @@
   --color-cream-deep: #efe0cf;
   --color-forest: #002800;
   --color-forest-mid: #0a3318;
+  --color-forest-bright: #1d6b3a;
+  --color-copper: #8a4508;
+  --color-ink-muted: #5a6b5c;
+  --color-ink-subtle: #3d4f40;
   --color-panel: #0f3a20;
   --color-line: rgba(0, 40, 0, 0.14);
   --color-line-cream: rgba(247, 233, 220, 0.22);
@@ -113,6 +117,15 @@
     font-size: clamp(2.1rem, 4.6vw, 3.5rem);
   }
 
+  .display-md {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-optical-sizing: auto;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+  }
+
   /* Soft Lesse-style lines — never clip glyphs */
   .hero-line {
     display: block;
@@ -132,6 +145,13 @@
   .body {
     font-size: clamp(1rem, 1.2vw, 1.125rem);
     line-height: 1.6;
+  }
+
+  .body-strong {
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.6;
+    font-weight: 600;
+    color: var(--color-forest);
   }
 
   .btn {
@@ -211,6 +231,17 @@
     background: var(--color-forest) !important;
     color: var(--color-cream) !important;
   }
+  .btn-copper {
+    background: var(--color-forest);
+    color: var(--color-cream);
+    border-color: var(--color-forest);
+    box-shadow: 0 8px 24px rgba(0, 40, 0, 0.18);
+  }
+  .btn-copper:hover {
+    background: var(--color-forest-bright);
+    border-color: var(--color-forest-bright);
+    box-shadow: 0 12px 28px rgba(29, 107, 58, 0.4);
+  }
 
   .chip {
     display: inline-flex;
@@ -241,9 +272,9 @@
     color: #8a4508;
   }
   .chip--planned {
-    border-color: color-mix(in srgb, var(--color-mute) 35%, transparent);
+    border-color: color-mix(in srgb, var(--color-ink-subtle) 45%, transparent);
     background: transparent;
-    color: var(--color-mute);
+    color: var(--color-ink-subtle);
   }
   .chip--focus {
     border-color: color-mix(in srgb, var(--color-forest) 22%, transparent);
@@ -690,6 +721,18 @@
     border-radius: 1.15rem;
   }
 
+  .card {
+    border: 1px solid var(--color-line);
+    background: var(--color-cream-soft);
+    border-radius: 1.15rem;
+    padding: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .card {
+      padding: 1.75rem;
+    }
+  }
+
   .surface-dark {
     border: 1px solid rgba(247, 233, 220, 0.14);
     background: rgba(15, 58, 32, 0.55);
@@ -834,7 +877,7 @@
       color var(--duration-micro) var(--ease-hover),
       opacity var(--duration-micro) var(--ease-hover),
       letter-spacing var(--duration-micro) var(--ease-hover);
-    opacity: 0.85;
+    opacity: 1;
   }
   .project-card:hover .project-open {
     opacity: 1;
@@ -988,6 +1031,10 @@ html.reveals-armed.motion-on .timeline-item.in {
     translate: 0 0;
     opacity: 1;
   }
+}
+
+html.reveals-armed.motion-on #contact .reveal.in {
+  animation-duration: 0.28s;
 }
 
 html.reveals-armed.motion-on .rule-grow:not(.in) {

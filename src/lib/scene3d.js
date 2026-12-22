@@ -748,7 +748,7 @@ export function initLatticeScene(container) {
  * Intro loader — rocket launch + a few flybys (short-lived; disposed after intro).
  */
 export function initIntroScene(container) {
-  if (!container || prefersReduced()) return () => {};
+  if (!container) return () => {};
 
   try {
     const colors = palette("cream");
