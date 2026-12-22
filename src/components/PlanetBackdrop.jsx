@@ -24,13 +24,41 @@ export default function PlanetBackdrop({ visible = true }) {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, scroll / max));
 
-      const size = el.offsetHeight || 1;
       const vh = window.innerHeight;
       const vw = window.innerWidth;
       const topClear = Math.max(108, vh * 0.14);
       const bottomPad = Math.max(36, vh * 0.06);
-      const travel = Math.max(0, vh - topClear - bottomPad - size);
-      const y = topClear + progress * travel;
+      const gap = 18;
+
+      el.style.width = "";
+      el.style.height = "";
+      const naturalW = el.offsetWidth || 1;
+      const naturalH = el.offsetHeight || 1;
+
+      const divider = [...document.querySelectorAll("#hero .border-t")].find(
+        (node) => node.getClientRects().length > 0,
+      );
+      const dividerTop = divider?.getBoundingClientRect().top;
+      const dividerOnScreen =
+        typeof dividerTop === "number" && dividerTop > topClear + gap + 72 && dividerTop < vh;
+
+      let sizeH = naturalH;
+      if (dividerOnScreen) {
+        const maxH = dividerTop - gap - topClear;
+        if (maxH < naturalH) {
+          const ratio = Math.max(0.2, maxH / naturalH);
+          sizeH = naturalH * ratio;
+          el.style.width = `${naturalW * ratio}px`;
+          el.style.height = `${sizeH}px`;
+        }
+      }
+
+      const travel = Math.max(0, vh - topClear - bottomPad - sizeH);
+      let y = topClear + progress * travel;
+      if (dividerOnScreen) {
+        y = Math.min(y, dividerTop - gap - sizeH);
+      }
+      y = Math.max(0, y);
       const scrollX = Math.sin(progress * Math.PI * 2) * Math.min(44, vw * 0.034);
 
       el.style.setProperty("--planet-x", `${scrollX}px`);
