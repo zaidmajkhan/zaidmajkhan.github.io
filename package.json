@@ -4,8 +4,8 @@
   "version": "3.0.0",
   "type": "module",
   "scripts": {
-    "dev": "cp index.template.html index.html && vite",
-    "build": "cp index.template.html index.html && vite build && node scripts/sync-pages.js",
+    "dev": "node -e \"require('fs').copyFileSync('index.template.html', 'index.html')\" && vite",
+    "build": "node -e \"require('fs').copyFileSync('index.template.html', 'index.html')\" && vite build && node scripts/sync-pages.js",
     "preview": "vite preview"
   },
   "dependencies": {
