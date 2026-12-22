@@ -40,7 +40,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="hero" className="relative min-h-[85vh] flex items-center pt-16 pb-10 px-6 md:px-8">
+    <section id="hero" className="relative pt-[5.4rem] pb-8 px-6 md:px-8 md:pt-[6rem] md:pb-10">
       <div ref={shellRef} className="relative w-full wrap">
         <div ref={canvasRef} className="absolute inset-0 -z-10 hero-canvas" aria-hidden="true" />
 
