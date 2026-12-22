@@ -37,12 +37,12 @@ export default function Footer() {
               GitHub
             </a>
             <a
-              href={siteConfig.resumeUrl}
+              href="#contact"
               className="inline-flex min-h-11 items-center hover:text-green track-cta focus-ring"
-              data-track="Resume Footer"
-              download={siteConfig.resumeDownloadName}
+              data-track="Request Resume Footer"
+              data-resume-request
             >
-              Resume
+              Request resume
             </a>
           </div>
         </div>
