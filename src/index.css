@@ -306,7 +306,7 @@
     background: color-mix(in srgb, var(--color-cream-deep) 78%, var(--color-forest) 4%);
   }
   .section-quiet {
-    background: var(--color-cream-soft);
+    background: color-mix(in srgb, var(--color-cream-soft) 58%, transparent);
   }
   .section.band-forest::before {
     opacity: 0.018;
@@ -441,6 +441,9 @@
   }
   .planet-backdrop.is-on {
     opacity: 0.42;
+  }
+  .planet-backdrop.is-on-forest {
+    color: var(--color-cream);
   }
   .planet-logo {
     display: block;

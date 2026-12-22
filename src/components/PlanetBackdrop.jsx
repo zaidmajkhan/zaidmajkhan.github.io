@@ -36,6 +36,11 @@ export default function PlanetBackdrop({ visible = true }) {
       el.style.setProperty("--planet-y", `${y}px`);
       el.style.setProperty("--planet-scale", "1");
       el.dataset.progress = progress.toFixed(3);
+
+      const band = document.getElementById("experience");
+      const rect = band?.getBoundingClientRect();
+      const overForest = !!rect && rect.top < vh * 0.72 && rect.bottom > vh * 0.28;
+      el.classList.toggle("is-on-forest", overForest);
     };
 
     const schedule = () => {
@@ -83,7 +88,7 @@ export default function PlanetBackdrop({ visible = true }) {
       aria-hidden="true"
       role="presentation"
     >
-      <SaturnLogo className="planet-logo" style={{ color: "var(--color-forest)" }} />
+      <SaturnLogo className="planet-logo" />
     </div>
   );
 }
