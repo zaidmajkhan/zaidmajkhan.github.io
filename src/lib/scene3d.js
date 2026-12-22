@@ -672,17 +672,20 @@ export function initHeroScene(container) {
   try {
     const colors = palette("forest");
     const narrow = isNarrow();
+    const short = narrow && window.innerHeight < 740;
     const reduced = prefersReduced();
-    const systems = buildSystems(colors, narrow ? 0.34 : 1.05);
-    const rocket = buildRocket(colors, narrow ? 0.2 : 0.42);
+    const systems = buildSystems(colors, narrow ? (short ? 0.28 : 0.36) : 1.05);
+    const rocket = buildRocket(colors, narrow ? (short ? 0.14 : 0.18) : 0.42);
+    const latticeX = narrow ? (short ? 0.68 : 0.34) : 1.7;
+    const latticeY = narrow ? (short ? -0.88 : -0.55) : 0.28;
 
-    systems.group.position.set(narrow ? 0.55 : 1.7, narrow ? 1.18 : 0.28, -0.15);
+    systems.group.position.set(latticeX, latticeY, -0.15);
 
     const extras = { dust: null };
 
     const { dispose, world, renderer } = runScene(container, {
       fov: 36,
-      z: narrow ? 5.8 : 5.15,
+      z: narrow ? 5.65 : 5.15,
       pointer: reduced ? 0 : 0.16,
       antialias: true,
       maxDpr: 1.5,
@@ -691,12 +694,12 @@ export function initHeroScene(container) {
         w.rotation.y = target.x * 0.18;
         w.rotation.x = target.y * 0.12;
         systems.tick(t * 0.72);
-        systems.group.position.y = (narrow ? 1.18 : 0.28) + Math.sin(t * 0.5) * 0.04;
+        systems.group.position.y = latticeY + Math.sin(t * 0.5) * 0.04;
 
         const a = t * 0.55;
         rocket.group.position.set(
-          Math.cos(a) * (narrow ? 0.55 : 2.05) + (narrow ? 0.85 : 0.55),
-          Math.sin(a * 1.15) * (narrow ? 0.22 : 0.8) + (narrow ? 1.12 : 0.28),
+          Math.cos(a) * (narrow ? (short ? 0.2 : 0.26) : 2.05) + (narrow ? (short ? 0.9 : 0.42) : 0.55),
+          Math.sin(a * 1.15) * (narrow ? 0.16 : 0.8) + (narrow ? (short ? -0.78 : -0.42) : 0.28),
           Math.sin(a) * 0.9 - 0.4,
         );
         rocket.group.rotation.z = -0.9 + Math.sin(a) * 0.25;
