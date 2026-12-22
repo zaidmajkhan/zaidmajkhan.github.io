@@ -981,10 +981,20 @@
   }
 
   .band-forest {
+    background: transparent;
+    color: var(--color-cream);
+  }
+  .forest-wash {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
     background:
       radial-gradient(ellipse 55% 40% at 88% 8%, rgba(200, 232, 106, 0.1), transparent 55%),
       linear-gradient(165deg, #002800 0%, #0a3318 55%, #002800 100%);
-    color: var(--color-cream);
   }
 
   .text-green {
