@@ -31,10 +31,11 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
     if (!reduced) {
       try {
         lenis = new Lenis({
-          duration: 0.8,
-          easing: (t) => t * (2 - t), // easeOutQuad - immediate response
+          duration: 1.7,
+          easing: (t) => 1 - Math.pow(1 - t, 5),
           smoothWheel: true,
           touchMultiplier: 1,
+          // Sync to display refresh without stacking extra work inside Lenis
           autoRaf: false,
         });
         const tick = (time) => {
@@ -75,13 +76,13 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
     };
 
     if (heroLines.length && waitedForIntro && !reduced) {
-      gsap.set(heroBits, { y: 10, opacity: 0 });
-      gsap.set(heroLines, { y: 14, opacity: 0, scale: 0.99 });
-      gsap.set(heroBtns, { y: 8, opacity: 0 });
-      gsap.set(".hero-canvas", { opacity: 0, scale: 0.98 });
+      gsap.set(heroBits, { y: 18, opacity: 0 });
+      gsap.set(heroLines, { y: 28, opacity: 0, scale: 0.97 });
+      gsap.set(heroBtns, { y: 16, opacity: 0 });
+      gsap.set(".hero-canvas", { opacity: 0, scale: 0.94 });
 
       heroTl = gsap.timeline({
-        delay: 0.06,
+        delay: 0.22,
         defaults: { ease: ENTER_EASE },
         onComplete: () => {
           gsap.set(heroTargets, { clearProps: "transform" });
@@ -90,12 +91,12 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       });
 
       heroTl
-        .to(".hero-canvas", { opacity: 0.85, scale: 1, duration: 0.5 }, 0)
-        .to(heroBits, { opacity: 1, y: 0, duration: 0.4, stagger: 0.05 }, 0.04)
-        .to(heroLines, { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.06 }, 0.06)
-        .to(heroBtns, { opacity: 1, y: 0, duration: 0.35, stagger: 0.05 }, 0.12);
+        .to(".hero-canvas", { opacity: 0.85, scale: 1, duration: 1.4 }, 0)
+        .to(heroBits, { opacity: 1, y: 0, duration: 1.05, stagger: 0.12 }, 0.12)
+        .to(heroLines, { opacity: 1, y: 0, scale: 1, duration: 1.25, stagger: 0.16 }, 0.2)
+        .to(heroBtns, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.5);
 
-      const heroFailsafe = window.setTimeout(showHero, 1500);
+      const heroFailsafe = window.setTimeout(showHero, 3400);
       cleanups.push(() => clearTimeout(heroFailsafe));
     } else {
       showHero();
@@ -108,7 +109,7 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       if (!target) return;
       e.preventDefault();
       const top = target.getBoundingClientRect().top + window.scrollY - 72;
-      if (lenis) lenis.scrollTo(top, { duration: 0.6 });
+      if (lenis) lenis.scrollTo(top, { duration: 1.55 });
       else window.scrollTo({ top, behavior: "smooth" });
     };
     const anchors = document.querySelectorAll('a[href^="#"]');
@@ -119,7 +120,7 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
     const onScroll = () => {
       const y =
         typeof window.__lenis?.scroll === "number" ? window.__lenis.scroll : window.scrollY || 0;
-      const marker = y + Math.min(140, window.innerHeight * 0.2);
+      const marker = y + Math.min(160, window.innerHeight * 0.22);
       let current = sections[0]?.id || "";
       for (const section of sections) {
         if (section.offsetTop <= marker) current = section.id;
@@ -196,7 +197,7 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
           reveal(el, staggerIndex(el) * REVEAL_STAGGER_MS);
         });
       },
-      { root: null, rootMargin: "0px 0px 10% 0px", threshold: 0.02 },
+      { root: null, rootMargin: "0px 0px -10% 0px", threshold: 0.08 },
     );
 
     collect().forEach((el) => {
