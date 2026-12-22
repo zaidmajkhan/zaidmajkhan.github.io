@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import siteConfig from "../config/siteConfig.js";
 
 const NAV = [
   { href: "#about", label: "About" },
@@ -76,12 +75,12 @@ export default function Header({ mobileOpen, setMobileOpen }) {
 
         <div className="hidden items-center gap-2 lg:flex">
           <a
-            href={siteConfig.resumeUrl}
+            href="#contact"
             className={`btn track-cta focus-ring ${light ? "btn-ghost-cream" : "btn-ghost"}`}
-            data-track="Resume Header"
-            download={siteConfig.resumeDownloadName}
+            data-track="Request Resume Header"
+            data-resume-request
           >
-            Resume
+            Request resume
           </a>
           <a
             href="#contact"

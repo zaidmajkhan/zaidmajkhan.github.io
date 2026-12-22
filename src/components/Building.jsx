@@ -25,7 +25,7 @@ const PROJECTS = [
     title: "ACE Lab + HFCS Lab",
     tag: "Active",
     tags: ["Human-centered design", "WordPress"],
-    body: "HyperCoach hypertension study analysis toward a predictive coaching model; CITI/IRB parent/caregiver interviews. WordPress site admin for acelab.tamu.edu. HFCS Lab haptic teleoperation data collection and analysis for remote medical exam.",
+    body: "Lab research, study support, and website administration.",
     href: "https://acelab.tamu.edu",
   },
   {
@@ -33,7 +33,7 @@ const PROJECTS = [
     title: "CVS Pharmacy Workflow",
     tag: "Live",
     tags: ["Process"],
-    body: "High-volume RxConnect ops for 200+ patients daily. Peak-hour sequencing rewrite drove a 47% wait-time cut.",
+    body: "Pharmacy operations, including a 47% wait reduction.",
     href: "#experience",
   },
   {
