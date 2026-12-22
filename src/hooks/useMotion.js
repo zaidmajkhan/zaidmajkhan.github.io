@@ -108,6 +108,9 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       const target = document.getElementById(href.slice(1));
       if (!target) return;
       e.preventDefault();
+      if (e.currentTarget.hasAttribute("data-resume-request")) {
+        window.dispatchEvent(new CustomEvent("resume-request"));
+      }
       const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY);
       if (lenis) lenis.scrollTo(top, { duration: 1.55 });
       else window.scrollTo({ top, behavior: "smooth" });

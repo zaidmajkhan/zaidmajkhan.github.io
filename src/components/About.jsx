@@ -3,7 +3,7 @@ const CURRENTLY = [
   [
     "Researching",
     "ACE Lab",
-    "HyperCoach analysis · parenting-app interviews · lab web admin",
+    "Lab research and operations support",
   ],
   [
     "Building",
@@ -13,12 +13,12 @@ const CURRENTLY = [
   [
     "Working",
     "CPhT · CVS Health",
-    "200+ patients/day · 47% wait reduction",
+    "47% wait reduction",
   ],
   [
     "Also",
     "Handshake AI · LLM Evaluation",
-    "Finance prompts, grading rubrics, and image/video evaluation",
+    "Model response and output evaluation",
   ],
 ];
 
