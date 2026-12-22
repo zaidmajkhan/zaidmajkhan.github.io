@@ -8,7 +8,7 @@ const CREDS = [
 const STATS = [
   { val: "3.8", label: "GPA", count: "3.8", decimals: "1" },
   { val: "47%", label: "Wait ↓ CVS", count: "47", suffix: "%" },
-  { val: "Winner", label: "Resume Ch.", count: null },
+  { val: "Winner", label: "Resume challenge", count: null },
   { val: "CPhT", label: "Licensed", count: null },
 ];
 
@@ -17,7 +17,7 @@ export default function Credentials() {
     <section id="credentials" className="section section-quiet relative overflow-hidden">
       <div className="wrap relative z-10">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow reveal text-green">04 — Proof</p>
+          <p className="eyebrow reveal text-green">04 Proof</p>
           <h2 className="pin-title display-lg mt-3 text-forest reveal" style={{ transitionDelay: "40ms" }}>
             Proof, not posture.
           </h2>

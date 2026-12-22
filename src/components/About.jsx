@@ -1,5 +1,5 @@
 const CURRENTLY = [
-  ["Studying", "ISEN @ Texas A&M", "3.8 GPA · Dec 2028"],
+  ["Studying", "ISEN @ Texas A&M", "Engineering Honors · 3.8 GPA · Dec 2028"],
   [
     "Researching",
     "ACE Lab",
@@ -41,13 +41,13 @@ export default function About() {
     <section id="about" className="section section-quiet relative overflow-hidden">
       <div className="wrap relative z-10">
         <div className="mx-auto max-w-3xl lg:mx-0 lg:max-w-3xl">
-          <p className="eyebrow reveal text-green">01 — About</p>
+          <p className="eyebrow reveal text-green">01 About</p>
           <h2 className="pin-title display-lg mt-4 text-balance text-forest">
             Systems that lose people deserve better engineering.
           </h2>
           <p className="body reveal mt-5 max-w-2xl text-mute">
             I grew up watching my family navigate a healthcare system that felt designed to lose
-            people in the cracks. An engineer looks at that and sees fixable problems — and the
+            people in the cracks. An engineer looks at that and sees fixable problems, and the
             toolkit is software as much as operations: Python agents, human-centered research,
             and pharmacy-floor process design. Long term, I want to build technology that helps
             people with disabilities live more independently.
