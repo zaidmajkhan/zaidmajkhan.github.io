@@ -11,8 +11,9 @@ const assets = join(root, "assets");
 
 mkdirSync(assets, { recursive: true });
 
-// Static files from public/assets (favicons, resume, etc.)
+// Static files from public/assets (favicons and other public files).
 cpSync(join(root, "public", "assets"), assets, { recursive: true });
+rmSync(join(assets, "Zaid Khan - Main Resume.pdf"), { force: true });
 
 // Drop prior hashed JS/CSS bundles (keep static names like favicon.svg)
 for (const name of readdirSync(assets)) {
