@@ -1042,6 +1042,11 @@ html:not(.motion-on) .timeline-item {
   animation: none !important;
 }
 
+/* Odd item in 2-col stagger grid spans full width */
+.stagger-children > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 @media print {
   .intro-overlay,
   .planet-backdrop,
