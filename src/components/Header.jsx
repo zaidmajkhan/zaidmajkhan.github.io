@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 const NAV = [
   { href: "#about", label: "About" },
-  { href: "#building", label: "Building" },
+  { href: "#building", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#credentials", label: "Proof" },
   { href: "#contact", label: "Contact" },
@@ -60,7 +60,7 @@ export default function Header({ mobileOpen, setMobileOpen }) {
           className={`inline-flex min-h-11 min-w-11 items-center justify-center font-display text-[1.7rem] leading-none tracking-[-0.03em] focus-ring ${
             light ? "text-cream" : "text-forest"
           }`}
-          aria-label="Zaid Khan — back to top"
+          aria-label="Zaid Khan, back to top"
         >
           ZK
         </a>
