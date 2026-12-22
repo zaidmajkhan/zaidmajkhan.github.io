@@ -1,6 +1,7 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import siteConfig from "../config/siteConfig.js";
 import { useHeroParallax } from "../hooks/useHeroParallax.js";
+import HeroNetwork from "./HeroNetwork.jsx";
 
 function IconLinkedIn({ className }) {
   return (
@@ -18,62 +19,73 @@ function IconGitHub({ className }) {
   );
 }
 
+const STATS = [
+  ["3.8", "GPA"],
+  ["47%", "Wait ↓ CVS"],
+  ["CPhT", "Licensed"],
+];
+
 export default function Hero() {
   const shellRef = useRef(null);
+  const canvasRef = useRef(null);
   useHeroParallax(shellRef);
 
-  return (
-    <section id="hero" className="relative pt-[5.4rem] pb-8 px-6 md:px-8 md:pt-[6rem] md:pb-10">
-      <div ref={shellRef} className="relative w-full wrap">
-        <div className="relative z-10 grid gap-7 md:grid-cols-[1fr_360px] md:items-end">
-          <div className="grid gap-5">
-            <p className="eyebrow reveal">Applied AI · Operations · SWE · ISE · Summer 2027</p>
+  useEffect(() => {
+    let cleanup = () => {};
+    let cancelled = false;
+    (async () => {
+      try {
+        const { initHeroScene } = await import("../lib/scene3d.js");
+        if (cancelled || !canvasRef.current) return;
+        cleanup = initHeroScene(canvasRef.current) || (() => {});
+      } catch {
+        cleanup = () => {};
+      }
+    })();
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
+  }, []);
 
-            <h1 className="display-xl reveal" style={{ transitionDelay: "40ms" }}>
+  return (
+    <section id="hero" className="hero-forest">
+      <div ref={shellRef} className="hero-shell">
+        <div className="hero-shell-media" aria-hidden="true">
+          <div ref={canvasRef} className="hero-canvas" />
+          <HeroNetwork className="hero-network--panel" />
+        </div>
+
+        <div className="hero-shell-content wrap">
+          <div className="relative z-10 grid max-w-xl gap-5">
+            <p className="eyebrow reveal text-lime">Applied AI · Operations · SWE · ISE · Summer 2027</p>
+
+            <h1 className="display-xl reveal text-cream" style={{ transitionDelay: "40ms" }}>
               <span className="block">Zaid</span>
-              <span className="block" style={{ color: "var(--color-forest-bright)" }}>Khan</span>
+              <span className="block text-lime">Khan</span>
             </h1>
 
-            <p className="body-strong reveal" style={{ transitionDelay: "100ms", maxWidth: "54ch" }}>
-              ISEN @ Texas A&M (3.8 GPA). Research labs in motion, a shipped Python agent, and pharmacy-floor systems engineered under pressure.
+            <p className="body-strong reveal text-cream/80" style={{ transitionDelay: "100ms", maxWidth: "54ch" }}>
+              ISEN @ Texas A&amp;M (3.8 GPA). Research labs in motion, a shipped Python agent, and pharmacy-floor systems engineered under pressure.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 reveal" style={{ transitionDelay: "140ms" }}>
-              <a href={siteConfig.resumeUrl} className="btn btn-ink track-cta" data-track="Resume Hero" download={siteConfig.resumeDownloadName}>Download resume</a>
+              <a href={siteConfig.resumeUrl} className="btn btn-cream track-cta" data-track="Resume Hero" download={siteConfig.resumeDownloadName}>Download resume</a>
               <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" className="social-icon-btn track-cta" data-track="LinkedIn Hero" aria-label="LinkedIn profile"><IconLinkedIn className="w-5 h-5" /></a>
               <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer" className="social-icon-btn track-cta" data-track="GitHub Hero" aria-label="GitHub profile"><IconGitHub className="w-5 h-5" /></a>
-              <a href="#experience" className="btn btn-ghost track-cta" data-track="View Experience">See experience</a>
+              <a href="#experience" className="btn btn-ghost-cream track-cta" data-track="View Experience">See experience</a>
             </div>
           </div>
 
-          <aside className="hidden lg:block reveal" style={{ transitionDelay: "120ms" }}>
-            <div className="grid grid-cols-3 gap-4 border-t border-line pt-6">
-              {[
-                ["3.8", "GPA"],
-                ["47%", "Wait ↓ CVS"],
-                ["CPhT", "Licensed"],
-              ].map(([v, l]) => (
-                <div key={l} className="stat-cell min-w-0 text-center">
-                  <p className="font-display text-[2.35rem] leading-none tracking-[-0.02em] whitespace-nowrap">{v}</p>
-                  <p className="text-[0.58rem] font-semibold tracking-[0.14em] uppercase text-ink-subtle mt-1">{l}</p>
+          <div className="relative z-10 mt-8 max-w-xl reveal" style={{ transitionDelay: "160ms" }}>
+            <div className="grid grid-cols-3 gap-4 border-t border-cream/25 pt-5">
+              {STATS.map(([v, l]) => (
+                <div key={l} className="stat-cell min-w-0 text-center sm:text-left">
+                  <p className="font-display text-2xl leading-none tracking-[-0.02em] whitespace-nowrap text-cream sm:text-[2.35rem]">{v}</p>
+                  <p className="mt-1 text-[0.55rem] font-semibold tracking-[0.14em] uppercase text-cream/75 sm:text-[0.58rem]">{l}</p>
                 </div>
               ))}
             </div>
-          </aside>
-        </div>
-
-        <div className="lg:hidden reveal mt-6" style={{ transitionDelay: "160ms" }}>
-          <div className="grid grid-cols-3 gap-4 border-t border-line pt-5">
-            {[
-              ["3.8", "GPA"],
-              ["47%", "Wait ↓ CVS"],
-              ["CPhT", "Licensed"],
-            ].map(([v, l]) => (
-              <div key={l} className="stat-cell text-center">
-                <p className="font-display text-2xl leading-none tracking-[-0.02em]">{v}</p>
-                <p className="text-[0.55rem] font-semibold tracking-[0.14em] uppercase text-ink-subtle mt-1">{l}</p>
-              </div>
-            ))}
           </div>
         </div>
       </div>
