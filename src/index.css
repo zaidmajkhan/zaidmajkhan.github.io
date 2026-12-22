@@ -395,30 +395,6 @@
     font-size: clamp(3.1rem, 9vw, 7rem);
   }
 
-  .hero-network {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    opacity: 0.55;
-  }
-  .hero-network--panel {
-    left: auto;
-    right: 0;
-    top: 8%;
-    bottom: 18%;
-    width: min(42%, 22rem);
-    opacity: 0.82;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 100%);
-  }
-  @media (max-width: 900px) {
-    .hero-network--panel {
-      width: 70%;
-      opacity: 0.5;
-    }
-  }
 
   .social-icon-btn {
     display: inline-flex;
@@ -680,15 +656,32 @@
 
   .hero-canvas {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 9%;
+    right: 1.25%;
+    bottom: 11%;
+    left: max(
+      50%,
+      calc((100% - min(1200px, 100% - 2rem)) / 2 + 36rem + 1.35rem)
+    );
+    width: calc(
+      100% - 1.25% - max(
+        50%,
+        calc((100% - min(1200px, 100% - 2rem)) / 2 + 36rem + 1.35rem)
+      )
+    );
+    height: calc(100% - 20%);
+    display: block;
     pointer-events: none;
-    opacity: 0.92;
+    opacity: 0.96;
     will-change: transform;
     transition: transform 0.12s linear;
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.2) 28%, #000 48%, #000 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.2) 28%, #000 48%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 94%, transparent 100%);
+  }
+  @media (max-width: 860px) {
+    .hero-canvas {
+      display: none;
+    }
   }
   @media (max-width: 700px) {
     .hero-forest,
@@ -730,22 +723,10 @@
         radial-gradient(ellipse 40% 22% at 70% 18%, rgba(52, 211, 153, 0.08), transparent 70%),
         linear-gradient(180deg, #001208 0%, #00240c 46%, #032414 78%, #001208 100%);
     }
-    .hero-canvas {
-      opacity: 1;
-      mask-image:
-        linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 32%, #000 54%),
-        linear-gradient(180deg, transparent 22%, #000 40%, #000 78%, transparent 92%);
-      -webkit-mask-image:
-        linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 32%, #000 54%),
-        linear-gradient(180deg, transparent 22%, #000 40%, #000 78%, transparent 92%);
-      mask-composite: intersect;
-      -webkit-mask-composite: source-in;
-    }
     header {
       padding-top: calc(0.55rem + env(safe-area-inset-top)) !important;
     }
   }
-  .hero-canvas canvas,
   .scene-mount canvas {
     display: block;
     width: 100% !important;
@@ -1177,7 +1158,6 @@ html:not(.motion-on) .timeline-item {
 @media print {
   .intro-overlay,
   .scroll-progress,
-  .hero-network,
   .hero-canvas,
   header,
   .skip-link {
