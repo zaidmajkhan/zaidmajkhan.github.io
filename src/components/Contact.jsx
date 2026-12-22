@@ -75,7 +75,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="reveal mt-8 max-w-xl mx-auto" style={{ transitionDelay: "100ms" }}>
+        <div className="reveal mt-8 max-w-xl mx-auto">
           <div className="card">
             {success ? (
               <div className="flex min-h-56 flex-col justify-center text-center">

@@ -990,6 +990,10 @@ html.reveals-armed.motion-on .timeline-item.in {
   }
 }
 
+html.reveals-armed.motion-on #contact .reveal.in {
+  animation-duration: 0.28s;
+}
+
 html.reveals-armed.motion-on .rule-grow:not(.in) {
   transform-origin: left center;
   transform: scaleX(0);

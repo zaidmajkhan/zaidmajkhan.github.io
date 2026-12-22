@@ -188,27 +188,31 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       /* ignore */
     }
 
-    const io = new IntersectionObserver(
-      (entries) => {
+    const makeObserver = (options) => {
+      const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
-          io.unobserve(el);
+          observer.unobserve(el);
           reveal(el, staggerIndex(el) * REVEAL_STAGGER_MS);
         });
-      },
-      { root: null, rootMargin: "0px 0px -10% 0px", threshold: 0.08 },
-    );
+      }, options);
+      return observer;
+    };
 
-    collect().forEach((el) => {
-      if (!el.classList.contains("in")) io.observe(el);
-    });
+    const io = makeObserver({ root: null, rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+    const contactIo = makeObserver({ root: null, rootMargin: "0px 0px 32% 0px", threshold: 0.01 });
+
+    const observeEl = (el) => {
+      if (!el || el.classList.contains("in")) return;
+      if (el.closest("#contact")) contactIo.observe(el);
+      else io.observe(el);
+    };
+
+    collect().forEach(observeEl);
 
     const mo = new MutationObserver(() => {
-      collect().forEach((el) => {
-        if (el.classList.contains("in")) return;
-        io.observe(el);
-      });
+      collect().forEach(observeEl);
     });
     mo.observe(document.getElementById("main-content") || document.body, {
       childList: true,
@@ -217,6 +221,7 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
 
     cleanups.push(() => {
       io.disconnect();
+      contactIo.disconnect();
       mo.disconnect();
       document.documentElement.classList.remove("reveals-armed");
     });
