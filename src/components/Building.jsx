@@ -56,7 +56,7 @@ const PROJECTS = [
 
 export default function Building() {
   return (
-    <section id="building" className="section scroll-mt-24">
+    <section id="building" className="section">
       <div className="wrap">
         <div className="mb-8 max-w-2xl">
           <p className="eyebrow reveal text-green">02 — Building</p>
