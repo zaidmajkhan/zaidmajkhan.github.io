@@ -49,8 +49,8 @@ export default function IntroOverlay({ active, onPrepare, onDone }) {
       }
     })();
 
-    const duration = 1.0;
-    const leaveMs = 350;
+    const duration = 2.1;
+    const leaveMs = 480;
     const obj = { v: 0 };
     const tween = gsap.to(obj, {
       v: 100,
