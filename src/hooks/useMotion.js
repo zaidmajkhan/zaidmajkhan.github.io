@@ -31,7 +31,7 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
     if (!reduced) {
       try {
         lenis = new Lenis({
-          duration: 1.7,
+          duration: 1.0,
           easing: (t) => 1 - Math.pow(1 - t, 5),
           smoothWheel: true,
           touchMultiplier: 1,
