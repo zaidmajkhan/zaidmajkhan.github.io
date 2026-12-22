@@ -77,7 +77,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="relative z-10 mt-8 max-w-xl reveal" style={{ transitionDelay: "160ms" }}>
+          <div className="hero-stats relative z-10 mt-8 max-w-xl reveal" style={{ transitionDelay: "160ms" }}>
             <div className="grid grid-cols-3 gap-4 border-t border-cream/25 pt-5">
               {STATS.map(([v, l]) => (
                 <div key={l} className="stat-cell min-w-0 text-center sm:text-left">
