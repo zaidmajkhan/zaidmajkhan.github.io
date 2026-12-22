@@ -1025,6 +1025,23 @@ html.reveals-armed.motion-on .rule-grow.in {
   }
 }
 
+/* Fallback: if motion never initializes (JS fails/disabled), show all content */
+html:not(.motion-on) .reveal,
+html:not(.motion-on) .pin-title,
+html:not(.motion-on) .stagger-children > *,
+html:not(.motion-on) .stat-cell,
+html:not(.motion-on) #experience article,
+html:not(.motion-on) .scene-mount,
+html:not(.motion-on) .depth-card,
+html:not(.motion-on) .project-card,
+html:not(.motion-on) .cred-item,
+html:not(.motion-on) .timeline-item {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  animation: none !important;
+}
+
 @media print {
   .intro-overlay,
   .planet-backdrop,

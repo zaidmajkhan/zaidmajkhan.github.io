@@ -128,10 +128,10 @@ export default function Hero() {
                 ["CPhT", "Licensed"],
               ].map(([v, l]) => (
                 <div key={l}>
-                  <p className="font-display text-2xl leading-none tracking-[-0.035em] text-cream md:text-[1.75rem]">
+                  <p className="font-display text-3xl leading-none tracking-[-0.035em] text-cream md:text-[2.25rem]">
                     {v}
                   </p>
-                  <p className="mt-1.5 text-[0.58rem] font-semibold tracking-[0.1em] text-cream/50 uppercase sm:text-[0.62rem] sm:tracking-[0.12em]">
+                  <p className="mt-2 text-[0.65rem] font-semibold tracking-[0.12em] text-cream/70 uppercase sm:text-[0.68rem] sm:tracking-[0.14em]">
                     {l}
                   </p>
                 </div>
