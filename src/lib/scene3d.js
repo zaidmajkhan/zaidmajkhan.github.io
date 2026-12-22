@@ -106,10 +106,10 @@ function bindResize(container, camera, renderer) {
 function palette(tone = "cream") {
   if (tone === "forest") {
     return {
-      primary: 0xc8e86a,
-      mid: 0x34d399,
+      primary: 0xd7f08a,
+      mid: 0x7ddeb8,
       soft: 0xf7e9dc,
-      deep: 0x86efac,
+      deep: 0xb7f0d0,
     };
   }
   return {
@@ -146,7 +146,7 @@ function makeOrbitRibbon(group, color, opacity = 0.22) {
 function buildSystems(colors, scale = 1) {
   const group = new THREE.Group();
   group.scale.setScalar(scale);
-  const shell = lineObj(group, new THREE.IcosahedronGeometry(0.98, 1), colors.primary, 0.5);
+  const shell = lineObj(group, new THREE.IcosahedronGeometry(0.98, 1), colors.primary, 0.62);
   const core = lineObj(group, new THREE.OctahedronGeometry(0.4, 0), colors.soft, 0.58);
   const inner = new THREE.Mesh(
     new THREE.IcosahedronGeometry(0.18, 0),
