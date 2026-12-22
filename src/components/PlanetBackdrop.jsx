@@ -7,6 +7,7 @@ import SaturnLogo from "./SaturnLogo.jsx";
  */
 export default function PlanetBackdrop({ visible = true }) {
   const ref = useRef(null);
+  const washRef = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -41,6 +42,14 @@ export default function PlanetBackdrop({ visible = true }) {
       const rect = band?.getBoundingClientRect();
       const overForest = !!rect && rect.top < vh * 0.72 && rect.bottom > vh * 0.28;
       el.classList.toggle("is-on-forest", overForest);
+      const wash = washRef.current;
+      if (wash && rect) {
+        const top = Math.max(0, rect.top);
+        const bottom = Math.min(vh, rect.bottom);
+        wash.style.top = `${top}px`;
+        wash.style.height = `${Math.max(0, bottom - top)}px`;
+        wash.style.opacity = bottom > top ? "1" : "0";
+      }
     };
 
     const schedule = () => {
@@ -82,13 +91,16 @@ export default function PlanetBackdrop({ visible = true }) {
   }, [visible]);
 
   return (
-    <div
-      ref={ref}
-      className={`planet-backdrop${visible ? " is-on" : ""}`}
-      aria-hidden="true"
-      role="presentation"
-    >
-      <SaturnLogo className="planet-logo" />
-    </div>
+    <>
+      <div ref={washRef} className="forest-wash" aria-hidden="true" />
+      <div
+        ref={ref}
+        className={`planet-backdrop${visible ? " is-on" : ""}`}
+        aria-hidden="true"
+        role="presentation"
+      >
+        <SaturnLogo className="planet-logo" />
+      </div>
+    </>
   );
 }
