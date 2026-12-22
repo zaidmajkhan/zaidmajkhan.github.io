@@ -109,7 +109,7 @@ export default function Contact() {
                     </div>
                   </div>
                   <label className="grid gap-2"><span className="form-label">Message</span><textarea className="form-input min-h-[140px]" value={message} onChange={(e) => setMessage(e.target.value)} required maxLength={1000} placeholder="Team, role, timeline…" /></label>
-                  <button type="submit" className="btn btn-forest" disabled={loading} data-track="Contact Form Submit">{loading ? "Sending…" : "Send message"}</button>
+                  <button type="submit" className="btn btn-ink track-cta" disabled={loading} data-track="Contact Form Submit">{loading ? "Sending…" : "Send message"}</button>
                   {status ? <p className="text-sm" style={{ color: "var(--color-copper)" }}>{status}</p> : null}
                 </form>
               </>
