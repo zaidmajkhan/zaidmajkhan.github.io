@@ -73,7 +73,7 @@ export default function Experience() {
                       href={item.link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-3 inline-flex min-h-11 items-center text-sm font-bold tracking-[0.08em] text-lime uppercase hover:text-copper transition-colors focus-ring"
+                      className="mt-3 inline-flex min-h-11 items-center text-sm font-bold tracking-[0.08em] text-lime uppercase hover:text-cream transition-colors focus-ring"
                     >
                       {item.link.label} ↗
                     </a>
