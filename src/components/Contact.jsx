@@ -20,7 +20,7 @@ function getBackend() {
 export default function Contact() {
   const email = siteConfig.contactEmail || siteConfig.formsubmitEmail;
   const mailto = useMemo(() => {
-    const subject = encodeURIComponent("Internship inquiry — Zaid Khan");
+    const subject = encodeURIComponent("Internship inquiry, Zaid Khan");
     const body = encodeURIComponent("Hi Zaid,\n\nI'm reaching out about:\n\n[Role / team / timeline]\n\nBest,\n");
     return `mailto:${email}?subject=${subject}&body=${body}`;
   }, [email]);
@@ -46,7 +46,7 @@ export default function Contact() {
   async function onSubmit(e) {
     e.preventDefault();
     const backend = getBackend();
-    if (!backend) { setStatus("Use LinkedIn or email — form backend not configured."); return; }
+    if (!backend) { setStatus("Use LinkedIn or email. The form backend is not configured."); return; }
     setLoading(true); setStatus("");
     try {
       let res;
@@ -62,7 +62,7 @@ export default function Contact() {
       if (!res.ok) throw new Error("fail");
       setSuccess(true);
       if (window.plausible) window.plausible("Contact Form Success");
-    } catch { setStatus(`Couldn't send — email ${email} directly.`); }
+    } catch { setStatus(`Couldn't send. Email ${email} directly.`); }
     finally { setLoading(false); }
   }
 
@@ -70,15 +70,15 @@ export default function Contact() {
     <section id="contact" className="section section-quiet relative overflow-hidden">
       <div className="wrap">
         <div className="card max-w-3xl mx-auto text-center reveal">
-          <p className="eyebrow">05 — Contact</p>
+          <p className="eyebrow">05 Contact</p>
           <h2 className="display-lg mt-2">
             Let&apos;s talk internships
             <br />
             <span style={{ color: "var(--color-forest-bright)" }}>&amp; what&apos;s next.</span>
           </h2>
           <p className="body mx-auto mt-4">
-            Summer 2027 — applied AI + operations, with SWE and ISE roles.
-            Recruiters — LinkedIn is fastest. Weekday replies within 24h.
+            Summer 2027 applied AI and operations, with SWE and ISE roles.
+            Recruiters: LinkedIn is fastest. Weekday replies within 24h.
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
@@ -100,7 +100,7 @@ export default function Contact() {
             ) : (
               <>
                 <p className="eyebrow text-forest-bright">Or send a message</p>
-                <p className="mt-2 text-sm text-ink-muted">Same note as LinkedIn — role, team, and timeline help most.</p>
+                <p className="mt-2 text-sm text-ink-muted">Same note as LinkedIn. Role, team, and timeline help most.</p>
                 <form className="mt-6 grid gap-5" onSubmit={onSubmit}>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="grid gap-2"><span className="form-label">Name</span><input className="form-input" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Your name" /></label>
