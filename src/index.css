@@ -272,9 +272,9 @@
     color: #8a4508;
   }
   .chip--planned {
-    border-color: color-mix(in srgb, var(--color-mute) 35%, transparent);
+    border-color: color-mix(in srgb, var(--color-ink-subtle) 45%, transparent);
     background: transparent;
-    color: var(--color-mute);
+    color: var(--color-ink-subtle);
   }
   .chip--focus {
     border-color: color-mix(in srgb, var(--color-forest) 22%, transparent);
@@ -877,7 +877,7 @@
       color var(--duration-micro) var(--ease-hover),
       opacity var(--duration-micro) var(--ease-hover),
       letter-spacing var(--duration-micro) var(--ease-hover);
-    opacity: 0.85;
+    opacity: 1;
   }
   .project-card:hover .project-open {
     opacity: 1;
