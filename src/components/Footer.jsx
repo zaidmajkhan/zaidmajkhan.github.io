@@ -19,6 +19,12 @@ export default function Footer() {
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-forest">
             <a
+              href={`mailto:${siteConfig.contactEmail}`}
+              className="inline-flex min-h-11 items-center hover:text-green focus-ring"
+            >
+              Email
+            </a>
+            <a
               href={siteConfig.linkedinUrl}
               target="_blank"
               rel="noreferrer"
