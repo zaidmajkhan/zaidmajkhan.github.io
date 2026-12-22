@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import siteConfig from "../config/siteConfig.js";
 import { useHeroParallax } from "../hooks/useHeroParallax.js";
-import HeroNetwork from "./HeroNetwork.jsx";
+import HeroQueue from "./HeroQueue.jsx";
 
 function IconLinkedIn({ className }) {
   return (
@@ -27,33 +27,13 @@ const STATS = [
 
 export default function Hero() {
   const shellRef = useRef(null);
-  const canvasRef = useRef(null);
   useHeroParallax(shellRef);
-
-  useEffect(() => {
-    let cleanup = () => {};
-    let cancelled = false;
-    (async () => {
-      try {
-        const { initHeroScene } = await import("../lib/scene3d.js");
-        if (cancelled || !canvasRef.current) return;
-        cleanup = initHeroScene(canvasRef.current) || (() => {});
-      } catch {
-        cleanup = () => {};
-      }
-    })();
-    return () => {
-      cancelled = true;
-      cleanup();
-    };
-  }, []);
 
   return (
     <section id="hero" className="hero-forest">
       <div ref={shellRef} className="hero-shell">
         <div className="hero-shell-media" aria-hidden="true">
-          <div ref={canvasRef} className="hero-canvas" />
-          <HeroNetwork className="hero-network--panel" />
+          <HeroQueue />
         </div>
 
         <div className="hero-shell-content wrap">
