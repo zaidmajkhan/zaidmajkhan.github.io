@@ -2,8 +2,8 @@ const ITEMS = [
   {
     date: "Jul 2026 — Now",
     type: "Research",
-    title: "ACE Lab, Texas A&M — Undergraduate Researcher (Dr. Sasangohar, Dr. Smith)",
-    body: "Analyzing HyperCoach hypertension data to build a predictive coaching model. Parent/caregiver interviews and lab website admin.",
+    title: "ACE Lab, Texas A&M — Undergraduate Researcher",
+    body: "Analyzed research data and supported lab operations.",
     link: {
       href: "https://acelab.tamu.edu",
       label: "acelab.tamu.edu",
@@ -12,32 +12,32 @@ const ITEMS = [
   {
     date: "Jul 2026 — Dec 2026",
     type: "Research",
-    title: "Human Factors & Cognitive Systems Lab — Research Volunteer (Dr. Ferris)",
-    body: "Collected and analyzed haptic teleoperation data for remote medical examination project.",
+    title: "Human Factors & Cognitive Systems Lab — Research Volunteer",
+    body: "Collected and analyzed study data.",
   },
   {
     date: "Mar 2025 — Now",
     type: "Healthcare",
     title: "CVS Health — Certified Pharmacy Technician",
-    body: "RxConnect for 200+ patients daily. Peak-hour sequencing rewrite — 47% wait reduction. CPhT (PTCB) + Texas RPhT.",
+    body: "Pharmacy operations, including a 47% wait reduction.",
   },
   {
     date: "Jun 2026 — Nov 2026",
     type: "AI",
-    title: "Handshake AI — LLM Evaluation Specialist (Projects Lighthouse, Lizard, Hedgehog)",
-    body: "Designed LLM evaluation rubrics to score frontier model responses on finance prompts. Evaluated AI-generated image/video outputs.",
+    title: "Handshake AI — LLM Evaluation Specialist",
+    body: "Evaluated model responses and generated image and video outputs.",
   },
   {
     date: "2025 — Dec 2028",
     type: "Education",
     title: "Texas A&M — B.S. Industrial & Systems Engineering",
-    body: "3.8 GPA. Coursework: Deterministic Optimization, Statistics, Linear Algebra, Programming (Java, Python). Sole winner of Engineering Academies Resume Challenge across 13 campuses.",
+    body: "3.8 GPA. Sole winner of the Engineering Academies Resume Challenge across 13 campuses.",
   },
   {
     date: "2021 — 2026",
     type: "Operations",
     title: "IACC Sunday School — Operations Team Leader / Teacher",
-    body: "Facility/classroom ops for 600+ students weekly. Teacher setup redesign — 73% time cut, adopted program-wide.",
+    body: "Led classroom operations and teaching.",
   },
 ];
 
