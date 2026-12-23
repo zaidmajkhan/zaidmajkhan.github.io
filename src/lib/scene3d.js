@@ -761,7 +761,7 @@ export function initIntroScene(container) {
   if (!container) return () => {};
 
   try {
-    const colors = palette("cream");
+    const colors = palette("forest");
     const rocket = buildRocket(colors, 1.15);
 
     const flyers = [];

@@ -138,7 +138,9 @@ function ProjectCard({ project }) {
         >
           {project.action}
         </a>
-      ) : null}
+      ) : (
+        <span className="project-open-slot mt-5 hidden min-h-11 md:inline-flex" aria-hidden="true" />
+      )}
     </article>
   );
 }
@@ -162,7 +164,7 @@ export default function Building() {
         </div>
 
         <p className="eyebrow reveal mt-10 text-green">Also in practice</p>
-        <div className="project-grid stagger-children mt-4 grid gap-4 sm:gap-5 md:grid-cols-2">
+        <div className="project-grid practice-grid stagger-children mt-4 grid gap-4 sm:gap-5 md:grid-cols-2">
           {PRACTICE.map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}

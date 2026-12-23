@@ -52,7 +52,7 @@ export default function Experience() {
               Research labs, pharmacy floors, shipped software.
             </h2>
           </div>
-          <p className="reveal body max-w-md text-cream/70 md:justify-self-end md:text-right" style={{ transitionDelay: "80ms" }}>
+          <p className="reveal body max-w-md text-balance text-cream/70 md:justify-self-end md:text-right" style={{ transitionDelay: "80ms" }}>
             Every role is practice in mapping how systems behave under constraint.
           </p>
         </div>

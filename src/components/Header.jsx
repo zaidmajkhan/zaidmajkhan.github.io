@@ -33,7 +33,7 @@ export default function Header({ mobileOpen, setMobileOpen }) {
       const filling = !!hero && hero.getBoundingClientRect().bottom >= window.innerHeight - 2;
       document.documentElement.classList.toggle("hero-open", filling);
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", overHero ? "#002800" : "#f7e9dc");
+      if (meta) meta.setAttribute("content", "#00160c");
     };
     syncChrome();
     window.addEventListener("scroll", syncChrome, { passive: true });
@@ -45,21 +45,20 @@ export default function Header({ mobileOpen, setMobileOpen }) {
   }, [overHero]);
 
   const light = overHero && !scrolled && !mobileOpen;
+  const solid = scrolled || mobileOpen || !overHero;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4 ${light ? "is-over-hero" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4 ${light ? "is-over-hero" : ""} ${solid ? "is-solid" : ""}`}>
       <div
         className={`wrap flex items-center justify-between rounded-2xl px-3 py-2 transition-[background,box-shadow,border-color,backdrop-filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:px-4 ${
-          scrolled || mobileOpen
-            ? "border border-forest/10 bg-cream/95 shadow-[0_10px_36px_rgba(0,40,0,0.08)] backdrop-blur-xl"
+          solid
+            ? "border border-cream/15 bg-[#00160c] shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl"
             : "border border-transparent bg-transparent shadow-none"
         }`}
       >
         <a
           href="#hero"
-          className={`inline-flex min-h-11 min-w-11 items-center justify-center font-display text-[1.7rem] leading-none tracking-[-0.03em] focus-ring ${
-            light ? "text-cream" : "text-forest"
-          }`}
+          className="brand-mark inline-flex min-h-11 min-w-11 items-center justify-center font-display text-[1.7rem] leading-none tracking-[-0.03em] text-cream focus-ring"
           aria-label="Zaid Khan, back to top"
         >
           ZK
@@ -76,7 +75,7 @@ export default function Header({ mobileOpen, setMobileOpen }) {
         <div className="hidden items-center gap-2 lg:flex">
           <a
             href="#contact"
-            className={`btn track-cta focus-ring ${light ? "btn-ghost-cream" : "btn-ghost"}`}
+            className="btn btn-ghost-cream track-cta focus-ring"
             data-track="Request Resume Header"
             data-resume-request
           >
@@ -84,7 +83,7 @@ export default function Header({ mobileOpen, setMobileOpen }) {
           </a>
           <a
             href="#contact"
-            className={`btn track-cta focus-ring ${light ? "btn-cream" : "btn-green"}`}
+            className="btn btn-cream track-cta focus-ring"
             data-track="Contact Header"
           >
             Contact
@@ -93,9 +92,7 @@ export default function Header({ mobileOpen, setMobileOpen }) {
 
         <button
           type="button"
-          className={`grid h-11 w-11 place-items-center rounded-full border focus-ring lg:hidden ${
-            light ? "border-cream/70 text-cream" : "border-forest/25 text-forest"
-          }`}
+          className="grid h-11 w-11 place-items-center rounded-full border border-cream/70 text-cream focus-ring lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(!mobileOpen)}

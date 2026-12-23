@@ -37,7 +37,7 @@ export default function Hero() {
         </div>
 
         <div className="hero-shell-content wrap">
-          <div className="relative z-10 grid max-w-xl gap-5">
+          <div className="hero-copy relative z-10 grid max-w-xl">
             <p className="eyebrow reveal text-lime">Applied AI · Operations · SWE · ISE · Summer 2027</p>
 
             <h1 className="display-xl reveal text-cream" style={{ transitionDelay: "40ms" }}>
@@ -45,11 +45,11 @@ export default function Hero() {
               <span className="block text-lime">Khan</span>
             </h1>
 
-            <p className="body-strong reveal text-cream/80" style={{ transitionDelay: "100ms", maxWidth: "54ch" }}>
+            <p className="body-strong hero-lede reveal text-cream" style={{ transitionDelay: "100ms" }}>
               ISEN @ Texas A&amp;M (3.8 GPA). Research labs in motion, a shipped Python agent, and pharmacy-floor systems engineered under pressure.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 reveal" style={{ transitionDelay: "140ms" }}>
+            <div className="hero-actions flex flex-wrap items-center gap-3 reveal" style={{ transitionDelay: "140ms" }}>
               <a href="#contact" className="btn btn-cream track-cta" data-track="Request Resume Hero" data-resume-request>Request resume</a>
               <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" className="social-icon-btn track-cta" data-track="LinkedIn Hero" aria-label="LinkedIn profile"><IconLinkedIn className="w-5 h-5" /></a>
               <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer" className="social-icon-btn track-cta" data-track="GitHub Hero" aria-label="GitHub profile"><IconGitHub className="w-5 h-5" /></a>
