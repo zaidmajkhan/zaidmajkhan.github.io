@@ -22,7 +22,7 @@ function IconGitHub({ className }) {
 const STATS = [
   ["3.8", "GPA"],
   ["47%", "Wait ↓ CVS"],
-  ["CPhT", "Licensed"],
+  ["CPhT", "Certified"],
 ];
 
 const FLOOR = [
@@ -39,7 +39,6 @@ export default function Hero() {
     <section id="hero" className="hero-forest">
       <div ref={shellRef} className="hero-shell">
         <div className="hero-shell-media" aria-hidden="true">
-          <p className="hero-queue-caption">Queue</p>
           <HeroQueue />
         </div>
 
