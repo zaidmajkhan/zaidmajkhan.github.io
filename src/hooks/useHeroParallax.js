@@ -18,8 +18,6 @@ export function useHeroParallax(shellRef) {
 
     const media = shell.querySelector(".hero-shell-media");
     const content = shell.querySelector(".hero-shell-content");
-    const canvas = shell.querySelector(".hero-canvas");
-
     let targetX = 0;
     let targetY = 0;
     let currentX = 0;
@@ -31,12 +29,8 @@ export function useHeroParallax(shellRef) {
       const bgY = -currentY * 6;
       const fgX = currentX * 4;
       const fgY = currentY * 3;
-      const sceneX = currentX * 6;
-      const sceneY = currentY * 4;
-
       if (media) media.style.transform = `translate3d(${bgX}px, ${bgY}px, 0)`;
       if (content) content.style.transform = `translate3d(${fgX}px, ${fgY}px, 0)`;
-      if (canvas) canvas.style.transform = `translate3d(${sceneX}px, ${sceneY}px, 0)`;
     };
 
     const tick = () => {
@@ -83,7 +77,6 @@ export function useHeroParallax(shellRef) {
       shell.removeEventListener("pointerleave", onLeave);
       if (media) media.style.transform = "";
       if (content) content.style.transform = "";
-      if (canvas) canvas.style.transform = "";
     };
   }, [shellRef]);
 }
