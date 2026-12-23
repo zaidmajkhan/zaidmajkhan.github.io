@@ -37,13 +37,10 @@ export default function Hero() {
 
   return (
     <section id="hero" className="hero-forest">
-      <div ref={shellRef} className="hero-shell">
-        <div className="hero-shell-media" aria-hidden="true">
-          <HeroQueue />
-        </div>
-
-        <div className="hero-shell-content wrap">
-          <div className="relative z-10 grid max-w-xl gap-5">
+      <div ref={shellRef} className="hero-shell board-stage">
+        <div className="hero-shell-content board-identity">
+          <p className="board-panel-kicker">00 · Duty card</p>
+          <div className="grid gap-5">
             <p className="eyebrow reveal text-lime">Applied AI · Operations · SWE · ISE · Summer 2027</p>
 
             <h1 className="display-xl reveal text-cream" style={{ transitionDelay: "40ms" }}>
@@ -63,18 +60,18 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="hero-stats relative z-10 mt-8 max-w-xl reveal" style={{ transitionDelay: "160ms" }}>
+          <div className="hero-stats relative z-10 mt-6 reveal" style={{ transitionDelay: "160ms" }}>
             <div className="grid grid-cols-3 gap-4 border-t border-cream/25 pt-5">
               {STATS.map(([v, l]) => (
                 <div key={l} className="stat-cell min-w-0 text-center sm:text-left">
-                  <p className="font-display text-2xl leading-none tracking-[-0.02em] whitespace-nowrap text-cream sm:text-[2.35rem]">{v}</p>
+                  <p className="font-display text-2xl leading-none tracking-[-0.02em] whitespace-nowrap text-cream sm:text-[2.1rem]">{v}</p>
                   <p className="mt-1 text-[0.55rem] font-semibold tracking-[0.14em] uppercase text-cream/75 sm:text-[0.58rem]">{l}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="floor-strip relative z-10 mt-5 max-w-xl reveal" style={{ transitionDelay: "200ms" }}>
+          <div className="floor-strip relative z-10 mt-5 reveal" style={{ transitionDelay: "200ms" }}>
             <p className="floor-strip-label">On the floor</p>
             <ul>
               {FLOOR.map(([label, value]) => (
@@ -84,6 +81,16 @@ export default function Hero() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        <div className="board-monitor">
+          <div className="board-monitor-bar">
+            <span>Flow monitor</span>
+            <span>Arrive · Wait · Clear</span>
+          </div>
+          <div className="hero-shell-media" aria-hidden="true">
+            <HeroQueue />
           </div>
         </div>
       </div>

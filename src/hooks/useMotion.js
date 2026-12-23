@@ -111,7 +111,15 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       if (e.currentTarget.hasAttribute("data-resume-request")) {
         window.dispatchEvent(new CustomEvent("resume-request"));
       }
-      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY);
+      const board = document.documentElement.classList.contains("board-site");
+      const header = document.querySelector("header");
+      const rail = document.querySelector(".board-rail");
+      const offset = board
+        ? (header?.getBoundingClientRect().height || 64) +
+          (window.innerWidth < 1024 ? rail?.getBoundingClientRect().height || 0 : 0) +
+          10
+        : 0;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
       if (lenis) lenis.scrollTo(top, { duration: 1.55 });
       else window.scrollTo({ top, behavior: "smooth" });
     };

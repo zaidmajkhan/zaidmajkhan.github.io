@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import About from "./components/About.jsx";
+import BoardRail from "./components/BoardRail.jsx";
 import Building from "./components/Building.jsx";
 import Contact from "./components/Contact.jsx";
 import Credentials from "./components/Credentials.jsx";
@@ -66,6 +67,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.add("board-site");
+    return () => document.documentElement.classList.remove("board-site");
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = mobileOpen || introActive ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -94,6 +100,7 @@ export default function App() {
       <ScrollProgress />
       <IntroOverlay active={introActive} onPrepare={onIntroPrepare} onDone={onIntroDone} />
       <Header mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
+      <BoardRail />
       <MobileNav mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
       <main id="main-content" className="site-main">
         <Hero />
