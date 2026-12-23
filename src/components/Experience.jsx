@@ -47,7 +47,7 @@ export default function Experience() {
       <div className="wrap relative z-10">
         <div className="grid gap-5 md:grid-cols-[1.15fr_0.85fr] md:items-end">
           <div>
-            <p className="eyebrow reveal text-lime">03 Experience · Shift log</p>
+            <p className="eyebrow reveal text-lime">03 Experience</p>
             <h2 className="display-lg mt-3 text-cream reveal" style={{ transitionDelay: "40ms" }}>
               Research labs, pharmacy floors, shipped software.
             </h2>
@@ -58,11 +58,10 @@ export default function Experience() {
         </div>
 
         <ol className="timeline mt-10">
-          {ITEMS.map((item, index) => (
+          {ITEMS.map((item) => (
             <li key={item.title} className="timeline-item reveal">
               <article className="exp-row grid gap-3 md:grid-cols-[10rem_1fr] md:gap-8">
                 <div className="timeline-meta">
-                  <p className="shift-index">{String(index + 1).padStart(2, "0")}</p>
                   <p className="text-sm font-bold text-lime">{item.date}</p>
                   <p className="mt-0.5 text-[0.62rem] font-extrabold tracking-[0.14em] text-cream/70 uppercase">{item.type}</p>
                 </div>
