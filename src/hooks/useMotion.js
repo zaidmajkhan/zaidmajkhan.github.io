@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { REVEAL_STAGGER_MS } from "../config/motion.js";
+import { anchorTop } from "../lib/scroll.js";
 
 const REVEAL_SELECTOR =
   ".reveal, .pin-title, .rule-grow, .stagger-children > *, .stat-cell, #experience article, .scene-mount, .depth-card, .project-card, .cred-item, .timeline-item";
@@ -46,7 +47,8 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
         document.documentElement.classList.add("lenis", "lenis-smooth");
         window.__lenis = lenis;
         try {
-          lenis.scrollTo(0, { immediate: true });
+          const hashId = window.location.hash.slice(1);
+          if (!hashId || hashId === "hero") lenis.scrollTo(0, { immediate: true });
         } catch {
           /* ignore */
         }
@@ -103,21 +105,24 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
     }
 
     const onAnchor = (e) => {
-      const href = e.currentTarget.getAttribute("href");
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest?.('a[href^="#"]');
+      if (!link) return;
+      const href = link.getAttribute("href");
       if (!href || href === "#") return;
       const target = document.getElementById(href.slice(1));
       if (!target) return;
       e.preventDefault();
-      if (e.currentTarget.hasAttribute("data-resume-request")) {
+      if (link.hasAttribute("data-resume-request")) {
         window.dispatchEvent(new CustomEvent("resume-request"));
       }
-      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY);
+      const top = anchorTop(target, { revealForm: link.hasAttribute("data-resume-request") });
       if (lenis) lenis.scrollTo(top, { duration: 1.55 });
       else window.scrollTo({ top, behavior: "smooth" });
+      if (window.location.hash !== href) history.pushState(null, "", href);
     };
-    const anchors = document.querySelectorAll('a[href^="#"]');
-    anchors.forEach((a) => a.addEventListener("click", onAnchor));
-    cleanups.push(() => anchors.forEach((a) => a.removeEventListener("click", onAnchor)));
+    document.addEventListener("click", onAnchor);
+    cleanups.push(() => document.removeEventListener("click", onAnchor));
 
     const sections = Array.from(document.querySelectorAll("main section[id]"));
     const onScroll = () => {

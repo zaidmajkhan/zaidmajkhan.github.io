@@ -8,7 +8,7 @@
       name="description"
       content="Applied AI + Operations. ISEN @ Texas A&amp;M (3.8 GPA). Research labs, a shipped Python agent, and pharmacy-floor process work. Summer 2027 SWE and ISE roles."
     />
-    <meta name="theme-color" content="#002800" />
+    <meta name="theme-color" content="#00160c" />
     <script>
       if (!location.hash || location.hash === "#hero" || location.hash === "#") {
         document.documentElement.classList.add("hero-open");
@@ -88,7 +88,8 @@
       /* Always start at top on refresh — browser otherwise restores scroll mid-page */
       try {
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-        window.scrollTo(0, 0);
+        const hashId = location.hash.slice(1);
+        if (!hashId || hashId === "hero") window.scrollTo(0, 0);
         sessionStorage.removeItem("introSeen");
         document.documentElement.classList.remove("intro-seen");
       } catch (e) {}
@@ -96,7 +97,7 @@
   </head>
   <body>
     <noscript>
-      <main style="max-width:42rem;margin:2rem auto;padding:1rem;font-family:Georgia,serif;line-height:1.6;color:#002800">
+      <main style="max-width:42rem;margin:2rem auto;padding:1rem;font-family:Georgia,serif;line-height:1.6;color:#f7e9dc;background:#00160c">
         <h1>Zaid Khan</h1>
         <p>Applied AI + Operations · SWE · ISE · Summer 2027. Enable JavaScript to view the portfolio, or email <a href="mailto:zaidmajkhan@gmail.com?subject=Resume%20request">zaidmajkhan@gmail.com</a> to request a resume.</p>
       </main>

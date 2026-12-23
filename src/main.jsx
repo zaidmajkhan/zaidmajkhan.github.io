@@ -4,7 +4,8 @@ import "./index.css";
 
 try {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  window.scrollTo(0, 0);
+  const hashId = window.location.hash.slice(1);
+  if (!hashId || hashId === "hero") window.scrollTo(0, 0);
 } catch {
   /* ignore */
 }

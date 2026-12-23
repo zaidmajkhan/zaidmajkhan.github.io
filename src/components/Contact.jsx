@@ -70,11 +70,11 @@ export default function Contact() {
     <section id="contact" className="section section-quiet relative overflow-hidden">
       <div className="wrap">
         <div className="card max-w-3xl mx-auto text-center reveal">
-          <p className="eyebrow">05 Contact</p>
+          <p className="eyebrow text-lime">05 Contact</p>
           <h2 className="display-lg mt-2">
             Let&apos;s talk internships
             <br />
-            <span style={{ color: "var(--color-forest-bright)" }}>&amp; what&apos;s next.</span>
+            <span className="text-lime">&amp; what&apos;s next.</span>
           </h2>
           <p className="body mx-auto mt-4">
             Summer 2027 applied AI and operations, with SWE and ISE roles.
@@ -82,7 +82,7 @@ export default function Contact() {
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
-            <a href={mailto} className="btn btn-copper track-cta" data-track="Email Contact Card">{email}</a>
+            <a href={mailto} className="btn btn-copper track-cta max-w-full" data-track="Email Contact Card">{email}</a>
             <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" className="btn btn-ghost track-cta" data-track="LinkedIn Contact Card">LinkedIn</a>
             <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer" className="btn btn-ghost track-cta" data-track="GitHub Contact Card">GitHub</a>
           </div>
@@ -122,8 +122,8 @@ export default function Contact() {
                     </div>
                   </div>
                   <label className="grid gap-2"><span className="form-label">Message</span><textarea className="form-input min-h-[140px]" value={message} onChange={(e) => setMessage(e.target.value)} required maxLength={1000} placeholder="Team, role, timeline…" /></label>
-                  <button type="submit" className="btn btn-ink track-cta" disabled={loading} data-track="Contact Form Submit">{loading ? "Sending…" : "Send message"}</button>
-                  {status ? <p className="text-sm" style={{ color: "var(--color-copper)" }}>{status}</p> : null}
+                  <button type="submit" className="btn btn-cream track-cta" disabled={loading} data-track="Contact Form Submit">{loading ? "Sending…" : "Send message"}</button>
+                  {status ? <p className="text-sm text-lime">{status}</p> : null}
                 </form>
               </>
             )}
