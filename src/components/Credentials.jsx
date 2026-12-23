@@ -17,7 +17,7 @@ export default function Credentials() {
     <section id="credentials" className="section section-quiet relative overflow-hidden">
       <div className="wrap relative z-10">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow reveal text-green">04 Proof</p>
+          <p className="eyebrow reveal text-green">04 Proof · Closed items</p>
           <h2 className="pin-title display-lg mt-3 text-forest reveal" style={{ transitionDelay: "40ms" }}>
             Proof, not posture.
           </h2>
