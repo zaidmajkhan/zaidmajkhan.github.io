@@ -11,6 +11,7 @@ import IntroOverlay from "./components/IntroOverlay.jsx";
 import MobileNav from "./components/MobileNav.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import { useMotion } from "./hooks/useMotion.js";
+import { anchorTop } from "./lib/scroll.js";
 
 /**
  * Portfolio always plays the loader + UI motion.
@@ -24,29 +25,31 @@ export default function App() {
   const [revealsReady, setRevealsReady] = useState(false);
   const [playedIntro] = useState(true);
 
-  const onIntroPrepare = useCallback(() => {
-    window.scrollTo(0, 0);
+  const scrollToStart = useCallback(() => {
+    const id = window.location.hash.slice(1);
+    const target = id && id !== "hero" ? document.getElementById(id) : null;
+    const top = target ? anchorTop(target) : 0;
+    window.scrollTo(0, top);
     try {
-      window.__lenis?.scrollTo?.(0, { immediate: true });
+      window.__lenis?.scrollTo?.(top, { immediate: true });
     } catch {
       /* ignore */
     }
-    setMotionReady(true);
   }, []);
 
+  const onIntroPrepare = useCallback(() => {
+    scrollToStart();
+    setMotionReady(true);
+  }, [scrollToStart]);
+
   const onIntroDone = useCallback(() => {
-    window.scrollTo(0, 0);
-    try {
-      window.__lenis?.scrollTo?.(0, { immediate: true });
-    } catch {
-      /* ignore */
-    }
+    scrollToStart();
     document.documentElement.classList.add("intro-seen");
     document.documentElement.classList.remove("intro-leaving");
     setIntroActive(false);
     setMotionReady(true);
     setRevealsReady(true);
-  }, []);
+  }, [scrollToStart]);
 
   useMotion(motionReady, playedIntro, revealsReady);
 
@@ -57,8 +60,11 @@ export default function App() {
     } catch {
       /* ignore */
     }
-    window.scrollTo(0, 0);
-    const pin = () => window.scrollTo(0, 0);
+    const pin = () => {
+      const id = window.location.hash.slice(1);
+      if (id && id !== "hero" && document.getElementById(id)) return;
+      window.scrollTo(0, 0);
+    };
     pin();
     requestAnimationFrame(pin);
     window.addEventListener("load", pin);
