@@ -197,6 +197,7 @@ function drawScene(ctx, width, height, sim) {
     ctx.stroke();
   }
 
+  const stationLabels = ["Arrive", "Wait", "Clear"];
   [1, 3, 5].forEach((index, stationIndex) => {
     const [x, y] = path.points[index];
     const radius = stationIndex === 1 ? 11 : 9;
@@ -213,6 +214,10 @@ function drawScene(ctx, width, height, sim) {
     ctx.fillStyle = `rgba(${LIME}, 0.8)`;
     ctx.arc(x, y, 2.1, 0, Math.PI * 2);
     ctx.fill();
+    ctx.font = "600 11px Figtree, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillStyle = `rgba(${CREAM}, 0.72)`;
+    ctx.fillText(stationLabels[stationIndex], x, y + radius + 16);
   });
 
   sim.dots.forEach((dot) => {
