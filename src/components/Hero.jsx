@@ -25,6 +25,12 @@ const STATS = [
   ["CPhT", "Licensed"],
 ];
 
+const FLOOR = [
+  ["Studying", "ISEN @ Texas A&M"],
+  ["Building", "AI Lead Follow-Up Agent"],
+  ["Working", "CPhT · CVS Health"],
+];
+
 export default function Hero() {
   const shellRef = useRef(null);
   useHeroParallax(shellRef);
@@ -33,6 +39,7 @@ export default function Hero() {
     <section id="hero" className="hero-forest">
       <div ref={shellRef} className="hero-shell">
         <div className="hero-shell-media" aria-hidden="true">
+          <p className="hero-queue-caption">Queue</p>
           <HeroQueue />
         </div>
 
@@ -66,6 +73,18 @@ export default function Hero() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="floor-strip relative z-10 mt-5 max-w-xl reveal" style={{ transitionDelay: "200ms" }}>
+            <p className="floor-strip-label">On the floor</p>
+            <ul>
+              {FLOOR.map(([label, value]) => (
+                <li key={label}>
+                  <span>{label}</span>
+                  <strong>{value}</strong>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
