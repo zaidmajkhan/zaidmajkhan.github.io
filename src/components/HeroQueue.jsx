@@ -19,23 +19,114 @@ function ease(t) {
   return t * t * (3 - 2 * t);
 }
 
+function sampleCurve(controls, steps) {
+  const points = [];
+  for (let i = 0; i < controls.length - 1; i += 1) {
+    const p0 = controls[Math.max(0, i - 1)];
+    const p1 = controls[i];
+    const p2 = controls[i + 1];
+    const p3 = controls[Math.min(controls.length - 1, i + 2)];
+    for (let step = 0; step < steps; step += 1) {
+      const t = step / steps;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      points.push([
+        0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+        0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
+      ]);
+    }
+  }
+  points.push(controls[controls.length - 1]);
+  return points;
+}
+
+function nearestIndex(points, target) {
+  let best = 0;
+  let bestDist = Infinity;
+  points.forEach((point, index) => {
+    const dist = Math.hypot(point[0] - target[0], point[1] - target[1]);
+    if (dist < bestDist) {
+      best = index;
+      bestDist = dist;
+    }
+  });
+  return best;
+}
+
 function buildPath(width, height) {
-  const points = [
-    [0.03 * width, 0.82 * height],
-    [0.2 * width, 0.64 * height],
-    [0.35 * width, 0.38 * height],
-    [0.5 * width, 0.26 * height],
-    [0.65 * width, 0.36 * height],
-    [0.8 * width, 0.6 * height],
-    [0.97 * width, 0.78 * height],
+  const controls = [
+    [0.02 * width, 0.78 * height],
+    [0.18 * width, 0.62 * height],
+    [0.34 * width, 0.4 * height],
+    [0.5 * width, 0.28 * height],
+    [0.66 * width, 0.4 * height],
+    [0.82 * width, 0.6 * height],
+    [0.99 * width, 0.74 * height],
   ];
+  const points = sampleCurve(controls, 18);
   const lengths = [0];
   for (let i = 1; i < points.length; i += 1) {
     const dx = points[i][0] - points[i - 1][0];
     const dy = points[i][1] - points[i - 1][1];
     lengths.push(lengths[i - 1] + Math.hypot(dx, dy));
   }
-  return { points, lengths, total: lengths[lengths.length - 1], middle: lengths[3] };
+  const stationIndexes = [1, 3, 5].map((index) => nearestIndex(points, controls[index]));
+  const stationPoints = stationIndexes.map((index) => points[index]);
+  return {
+    points,
+    lengths,
+    total: lengths[lengths.length - 1],
+    middle: lengths[stationIndexes[1]],
+    stations: stationPoints,
+    wait: stationPoints[1],
+  };
+}
+
+function ridgePoints(width, height, lift, seed) {
+  const points = [];
+  const steps = 28;
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i / steps;
+    const x = t * width;
+    const wave =
+      Math.sin(t * Math.PI * 1.15 + seed) * 0.045 +
+      Math.sin(t * Math.PI * 2.7 + seed * 1.8) * 0.028 +
+      Math.sin(t * Math.PI * 5.4 + seed * 0.6) * 0.014;
+    const peak = Math.sin(Math.min(1, Math.max(0, (t - 0.08) / 0.84)) * Math.PI);
+    const y = height * (0.92 - lift * peak) + wave * height;
+    points.push([x, y]);
+  }
+  points[0][1] = Math.min(height, points[0][1] + height * 0.04);
+  points[points.length - 1][1] = Math.min(height + 2, points[points.length - 1][1] + height * 0.02);
+  return points;
+}
+
+function drawMountain(ctx, width, height) {
+  const ridges = [
+    { lift: 0.62, seed: 0.4, top: "rgba(46, 110, 62, 0.42)", bottom: "rgba(8, 42, 22, 0.55)" },
+    { lift: 0.48, seed: 1.7, top: "rgba(22, 78, 42, 0.62)", bottom: "rgba(2, 28, 14, 0.78)" },
+    { lift: 0.34, seed: 3.1, top: "rgba(8, 48, 26, 0.88)", bottom: "rgba(0, 16, 8, 0.96)" },
+  ];
+  ridges.forEach((ridge) => {
+    const line = ridgePoints(width, height, ridge.lift, ridge.seed);
+    const top = Math.min(...line.map((point) => point[1]));
+    const fill = ctx.createLinearGradient(0, top, 0, height);
+    fill.addColorStop(0, ridge.top);
+    fill.addColorStop(1, ridge.bottom);
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+    line.forEach(([x, y], index) => {
+      if (index === 0) ctx.lineTo(x, y);
+      else {
+        const prev = line[index - 1];
+        ctx.quadraticCurveTo(prev[0], prev[1], (prev[0] + x) / 2, (prev[1] + y) / 2);
+      }
+    });
+    ctx.lineTo(width, height);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  });
 }
 
 function pointAt(path, distance) {
@@ -53,7 +144,7 @@ function pointAt(path, distance) {
 }
 
 function queuePoint(path, slot) {
-  const station = path.points[3];
+  const station = path.wait;
   return {
     x: station[0] - slot * 6,
     y: station[1] - 18 - slot * QUEUE_GAP,
@@ -161,34 +252,37 @@ function dotPosition(path, dot) {
 function drawScene(ctx, width, height, sim) {
   const path = buildPath(width, height);
   ctx.clearRect(0, 0, width, height);
+  drawMountain(ctx, width, height);
 
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
 
+  ctx.save();
+  ctx.shadowColor = `rgba(${LIME}, 0.55)`;
+  ctx.shadowBlur = 14;
   ctx.beginPath();
   path.points.forEach(([x, y], index) => {
     if (index === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   });
-  ctx.strokeStyle = `rgba(${CREAM}, 0.34)`;
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = `rgba(${LIME}, 0.78)`;
+  ctx.lineWidth = 2.4;
   ctx.stroke();
+  ctx.restore();
 
   ctx.beginPath();
   path.points.forEach(([x, y], index) => {
     if (index === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   });
-  ctx.strokeStyle = `rgba(${LIME}, 0.42)`;
-  ctx.lineWidth = 1;
-  ctx.setLineDash([1.5, 7]);
+  ctx.strokeStyle = `rgba(${CREAM}, 0.42)`;
+  ctx.lineWidth = 1.15;
   ctx.stroke();
-  ctx.setLineDash([]);
 
   const queued = sim.dots.filter((dot) => dot.queued).length;
   if (queued) {
     const top = queuePoint(path, queued - 1);
-    const station = path.points[3];
+    const station = path.wait;
     ctx.beginPath();
     ctx.moveTo(station[0], station[1]);
     ctx.lineTo(top.x, top.y);
@@ -198,9 +292,8 @@ function drawScene(ctx, width, height, sim) {
   }
 
   const stationLabels = ["Arrive", "Wait", "Clear"];
-  [1, 3, 5].forEach((index, stationIndex) => {
-    const [x, y] = path.points[index];
-    const radius = stationIndex === 1 ? 11 : 9;
+  path.stations.forEach(([x, y], stationIndex) => {
+    const radius = stationIndex === 1 ? 12 : 10;
     ctx.beginPath();
     ctx.strokeStyle = `rgba(${CREAM}, 0.55)`;
     ctx.lineWidth = 1;
@@ -214,10 +307,10 @@ function drawScene(ctx, width, height, sim) {
     ctx.fillStyle = `rgba(${LIME}, 0.8)`;
     ctx.arc(x, y, 2.1, 0, Math.PI * 2);
     ctx.fill();
-    ctx.font = "600 11px Figtree, sans-serif";
+    ctx.font = "650 13px Figtree, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillStyle = `rgba(${CREAM}, 0.72)`;
-    ctx.fillText(stationLabels[stationIndex], x, y + radius + 16);
+    ctx.fillStyle = `rgba(${CREAM}, 0.86)`;
+    ctx.fillText(stationLabels[stationIndex], x, y + radius + 18);
   });
 
   sim.dots.forEach((dot) => {
