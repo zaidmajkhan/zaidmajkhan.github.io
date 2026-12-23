@@ -9,7 +9,7 @@ const LINKS = [
 export default function MobileNav({ mobileOpen, setMobileOpen }) {
   if (!mobileOpen) return null;
   return (
-    <div className="fixed inset-0 z-40 bg-[#f7e9dc]/97 pt-24 backdrop-blur-xl lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div className="fixed inset-0 z-40 bg-[#f0d7b4]/97 pt-24 backdrop-blur-xl lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
       <div className="wrap flex flex-col gap-1">
         <a
           href="#contact"

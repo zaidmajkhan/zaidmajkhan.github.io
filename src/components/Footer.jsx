@@ -3,7 +3,7 @@ import siteConfig from "../config/siteConfig.js";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-[#c9a45c] bg-[#f7e9dc]">
+    <footer className="border-t border-[#c9a45c] bg-[#f0d7b4]">
       <div className="wrap py-8 md:py-9">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>

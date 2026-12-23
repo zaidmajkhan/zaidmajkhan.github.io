@@ -33,7 +33,7 @@ export default function Header({ mobileOpen, setMobileOpen }) {
       const filling = !!hero && hero.getBoundingClientRect().bottom >= window.innerHeight - 2;
       document.documentElement.classList.toggle("hero-open", filling);
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", filling ? "#00160c" : "#f7e9dc");
+      if (meta) meta.setAttribute("content", filling ? "#00160c" : "#f0d7b4");
     };
     syncChrome();
     window.addEventListener("scroll", syncChrome, { passive: true });
@@ -54,7 +54,7 @@ export default function Header({ mobileOpen, setMobileOpen }) {
         className={`wrap flex items-center justify-between rounded-2xl px-3 py-2 transition-[background,box-shadow,border-color,backdrop-filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:px-4 ${
           solid
             ? creamChrome
-              ? "border border-[#c9a45c] bg-[#f7e9dc]/95 shadow-[0_12px_32px_rgba(0,40,0,0.08)] backdrop-blur-xl"
+              ? "border border-[#c9a45c] bg-[#f0d7b4]/95 shadow-[0_12px_32px_rgba(0,40,0,0.08)] backdrop-blur-xl"
               : "border border-cream/15 bg-[#00160c] shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl"
             : "border border-transparent bg-transparent shadow-none"
         }`}
