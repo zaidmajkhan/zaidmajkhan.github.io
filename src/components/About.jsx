@@ -54,36 +54,38 @@ export default function About() {
           </p>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-2xl items-center gap-3 text-green lg:mx-0 lg:max-w-none">
-          <span className="rule-grow h-px flex-1 origin-left bg-green/30" />
-          <span className="text-[0.65rem] font-extrabold tracking-[0.16em] uppercase">Currently</span>
-          <span className="rule-grow h-px flex-1 origin-left bg-green/30" />
+        <div className="about-now mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
+          <div className="flex items-center gap-3 pt-4 text-green">
+            <span className="rule-grow h-px flex-1 origin-left bg-green/30" />
+            <span className="text-[0.65rem] font-extrabold tracking-[0.16em] uppercase">Currently</span>
+            <span className="rule-grow h-px flex-1 origin-left bg-green/30" />
+          </div>
+
+          <div className="stagger-children mt-2">
+            {CURRENTLY.map(([k, t, d], i, rows) => (
+              <article
+                key={k}
+                className={`grid gap-2 py-5 md:grid-cols-[7.5rem_1fr_1.2fr] md:items-baseline md:gap-6 ${
+                  i < rows.length - 1 ? "border-b border-forest/12" : ""
+                }`}
+              >
+                <span className="text-[0.65rem] font-extrabold tracking-[0.14em] text-green uppercase">
+                  {k}
+                </span>
+                <h3 className="font-display text-2xl leading-snug tracking-[-0.03em] text-forest md:text-[1.65rem]">
+                  {t}
+                </h3>
+                <p className="text-sm leading-[1.6] text-mute text-pretty md:text-right">{d}</p>
+              </article>
+            ))}
+          </div>
         </div>
 
-        <div className="stagger-children mt-2 border-y border-forest/12">
-          {CURRENTLY.map(([k, t, d], i, rows) => (
-            <article
-              key={k}
-              className={`grid gap-2 py-5 md:grid-cols-[7.5rem_1fr_1.2fr] md:items-baseline md:gap-6 ${
-                i < rows.length - 1 ? "border-b border-forest/12" : ""
-              }`}
-            >
-              <span className="text-[0.65rem] font-extrabold tracking-[0.14em] text-green uppercase">
-                {k}
-              </span>
-              <h3 className="font-display text-2xl leading-snug tracking-[-0.03em] text-forest md:text-[1.65rem]">
-                {t}
-              </h3>
-              <p className="text-sm leading-[1.6] text-mute md:text-right">{d}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="reveal mt-8 flex flex-wrap gap-x-4 gap-y-2 border-t border-forest/12 pt-6">
+        <div className="skill-row reveal mt-8 flex flex-wrap gap-x-4 gap-y-2 border-t border-forest/12 pt-6">
           {SKILLS.map((skill) => (
             <span
               key={skill}
-              className="text-[0.68rem] font-semibold tracking-[0.08em] text-mute uppercase"
+              className="text-[0.68rem] font-semibold tracking-[0.08em] uppercase"
             >
               {skill}
             </span>
