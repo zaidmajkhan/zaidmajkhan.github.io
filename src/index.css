@@ -676,8 +676,8 @@
     opacity: 0.98;
     will-change: transform;
     transition: transform 0.12s linear;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 100%);
   }
   .hero-canvas canvas,
   .mountain-labels {
