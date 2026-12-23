@@ -8,6 +8,11 @@ const RELEASE_EVERY = 0.68;
 const TRAVEL = 5.4;
 const STATIC_TIME = 6.35;
 
+const SIZE = 3.15;
+const HALF = SIZE / 2;
+const GRID = 220;
+const VERTS = GRID + 1;
+
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
@@ -35,45 +40,251 @@ function noise(x, y) {
   return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
 }
 
-function fbm(x, y) {
+function fbm(x, y, octaves = 5) {
   let value = 0;
   let amp = 0.5;
   let freq = 1;
-  for (let i = 0; i < 5; i += 1) {
+  let norm = 0;
+  for (let i = 0; i < octaves; i += 1) {
     value += amp * noise(x * freq, y * freq);
-    freq *= 2.05;
+    norm += amp;
+    freq *= 2.03;
     amp *= 0.5;
   }
-  return value;
+  return value / norm;
 }
 
-function ridged(x, z) {
-  return 1 - Math.abs(fbm(x, z) * 2 - 1);
+function ridged(x, z, octaves = 6) {
+  let sum = 0;
+  let amp = 0.5;
+  let freq = 1;
+  let weight = 1;
+  let norm = 0;
+  for (let i = 0; i < octaves; i += 1) {
+    let n = 1 - Math.abs(noise(x * freq, z * freq) * 2 - 1);
+    n *= n;
+    n *= weight;
+    weight = clamp(n * 2.1, 0, 1);
+    sum += n * amp;
+    norm += amp;
+    freq *= 2.08;
+    amp *= 0.5;
+  }
+  return sum / norm;
 }
 
-function heightAt(x, z) {
-  const peak = Math.exp(-((x - 0.02) ** 2) / 0.08 - ((z + 0.02) ** 2) / 0.11);
-  const ridgeL = Math.exp(-((x + 0.42) ** 2) / 0.04 - ((z + 0.04) ** 2) / 0.5) * 0.42;
-  const ridgeR = Math.exp(-((x - 0.46) ** 2) / 0.045 - ((z - 0.02) ** 2) / 0.46) * 0.38;
-  const spur = Math.exp(-((x - 0.06) ** 2) / 0.07 - ((z - 0.38) ** 2) / 0.08) * 0.34;
-  const mask = clamp(1.15 - Math.hypot(x * 0.72, (z + 0.05) * 0.62), 0, 1);
-  const ridges = ridged(x * 1.8 + 2.4, z * 1.8) * 0.34 + ridged(x * 4.2, z * 3.8 + 1.2) * 0.12;
-  const body = (peak * 1.35 + ridgeL + ridgeR + spur + ridges) * (0.35 + mask * 0.8);
-  const fadeX = clamp((1.55 - Math.abs(x)) / 0.28, 0, 1);
-  const fadeBack = clamp((1.55 - z) / 0.32, 0, 1);
-  return Math.max(0.0, body * fadeX * fadeBack * 0.78);
+function arete(dx, dz, angle, length, width, amount, ridges) {
+  const dirx = Math.cos(angle);
+  const dirz = Math.sin(angle);
+  const along = dx * dirx + dz * dirz;
+  if (along < -0.04 || along > length) return 0;
+  const across = -dx * dirz + dz * dirx;
+  const t = along / length;
+  const spine = Math.exp(-(across * across) / (width * width * (0.42 + t * 1.15)));
+  const broken = 0.72 + ridges * 0.46;
+  return spine * amount * Math.pow(1 - t, 0.72) * broken;
 }
 
-function terrainColor(height, slope) {
-  const forest = new THREE.Color("#1d4d2c");
-  const moss = new THREE.Color("#3d7340");
-  const rock = new THREE.Color("#8b8a78");
-  const peak = new THREE.Color("#d5d1c2");
-  const color = forest.clone();
-  color.lerp(moss, clamp(height * 0.7, 0, 1));
-  if (slope > 0.38 || height > 0.72) color.lerp(rock, clamp((slope - 0.28) * 1.6 + (height - 0.55), 0, 1));
-  if (height > 1.02) color.lerp(peak, clamp((height - 1.02) / 0.28, 0, 0.55));
-  return color;
+function rawHeight(x, z) {
+  const warpX = x + (fbm(x * 0.9 + 2.4, z * 0.9) - 0.5) * 0.22;
+  const warpZ = z + (fbm(x * 0.9 - 3.8, z * 0.9 + 1.6) - 0.5) * 0.18;
+  const dx = warpX - 0.02;
+  const dz = warpZ + 0.04;
+  const radial = Math.hypot(dx * 0.78, dz * 0.96);
+  const t = clamp(1 - radial / 1.58, 0, 1);
+  const mass = Math.pow(t, 1.05);
+  const ridges = ridged(warpX * 1.35 + 4.1, warpZ * 1.28, 5);
+  const crags = ridged(warpX * 3.6 + 1.2, warpZ * 3.4, 3);
+  const gullies = fbm(warpX * 2.6, warpZ * 2.5 + 5.5, 4);
+  const angle = Math.atan2(dz, dx);
+  const chute = Math.pow(Math.abs(Math.sin(angle * 6.0 + fbm(radial * 2.4, angle + 2.0, 3) * 1.4)), 1.35);
+
+  let height = mass * 1.12;
+  height += mass * (ridges - 0.42) * 0.22;
+  height += mass * mass * (crags - 0.4) * 0.08;
+  height -= mass * Math.pow(gullies, 1.5) * 0.08;
+  height -= mass * chute * clamp((radial - 0.12) / 0.55, 0, 1) * 0.11;
+  height += arete(dx, dz, 2.55, 1.28, 0.24, 0.26, ridges);
+  height += arete(dx, dz, 0.22, 1.18, 0.22, 0.22, ridges);
+  height += arete(dx, dz, -1.15, 0.86, 0.26, 0.12, ridges);
+  if (height > 1.02) height = 1.02 + (height - 1.02) * 0.28;
+
+  const sx = warpX + 0.74;
+  const sz = warpZ + 0.5;
+  const st = clamp(1 - Math.hypot(sx * 0.95, sz * 1.05) / 0.9, 0, 1);
+  const secondary = Math.pow(st, 1.35);
+  const secondRidges = ridged(sx * 1.8 + 2.2, sz * 1.7, 4);
+  height = Math.max(height, secondary * (0.62 + (secondRidges - 0.4) * 0.22));
+
+  const edgeX = clamp((1.5 - Math.abs(x)) / 0.2, 0, 1);
+  const edgeBack = clamp((1.48 - z) / 0.26, 0, 1);
+  const edgeFront = clamp((z + 1.52) / 0.18, 0, 1);
+  return Math.max(0, height * edgeX * edgeBack * edgeFront);
+}
+
+function erode(heights) {
+  const next = new Float32Array(heights.length);
+  const neighbors = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+    [1, 1],
+    [1, -1],
+    [-1, 1],
+    [-1, -1],
+  ];
+  for (let pass = 0; pass < 10; pass += 1) {
+    next.set(heights);
+    for (let z = 1; z < VERTS - 1; z += 1) {
+      for (let x = 1; x < VERTS - 1; x += 1) {
+        const index = z * VERTS + x;
+        let lowest = index;
+        let drop = 0;
+        for (let n = 0; n < neighbors.length; n += 1) {
+          const nx = x + neighbors[n][0];
+          const nz = z + neighbors[n][1];
+          const other = nz * VERTS + nx;
+          const diagonal = neighbors[n][0] !== 0 && neighbors[n][1] !== 0;
+          const delta = (heights[index] - heights[other]) / (diagonal ? 1.414 : 1);
+          if (delta > drop) {
+            drop = delta;
+            lowest = other;
+          }
+        }
+        const talus = 0.018;
+        if (drop > talus && lowest !== index) {
+          const move = (drop - talus) * 0.22;
+          next[index] -= move;
+          next[lowest] += move;
+        }
+      }
+    }
+    heights.set(next);
+  }
+}
+
+function buildField() {
+  const heights = new Float32Array(VERTS * VERTS);
+  let peak = 0.0001;
+  for (let z = 0; z < VERTS; z += 1) {
+    for (let x = 0; x < VERTS; x += 1) {
+      const wx = -HALF + (x / GRID) * SIZE;
+      const wz = -HALF + (z / GRID) * SIZE;
+      const height = rawHeight(wx, wz);
+      heights[z * VERTS + x] = height;
+      if (height > peak) peak = height;
+    }
+  }
+  const scale = 1.42 / peak;
+  for (let i = 0; i < heights.length; i += 1) heights[i] *= scale;
+  erode(heights);
+  peak = 0.0001;
+  for (let i = 0; i < heights.length; i += 1) if (heights[i] > peak) peak = heights[i];
+  const settle = 1.38 / peak;
+  for (let i = 0; i < heights.length; i += 1) heights[i] *= settle;
+  return heights;
+}
+
+const field = buildField();
+
+function sampleHeight(x, z) {
+  const u = clamp(((x + HALF) / SIZE) * GRID, 0, GRID - 0.001);
+  const v = clamp(((z + HALF) / SIZE) * GRID, 0, GRID - 0.001);
+  const x0 = Math.floor(u);
+  const z0 = Math.floor(v);
+  const tx = u - x0;
+  const tz = v - z0;
+  const h00 = field[z0 * VERTS + x0];
+  const h10 = field[z0 * VERTS + x0 + 1];
+  const h01 = field[(z0 + 1) * VERTS + x0];
+  const h11 = field[(z0 + 1) * VERTS + x0 + 1];
+  return h00 + (h10 - h00) * tx + (h01 - h00) * tz + (h00 - h10 - h01 + h11) * tx * tz;
+}
+
+function slopeAt(x, z) {
+  const step = SIZE / GRID;
+  const dx = (sampleHeight(x + step, z) - sampleHeight(x - step, z)) / (step * 2);
+  const dz = (sampleHeight(x, z + step) - sampleHeight(x, z - step)) / (step * 2);
+  return Math.hypot(dx, dz);
+}
+
+function mixColor(a, b, t) {
+  return [
+    a[0] + (b[0] - a[0]) * t,
+    a[1] + (b[1] - a[1]) * t,
+    a[2] + (b[2] - a[2]) * t,
+  ];
+}
+
+function terrainPaint(height, slope, x, z) {
+  const forest = [46, 84, 48];
+  const moss = [72, 112, 62];
+  const grass = [88, 118, 64];
+  const talus = [148, 136, 112];
+  const rock = [128, 120, 104];
+  const cliff = [108, 102, 92];
+  const sunRock = [196, 186, 164];
+  const summit = [222, 214, 196];
+  const grain = fbm(x * 18.5, z * 18.5, 4);
+  const strata = Math.sin(height * 36 + fbm(x * 4.4, z * 4.4, 3) * 5) * 0.5 + 0.5;
+
+  let color = mixColor(forest, moss, clamp(height * 0.85, 0, 1));
+  color = mixColor(color, grass, clamp((0.55 - slope) * 1.1, 0, 0.55) * clamp(0.7 - height, 0, 1));
+  const rockLine = 0.58 + grain * 0.07;
+  if (height > rockLine || slope > 0.85) {
+    const rockAmount = clamp((height - rockLine) / 0.26 + (slope - 0.85) * 0.55, 0, 1);
+    color = mixColor(color, mixColor(rock, talus, grain), rockAmount);
+    color = mixColor(color, cliff, strata * rockAmount * 0.28);
+  }
+  if (slope > 1.2) color = mixColor(color, cliff, clamp((slope - 1.2) * 0.7, 0, 0.55));
+  if (height > 1.02) {
+    color = mixColor(color, mixColor(sunRock, summit, strata * 0.4), clamp((height - 1.02) / 0.32, 0, 0.7));
+  }
+  const shade = 0.94 + grain * 0.1;
+  const cavity = valleyShade(x, z);
+  return color.map((channel) => clamp(Math.round(channel * shade * cavity), 0, 255));
+}
+
+function valleyShade(x, z) {
+  const height = sampleHeight(x, z);
+  let rise = 0;
+  for (let i = 0; i < 8; i += 1) {
+    const angle = (i / 8) * Math.PI * 2;
+    rise += Math.max(0, sampleHeight(x + Math.cos(angle) * 0.09, z + Math.sin(angle) * 0.09) - height);
+  }
+  return 1 - clamp(rise / 0.85, 0, 0.38);
+}
+
+function makeTextures() {
+  const tex = 512;
+  const albedo = document.createElement("canvas");
+  albedo.width = tex;
+  albedo.height = tex;
+  const albedoCtx = albedo.getContext("2d");
+  const albedoData = albedoCtx.createImageData(tex, tex);
+
+  for (let py = 0; py < tex; py += 1) {
+    for (let px = 0; px < tex; px += 1) {
+      const x = -HALF + (px / (tex - 1)) * SIZE;
+      const z = -HALF + (py / (tex - 1)) * SIZE;
+      const height = sampleHeight(x, z);
+      const slope = slopeAt(x, z);
+      const [r, g, b] = terrainPaint(height, slope, x, z);
+      const index = (py * tex + px) * 4;
+      albedoData.data[index] = r;
+      albedoData.data[index + 1] = g;
+      albedoData.data[index + 2] = b;
+      albedoData.data[index + 3] = 255;
+    }
+  }
+  albedoCtx.putImageData(albedoData, 0, 0);
+
+  const map = new THREE.CanvasTexture(albedo);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  map.needsUpdate = true;
+  return { map };
 }
 
 function createSim() {
@@ -87,7 +298,10 @@ function resetSim(sim) {
 }
 
 function queuePoint(path, slot) {
-  return path.wait.clone().add(new THREE.Vector3(-0.015 * slot, 0.055 + slot * 0.045, 0.03));
+  const back = Math.max(0, path.middle - 0.055 * (slot + 1));
+  const point = path.curve.getPointAt(clamp(back / path.total, 0, 1));
+  point.y += 0.02;
+  return point;
 }
 
 function stepSim(sim, path, dt) {
@@ -160,59 +374,62 @@ function dotPosition(path, dot) {
   return dot.from.clone().lerp(along, ease(dot.blend));
 }
 
-function buildTerrain() {
-  const geometry = new THREE.PlaneGeometry(3.1, 3.1, 140, 140);
+function buildTerrain(textures) {
+  const geometry = new THREE.PlaneGeometry(SIZE, SIZE, GRID, GRID);
   geometry.rotateX(-Math.PI / 2);
   const positions = geometry.attributes.position;
-  const colors = [];
   for (let i = 0; i < positions.count; i += 1) {
-    const x = positions.getX(i);
-    const z = positions.getZ(i);
-    positions.setY(i, heightAt(x, z));
+    positions.setY(i, sampleHeight(positions.getX(i), positions.getZ(i)));
   }
   geometry.computeVertexNormals();
-  const normals = geometry.attributes.normal;
-  for (let i = 0; i < positions.count; i += 1) {
-    const slope = 1 - normals.getY(i);
-    const color = terrainColor(positions.getY(i), slope);
-    colors.push(color.r, color.g, color.b);
-  }
-  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   const material = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.9,
-    metalness: 0.02,
+    map: textures.map,
+    roughness: 0.86,
+    metalness: 0.0,
   });
-  return new THREE.Mesh(geometry, material);
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
 }
 
 function buildPath() {
   const controls = [
-    [-0.78, 0.4],
-    [-0.5, 0.14],
-    [-0.24, -0.04],
-    [0.0, -0.16],
-    [0.28, -0.02],
-    [0.54, 0.18],
-    [0.8, 0.36],
-  ].map(([x, z]) => new THREE.Vector3(x, heightAt(x, z) + 0.035, z));
-  const guide = new THREE.CatmullRomCurve3(controls, false, "catmullrom", 0.4);
+    [-0.72, 0.28],
+    [-0.46, 0.12],
+    [-0.2, 0.0],
+    [0.0, -0.02],
+    [0.24, 0.02],
+    [0.5, 0.14],
+    [0.74, 0.28],
+  ].map(([x, z]) => new THREE.Vector3(x, sampleHeight(x, z) + 0.028, z));
+  const guide = new THREE.CatmullRomCurve3(controls, false, "catmullrom", 0.35);
   const lifted = [];
-  for (let i = 0; i <= 56; i += 1) {
-    const point = guide.getPoint(i / 56);
-    lifted.push(new THREE.Vector3(point.x, heightAt(point.x, point.z) + 0.04, point.z));
+  for (let i = 0; i <= 72; i += 1) {
+    const point = guide.getPoint(i / 72);
+    lifted.push(new THREE.Vector3(point.x, sampleHeight(point.x, point.z) + 0.03, point.z));
   }
-  const curve = new THREE.CatmullRomCurve3(lifted, false, "catmullrom", 0.15);
-  const stations = [0.18, 0.5, 0.82].map((u) => curve.getPointAt(u));
+  const curve = new THREE.CatmullRomCurve3(lifted, false, "catmullrom", 0.12);
+  let peakU = 0.5;
+  let peakH = -Infinity;
+  for (let i = 20; i <= 60; i += 1) {
+    const u = i / 80;
+    const point = curve.getPointAt(u);
+    if (point.y > peakH) {
+      peakH = point.y;
+      peakU = u;
+    }
+  }
+  const stations = [0.18, peakU, 0.82].map((u) => curve.getPointAt(u));
   const total = curve.getLength();
   let middle = total * 0.5;
   let best = Infinity;
-  for (let i = 0; i <= 80; i += 1) {
-    const point = curve.getPointAt(i / 80);
+  for (let i = 0; i <= 90; i += 1) {
+    const point = curve.getPointAt(i / 90);
     const dist = point.distanceTo(stations[1]);
     if (dist < best) {
       best = dist;
-      middle = (i / 80) * total;
+      middle = (i / 90) * total;
     }
   }
   return {
@@ -249,64 +466,68 @@ export function initMountainScene(host) {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.22;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x00140c, 4.4, 7.2);
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 24);
-  camera.position.set(0.04, 0.72, 4.7);
-  camera.lookAt(0.0, 0.78, 0.0);
+  scene.fog = new THREE.Fog(0x00140a, 6.4, 9.2);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 24);
+  camera.position.set(0.7, 0.66, 4.55);
+  camera.lookAt(-0.04, 0.42, -0.02);
 
-  scene.add(new THREE.HemisphereLight(0xe7f6d8, 0x06140c, 0.42));
-  const sun = new THREE.DirectionalLight(0xfff1d0, 2.15);
-  sun.position.set(-2.2, 2.8, 1.6);
+  scene.add(new THREE.HemisphereLight(0xe7f2df, 0x1a2818, 0.52));
+  const sun = new THREE.DirectionalLight(0xfff1d6, 2.45);
+  sun.position.set(-2.8, 3.0, 1.5);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.camera.near = 0.5;
-  sun.shadow.camera.far = 10;
-  sun.shadow.camera.left = -2.4;
-  sun.shadow.camera.right = 2.4;
-  sun.shadow.camera.top = 2.4;
-  sun.shadow.camera.bottom = -2.4;
+  sun.shadow.mapSize.set(1536, 1536);
+  sun.shadow.bias = -0.0008;
+  sun.shadow.normalBias = 0.03;
+  sun.shadow.camera.near = 0.4;
+  sun.shadow.camera.far = 12;
+  sun.shadow.camera.left = -2.6;
+  sun.shadow.camera.right = 2.6;
+  sun.shadow.camera.top = 2.6;
+  sun.shadow.camera.bottom = -2.6;
   scene.add(sun);
-  const rim = new THREE.DirectionalLight(0xb7efc0, 0.55);
-  rim.position.set(2.1, 1.1, -1.6);
+  const fill = new THREE.DirectionalLight(0xb7dcc0, 0.32);
+  fill.position.set(1.2, 0.9, 2.3);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xcfe8c8, 0.5);
+  rim.position.set(2.2, 1.5, -1.6);
   scene.add(rim);
 
   const range = new THREE.Group();
-  range.scale.set(1.32, 1.18, 1.32);
-  range.position.set(0.2, -0.46, 0.12);
+  range.scale.set(1.26, 1.18, 1.26);
+  range.position.set(0.08, -0.46, 0.02);
   scene.add(range);
 
-  const terrain = buildTerrain();
-  terrain.castShadow = true;
-  terrain.receiveShadow = true;
+  const textures = makeTextures();
+  const terrain = buildTerrain(textures);
   range.add(terrain);
-
-  const rear = buildTerrain();
-  rear.scale.set(0.82, 0.72, 0.82);
-  rear.position.set(-0.55, -0.04, -0.85);
-  rear.material = rear.material.clone();
-  rear.material.color = new THREE.Color("#6d8a72");
-  range.add(rear);
 
   const path = buildPath();
   const tube = new THREE.Mesh(
-    new THREE.TubeGeometry(path.curve, 140, 0.01, 8, false),
-    new THREE.MeshBasicMaterial({ color: 0xc8e86a, transparent: true, opacity: 0.92 }),
+    new THREE.TubeGeometry(path.curve, 160, 0.0075, 8, false),
+    new THREE.MeshStandardMaterial({
+      color: 0xd7c7a4,
+      roughness: 0.7,
+      metalness: 0.04,
+      emissive: 0x3d4a22,
+      emissiveIntensity: 0.18,
+    }),
   );
   const glow = new THREE.Mesh(
-    new THREE.TubeGeometry(path.curve, 90, 0.022, 8, false),
-    new THREE.MeshBasicMaterial({ color: 0xc8e86a, transparent: true, opacity: 0.18, depthWrite: false }),
+    new THREE.TubeGeometry(path.curve, 100, 0.016, 8, false),
+    new THREE.MeshBasicMaterial({ color: 0xc8e86a, transparent: true, opacity: 0.16, depthWrite: false }),
   );
+  tube.castShadow = true;
   range.add(glow, tube);
 
   const stationMeshes = path.stations.map((point) => {
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(0.028, 0.004, 8, 24),
-      new THREE.MeshBasicMaterial({ color: 0xf7e9dc }),
+      new THREE.TorusGeometry(0.02, 0.0032, 8, 28),
+      new THREE.MeshBasicMaterial({ color: 0xf3e6d4 }),
     );
     ring.position.copy(point);
     ring.lookAt(camera.position);
@@ -316,10 +537,17 @@ export function initMountainScene(host) {
 
   const dotMeshes = Array.from({ length: 8 }, () => {
     const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(0.045, 14, 14),
-      new THREE.MeshBasicMaterial({ color: 0xf7e9dc }),
+      new THREE.SphereGeometry(0.026, 16, 16),
+      new THREE.MeshStandardMaterial({
+        color: 0xf7efe4,
+        roughness: 0.35,
+        metalness: 0.05,
+        emissive: 0xf4ead8,
+        emissiveIntensity: 0.28,
+      }),
     );
     dot.visible = false;
+    dot.castShadow = true;
     range.add(dot);
     return dot;
   });
@@ -337,7 +565,7 @@ export function initMountainScene(host) {
       const projected = range.localToWorld(point.clone()).project(camera);
       const x = (projected.x * 0.5 + 0.5) * width;
       const y = (-projected.y * 0.5 + 0.5) * height;
-      labelNodes[index].style.transform = `translate(${x}px, ${y + 16}px) translate(-50%, 0)`;
+      labelNodes[index].style.transform = `translate(${x}px, ${y + 14}px) translate(-50%, 0)`;
     });
   };
 
@@ -350,14 +578,14 @@ export function initMountainScene(host) {
       }
       mesh.visible = true;
       mesh.position.copy(dotPosition(path, dot));
-      mesh.position.y += 0.018;
+      mesh.position.y += 0.014;
     });
   };
 
   const resize = () => {
     const width = Math.max(1, host.clientWidth);
     const height = Math.max(1, host.clientHeight);
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
@@ -442,8 +670,7 @@ export function initMountainScene(host) {
     document.removeEventListener("visibilitychange", sync);
     terrain.geometry.dispose();
     terrain.material.dispose();
-    rear.geometry.dispose();
-    rear.material.dispose();
+    textures.map.dispose();
     tube.geometry.dispose();
     tube.material.dispose();
     glow.geometry.dispose();
