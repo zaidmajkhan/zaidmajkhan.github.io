@@ -1672,3 +1672,181 @@ footer :focus-visible,
 .site-main .section .text-ink-muted {
   color: rgba(247, 233, 220, 0.9);
 }
+
+/* Cream cards on the dark page */
+.site-main .surface,
+.site-main .card,
+.about-now,
+.proof-panel {
+  background: #f7e9dc;
+  color: #002800;
+  border-color: rgba(138, 100, 48, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 18px 40px rgba(0, 0, 0, 0.22);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.site-main .project-card:hover,
+.site-main .depth-card:hover,
+.site-main .surface-card:hover {
+  border-color: #8a6430;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 16px 36px rgba(0, 0, 0, 0.26);
+}
+.site-main .card .text-forest,
+.site-main .card .text-ink,
+.site-main .surface .text-forest,
+.site-main .surface .text-ink,
+.site-main .section .about-now .text-forest,
+.site-main .section .about-now .text-ink,
+.site-main .section .proof-panel .text-forest,
+.site-main .section .proof-panel .text-ink,
+.site-main .card h2,
+.site-main .card h3,
+.site-main .card .display-lg,
+.site-main .card .display-md {
+  color: #002800;
+}
+.site-main .card .text-mute,
+.site-main .card .text-ink-muted,
+.site-main .surface .text-mute,
+.site-main .surface .text-ink-muted,
+.site-main .section .about-now .text-mute,
+.site-main .section .about-now .text-ink-muted,
+.site-main .section .proof-panel .text-mute,
+.site-main .section .proof-panel .text-ink-muted,
+.site-main .card .body,
+.site-main .card p {
+  color: #3d4f40;
+}
+.site-main .card .text-green,
+.site-main .card .text-forest-bright,
+.site-main .card .text-lime,
+.site-main .surface .text-green,
+.site-main .section .about-now .text-green,
+.site-main .section .proof-panel .text-green,
+.site-main .project-card:hover .project-open {
+  color: #0d6b48;
+}
+.site-main .card .border-line,
+.site-main .card .border-forest\/12,
+.site-main .section .about-now .border-forest\/12,
+.site-main .section .proof-panel .border-forest\/12 {
+  border-color: rgba(0, 40, 0, 0.14);
+}
+#about .about-now .rule-grow {
+  background: rgba(138, 100, 48, 0.45);
+}
+.site-main .card .chip,
+.site-main .card .project-tag,
+.site-main .surface .chip,
+.site-main .surface .project-tag,
+.proof-panel .chip {
+  border-color: rgba(138, 100, 48, 0.45);
+  background: rgba(0, 40, 0, 0.04);
+  color: #3d4f40;
+}
+.site-main .card .chip--shipped,
+.site-main .card .chip--live,
+.site-main .surface .chip--shipped,
+.site-main .surface .chip--live {
+  border-color: rgba(13, 107, 72, 0.35);
+  background: rgba(200, 232, 106, 0.45);
+  color: #1d3b12;
+}
+.site-main .card .chip--deploying,
+.site-main .surface .chip--deploying {
+  border-color: rgba(138, 100, 48, 0.45);
+  background: rgba(201, 164, 92, 0.22);
+  color: #6d4e1e;
+}
+.site-main .card .chip--planned,
+.site-main .surface .chip--planned,
+.proof-panel .chip--planned {
+  border-color: rgba(138, 100, 48, 0.4);
+  background: transparent;
+  color: #3d4f40;
+}
+.site-main .card .btn-green,
+.site-main .card .btn-copper,
+.site-main .card .btn-cream {
+  background: #002800 !important;
+  color: #f7e9dc !important;
+  border-color: #002800 !important;
+}
+.site-main .card .btn-green:hover,
+.site-main .card .btn-copper:hover,
+.site-main .card .btn-cream:hover {
+  background: #0a3318 !important;
+  border-color: #0a3318 !important;
+  color: #f7e9dc !important;
+}
+.site-main .card .btn-ghost {
+  background: transparent;
+  color: #002800;
+  border-color: rgba(0, 40, 0, 0.35);
+}
+.site-main .card .btn-ghost:hover {
+  background: rgba(0, 40, 0, 0.06);
+  border-color: #002800;
+  color: #002800;
+}
+.site-main .card .form-label {
+  color: #3d4f40;
+}
+.site-main .card .form-input {
+  background: #fbf4ea;
+  border-color: rgba(0, 40, 0, 0.18);
+  color: #002800;
+}
+.site-main .card .form-input::placeholder {
+  color: rgba(0, 40, 0, 0.45);
+}
+.site-main .card .form-input:focus {
+  border-color: #0d6b48;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(13, 107, 72, 0.16);
+}
+.site-main .card .form-input:-webkit-autofill,
+.site-main .card .form-input:-webkit-autofill:hover,
+.site-main .card .form-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #002800;
+  caret-color: #002800;
+  box-shadow: 0 0 0 1000px #fbf4ea inset;
+}
+.site-main .card .topic {
+  background: transparent;
+  border-color: rgba(138, 100, 48, 0.45);
+  color: #3d4f40;
+}
+.site-main .card .topic.active,
+.site-main .card .topic:hover {
+  border-color: #0d6b48;
+  background: rgba(200, 232, 106, 0.4);
+  color: #002800;
+}
+.site-main .card .contact-draft {
+  border-color: rgba(0, 40, 0, 0.14);
+  background: #fbf4ea;
+  color: #002800;
+}
+.site-main .card :focus-visible,
+.about-now :focus-visible,
+.proof-panel :focus-visible {
+  outline-color: #0d6b48;
+}
+/* .btn-cream sets background with !important inside @layer components. */
+@layer components {
+  .site-main .card .btn-cream,
+  .site-main .card .btn-cream:hover {
+    background: #002800 !important;
+    color: #f7e9dc !important;
+    border-color: #002800 !important;
+  }
+  .site-main .card .btn-cream:hover {
+    background: #0a3318 !important;
+    border-color: #0a3318 !important;
+  }
+}
