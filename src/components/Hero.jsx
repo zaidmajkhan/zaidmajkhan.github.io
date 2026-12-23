@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import siteConfig from "../config/siteConfig.js";
 import { useHeroParallax } from "../hooks/useHeroParallax.js";
-import HeroQueue from "./HeroQueue.jsx";
+import HeroVideo from "./HeroVideo.jsx";
 
 function IconLinkedIn({ className }) {
   return (
@@ -22,7 +22,7 @@ function IconGitHub({ className }) {
 const STATS = [
   ["3.8", "GPA"],
   ["47%", "Wait ↓ CVS"],
-  ["CPhT", "Licensed"],
+  ["CPhT", "Certified"],
 ];
 
 export default function Hero() {
@@ -33,7 +33,7 @@ export default function Hero() {
     <section id="hero" className="hero-forest">
       <div ref={shellRef} className="hero-shell">
         <div className="hero-shell-media" aria-hidden="true">
-          <HeroQueue />
+          <HeroVideo />
         </div>
 
         <div className="hero-shell-content wrap">
