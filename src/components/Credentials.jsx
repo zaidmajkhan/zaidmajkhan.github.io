@@ -23,7 +23,7 @@ export default function Credentials() {
           </h2>
         </div>
 
-        <div className="proof-stats stagger-children mt-10 grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-4">
+        <div className="proof-stats proof-panel stagger-children mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-4">
           {STATS.map((s) => (
             <div key={s.label} className="stat-cell text-center md:text-left reveal">
               <span
