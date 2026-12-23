@@ -115,6 +115,8 @@ export function useMotion(ready = true, fromIntro = false, revealsReady = true) 
       e.preventDefault();
       if (link.hasAttribute("data-resume-request")) {
         window.dispatchEvent(new CustomEvent("resume-request"));
+      } else if (href === "#contact") {
+        window.dispatchEvent(new CustomEvent("contact-message"));
       }
       const top = anchorTop(target, { revealForm: link.hasAttribute("data-resume-request") });
       if (lenis) lenis.scrollTo(top, { duration: 1.55 });

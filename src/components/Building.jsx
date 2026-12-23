@@ -74,6 +74,16 @@ const PRACTICE = [
     href: "#experience",
     action: "See experience",
   },
+  {
+    num: "07",
+    kind: "Evaluation",
+    title: "Handshake AI",
+    tag: "Jun to Nov 2026",
+    tags: ["LLM evaluation"],
+    body: "Evaluated model responses and generated image and video outputs.",
+    href: "#experience",
+    action: "See experience",
+  },
 ];
 
 function canTilt() {
@@ -153,7 +163,7 @@ export default function Building() {
           <p className="eyebrow reveal text-green">02 Projects</p>
           <h2 className="pin-title display-lg mt-3 text-forest">Projects, labs, pharmacy floor.</h2>
           <p className="body reveal mt-4 max-w-xl text-mute">
-            A shipped Python agent, human-centered lab research, and process work under real patient load.
+            A shipped Python agent, human-centered lab research, model evaluation, and process work under real patient load.
           </p>
         </div>
 
