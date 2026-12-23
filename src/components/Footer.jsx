@@ -3,7 +3,7 @@ import siteConfig from "../config/siteConfig.js";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-line bg-cream-soft">
+    <footer className="border-t border-cream/15 bg-[#001208]">
       <div className="wrap py-8 md:py-9">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
@@ -17,7 +17,7 @@ export default function Footer() {
               <span className="text-green">together ↗</span>
             </a>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-forest">
+          <div className="footer-links flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-forest">
             <a
               href={`mailto:${siteConfig.contactEmail}`}
               className="inline-flex min-h-11 items-center hover:text-green focus-ring"
