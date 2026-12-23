@@ -4,14 +4,12 @@ const siteConfig = {
   plausibleDomain: "zaidmajkhan.dev",
   contactEmail: "zaidmajkhan@gmail.com",
   /**
-   * Contact form backend (pick one — first match wins):
-   * 1. Formspree (recommended): sign up at formspree.io → New Form → paste endpoint below
-   * 2. Web3Forms: web3forms.com → create access key → paste below
-   * 3. Formsubmit (fallback): works now but requires email confirmation on first submit
+   * Contact and resume requests open a prefilled email to contactEmail.
+   * The site does not post visitor notes to a form backend.
    */
   formspreeEndpoint: "",
   web3formsAccessKey: "",
-  formsubmitEmail: "zaidmajkhan@gmail.com",
+  formsubmitEmail: "",
   githubUrl: "https://github.com/zaidmajkhan",
   twitterUrl: "https://x.com/zaidmajkhan",
   newsletterUrl: "https://buttondown.com/zaidkhan",
