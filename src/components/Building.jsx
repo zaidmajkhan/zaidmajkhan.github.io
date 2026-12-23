@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import siteConfig from "../config/siteConfig.js";
 
 const TAG_CLASS = {
@@ -16,21 +16,21 @@ const PROJECTS = [
   {
     num: "01",
     kind: "Software",
-    title: "AI Lead Follow-Up Agent",
-    tag: "Shipped",
-    tags: ["Python", "Claude", "Gmail"],
-    body: "Autonomous outreach: JSON leads to Claude-personalized campaigns to Gmail OAuth. Dry-run mode, sent-tracking dedup, rate limiting, structured errors, GitHub Actions CI/CD.",
-    href: "https://github.com/zaidmajkhan/lead-followup-agent",
-    action: "View repo",
-  },
-  {
-    num: "02",
-    kind: "Software",
     title: "Supply Chain Ops Copilot",
     tag: "In progress",
     tags: ["Python", "SQL", "LLM agent"],
     body: "Python LLM agent that answers operations questions over a SQL database and supports demand forecasting and optimization. In progress.",
     href: "https://github.com/zaidmajkhan/supply-chain-copilot",
+    action: "View repo",
+  },
+  {
+    num: "02",
+    kind: "Software",
+    title: "AI Lead Follow-Up Agent",
+    tag: "Shipped",
+    tags: ["Python", "Claude", "Gmail"],
+    body: "Autonomous outreach: JSON leads to Claude-personalized campaigns to Gmail OAuth. Dry-run mode, sent-tracking dedup, rate limiting, structured errors, GitHub Actions CI/CD.",
+    href: "https://github.com/zaidmajkhan/lead-followup-agent",
     action: "View repo",
   },
   {
@@ -68,85 +68,74 @@ const PRACTICE = [
   },
 ];
 
-const TICKETS = [...PROJECTS, ...PRACTICE];
-
-function TicketLink({ ticket }) {
-  if (!ticket.href) return null;
-  const external = ticket.href.startsWith("http");
+function canTilt() {
   return (
-    <a
-      href={ticket.href}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="project-open focus-ring mt-5 inline-flex min-h-11 items-center text-xs font-extrabold tracking-[0.12em] text-green uppercase"
-    >
-      {ticket.action}
-    </a>
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
 
-function TicketDetail({ ticket }) {
+function ProjectCard({ project }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const card = ref.current;
+    if (!card) return undefined;
+
+    const reset = () => {
+      card.style.transform = "";
+    };
+
+    const onMove = (event) => {
+      if (!canTilt()) return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 3.2).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg) translateY(-3px)`;
+    };
+
+    card.addEventListener("pointermove", onMove);
+    card.addEventListener("pointerleave", reset);
+    return () => {
+      card.removeEventListener("pointermove", onMove);
+      card.removeEventListener("pointerleave", reset);
+      reset();
+    };
+  }, []);
+
   return (
-    <article className="ticket-detail" id="ticket-detail">
+    <article ref={ref} className="project-card depth-card surface flex flex-col p-5 md:p-6">
       <div className="flex items-center justify-between gap-3">
         <span className="text-[0.68rem] font-extrabold tracking-[0.14em] text-green uppercase">
-          {ticket.num} · {ticket.kind}
+          {project.num} · {project.kind}
         </span>
-        <span className={TAG_CLASS[ticket.tag] || "chip"}>{ticket.tag}</span>
+        <span className={TAG_CLASS[project.tag] || "chip"}>{project.tag}</span>
       </div>
-      <h3 className="mt-4 font-display text-[1.7rem] leading-snug tracking-[-0.03em] text-forest md:text-[2rem]">
-        {ticket.title}
+      <h3 className="mt-4 font-display text-[1.45rem] leading-snug tracking-[-0.03em] text-forest md:text-[1.6rem]">
+        {project.title}
       </h3>
-      <p className="mt-3 text-sm leading-[1.65] text-mute md:text-[0.95rem]">{ticket.body}</p>
+      <p className="mt-2 flex-1 text-sm leading-[1.6] text-mute">{project.body}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        {ticket.tags.map((tag) => (
+        {project.tags.map((tag) => (
           <span key={tag} className="project-tag">
             {tag}
           </span>
         ))}
       </div>
-      <TicketLink ticket={ticket} />
+      {project.href ? (
+        <a
+          href={project.href}
+          {...(project.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+          className="project-open focus-ring mt-5 inline-flex min-h-11 items-center text-xs font-extrabold tracking-[0.12em] text-green uppercase"
+        >
+          {project.action}
+        </a>
+      ) : null}
     </article>
   );
 }
 
 export default function Building() {
-  const [selected, setSelected] = useState(0);
-  const [narrow, setNarrow] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 959px)").matches,
-  );
-  const buttons = useRef([]);
-  const ticket = TICKETS[selected];
-
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 959px)");
-    const sync = () => setNarrow(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-
-  const move = (index) => {
-    const next = (index + TICKETS.length) % TICKETS.length;
-    setSelected(next);
-    buttons.current[next]?.focus();
-  };
-
-  const onKeyDown = (event, index) => {
-    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-      event.preventDefault();
-      move(index + 1);
-    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      move(index - 1);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      move(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      move(TICKETS.length - 1);
-    }
-  };
-
   return (
     <section id="building" className="section">
       <div className="wrap">
@@ -158,50 +147,17 @@ export default function Building() {
           </p>
         </div>
 
-        <div className="ticket-board reveal">
-          <div className="ticket-list" role="list" aria-label="Project tickets">
-            <p className="ticket-group">Open tickets</p>
-            {TICKETS.map((item, index) => {
-              const active = index === selected;
-              return (
-                <div key={item.title} role="listitem">
-                  {index === PROJECTS.length ? <p className="ticket-group">Also in practice</p> : null}
-                  <button
-                    type="button"
-                    id={`ticket-${item.num}`}
-                    aria-pressed={active}
-                    aria-controls="ticket-detail"
-                    ref={(node) => {
-                      buttons.current[index] = node;
-                    }}
-                    className={`ticket-row focus-ring ${active ? "is-active" : ""}`}
-                    onClick={() => setSelected(index)}
-                    onKeyDown={(event) => onKeyDown(event, index)}
-                  >
-                    <span className="ticket-num">{item.num}</span>
-                    <span className="ticket-copy">
-                      <span className="ticket-kind">{item.kind}</span>
-                      <span className="ticket-title">{item.title}</span>
-                      <span className="ticket-line">{item.body}</span>
-                    </span>
-                    <span className={TAG_CLASS[item.tag] || "chip"}>{item.tag}</span>
-                  </button>
-                  {narrow && active ? (
-                    <div className="ticket-inline">
-                      <TicketDetail ticket={item} />
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
+        <div className="project-grid stagger-children grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
 
-          {narrow ? null : (
-            <div className="ticket-panel">
-              <p className="ticket-group">Selected ticket</p>
-              <TicketDetail ticket={ticket} />
-            </div>
-          )}
+        <p className="eyebrow reveal mt-10 text-green">Also in practice</p>
+        <div className="project-grid stagger-children mt-4 grid gap-4 sm:gap-5 md:grid-cols-2">
+          {PRACTICE.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
         </div>
 
         <div className="reveal mt-8">
