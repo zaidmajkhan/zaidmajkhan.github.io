@@ -12,7 +12,7 @@ Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, a 
 - Hero video of a cargo train
 - Three.js for the intro loader
 - Figtree and Newsreader typography
-- Forest and cream palette
+- Forest, cream, and gold palette
 
 ## Develop
 
@@ -30,3 +30,4 @@ Edit [`src/config/siteConfig.js`](src/config/siteConfig.js).
 
 - Source: [Aerial Shot of a Cargo Train](https://www.pexels.com/video/aerial-shot-of-a-cargo-train-4904574/) by On Shot
 - License: [Pexels License](https://www.pexels.com/license/). Free to use. Attribution is not required.
+- Desktop and mobile files are 1920×1080 encodes of that clip.
