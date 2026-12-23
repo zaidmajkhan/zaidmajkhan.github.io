@@ -8,11 +8,6 @@ const RELEASE_EVERY = 0.68;
 const TRAVEL = 5.4;
 const STATIC_TIME = 6.35;
 
-const SIZE = 3.15;
-const HALF = SIZE / 2;
-const GRID = 220;
-const VERTS = GRID + 1;
-
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
@@ -48,7 +43,7 @@ function fbm(x, y, octaves = 5) {
   for (let i = 0; i < octaves; i += 1) {
     value += amp * noise(x * freq, y * freq);
     norm += amp;
-    freq *= 2.03;
+    freq *= 2.02;
     amp *= 0.5;
   }
   return value / norm;
@@ -56,7 +51,7 @@ function fbm(x, y, octaves = 5) {
 
 function ridged(x, z, octaves = 6) {
   let sum = 0;
-  let amp = 0.5;
+  let amp = 0.55;
   let freq = 1;
   let weight = 1;
   let norm = 0;
@@ -64,227 +59,127 @@ function ridged(x, z, octaves = 6) {
     let n = 1 - Math.abs(noise(x * freq, z * freq) * 2 - 1);
     n *= n;
     n *= weight;
-    weight = clamp(n * 2.1, 0, 1);
+    weight = clamp(n * 2.4, 0, 1);
     sum += n * amp;
     norm += amp;
-    freq *= 2.08;
-    amp *= 0.5;
+    freq *= 2.12;
+    amp *= 0.48;
   }
   return sum / norm;
 }
 
-function arete(dx, dz, angle, length, width, amount, ridges) {
+function ridgeSpine(dx, dz, angle, length, width, amount) {
   const dirx = Math.cos(angle);
   const dirz = Math.sin(angle);
   const along = dx * dirx + dz * dirz;
-  if (along < -0.04 || along > length) return 0;
+  if (along < 0 || along > length) return 0;
   const across = -dx * dirz + dz * dirx;
   const t = along / length;
-  const spine = Math.exp(-(across * across) / (width * width * (0.42 + t * 1.15)));
-  const broken = 0.72 + ridges * 0.46;
-  return spine * amount * Math.pow(1 - t, 0.72) * broken;
+  const spine = Math.exp(-(across * across) / (width * width * (0.45 + t)));
+  return spine * amount * Math.sin(Math.PI * t);
 }
 
-function rawHeight(x, z) {
-  const warpX = x + (fbm(x * 0.9 + 2.4, z * 0.9) - 0.5) * 0.22;
-  const warpZ = z + (fbm(x * 0.9 - 3.8, z * 0.9 + 1.6) - 0.5) * 0.18;
-  const dx = warpX - 0.02;
-  const dz = warpZ + 0.04;
-  const radial = Math.hypot(dx * 0.78, dz * 0.96);
-  const t = clamp(1 - radial / 1.58, 0, 1);
-  const mass = Math.pow(t, 1.05);
-  const ridges = ridged(warpX * 1.35 + 4.1, warpZ * 1.28, 5);
-  const crags = ridged(warpX * 3.6 + 1.2, warpZ * 3.4, 3);
-  const gullies = fbm(warpX * 2.6, warpZ * 2.5 + 5.5, 4);
+function mountainHeight(x, z) {
+  const warpX = x + (fbm(x * 0.55 + 1.7, z * 0.55) - 0.5) * 0.55;
+  const warpZ = z + (fbm(x * 0.55 - 2.4, z * 0.55 + 0.8) - 0.5) * 0.4;
+  const dx = warpX - 1.35;
+  const dz = warpZ + 0.05;
+  const radial = Math.hypot(dx * 0.58, dz * 0.82);
+  const mass = Math.pow(clamp(1 - radial / 2.9, 0, 1), 1.02);
+  const ridges = ridged(warpX * 0.72 + 3.2, warpZ * 0.68, 5);
+  const cuts = ridged(warpX * 1.45 - 1.4, warpZ * 1.35, 4);
   const angle = Math.atan2(dz, dx);
-  const chute = Math.pow(Math.abs(Math.sin(angle * 6.0 + fbm(radial * 2.4, angle + 2.0, 3) * 1.4)), 1.35);
+  const chute = Math.pow(Math.abs(Math.sin(angle * 4.0 + fbm(radial * 1.4, angle, 3))), 1.6);
 
-  let height = mass * 1.12;
-  height += mass * (ridges - 0.42) * 0.22;
-  height += mass * mass * (crags - 0.4) * 0.08;
-  height -= mass * Math.pow(gullies, 1.5) * 0.08;
-  height -= mass * chute * clamp((radial - 0.12) / 0.55, 0, 1) * 0.11;
-  height += arete(dx, dz, 2.55, 1.28, 0.24, 0.26, ridges);
-  height += arete(dx, dz, 0.22, 1.18, 0.22, 0.22, ridges);
-  height += arete(dx, dz, -1.15, 0.86, 0.26, 0.12, ridges);
-  if (height > 1.02) height = 1.02 + (height - 1.02) * 0.28;
+  let height = mass * (1.02 + ridges * 0.88);
+  height += mass * (cuts - 0.4) * 0.28;
+  height -= mass * chute * clamp((radial - 0.2) / 1.05, 0, 1) * 0.14;
+  height += ridgeSpine(dx, dz, 2.85, 2.5, 0.3, 0.55) * mass;
+  height += ridgeSpine(dx, dz, 0.12, 2.35, 0.28, 0.48) * mass;
+  height += ridgeSpine(dx, dz, -1.15, 1.8, 0.32, 0.3) * mass;
 
-  const sx = warpX + 0.74;
-  const sz = warpZ + 0.5;
-  const st = clamp(1 - Math.hypot(sx * 0.95, sz * 1.05) / 0.9, 0, 1);
-  const secondary = Math.pow(st, 1.35);
-  const secondRidges = ridged(sx * 1.8 + 2.2, sz * 1.7, 4);
-  height = Math.max(height, secondary * (0.62 + (secondRidges - 0.4) * 0.22));
+  const summit = Math.pow(clamp(1 - radial / 0.72, 0, 1), 1.35) * 0.62;
+  height += summit;
+  const shoulder = Math.pow(clamp(1 - Math.hypot(warpX + 0.15, (warpZ - 0.7) * 1.05) / 1.9, 0, 1), 1.2);
+  height = Math.max(height, shoulder * (0.28 + ridged(warpX * 0.9, warpZ * 0.85, 4) * 0.22));
 
-  const edgeX = clamp((1.5 - Math.abs(x)) / 0.2, 0, 1);
-  const edgeBack = clamp((1.48 - z) / 0.26, 0, 1);
-  const edgeFront = clamp((z + 1.52) / 0.18, 0, 1);
-  return Math.max(0, height * edgeX * edgeBack * edgeFront);
+  const base = 0.08 + fbm(x * 0.55 + 8.2, z * 0.5, 3) * 0.12;
+  height = Math.max(height, base);
+  if (height > 1.95) height = 1.95 + (height - 1.95) * 0.22;
+  return Math.max(0, height);
 }
 
-function erode(heights) {
-  const next = new Float32Array(heights.length);
-  const neighbors = [
-    [1, 0],
-    [-1, 0],
-    [0, 1],
-    [0, -1],
-    [1, 1],
-    [1, -1],
-    [-1, 1],
-    [-1, -1],
-  ];
-  for (let pass = 0; pass < 10; pass += 1) {
-    next.set(heights);
-    for (let z = 1; z < VERTS - 1; z += 1) {
-      for (let x = 1; x < VERTS - 1; x += 1) {
-        const index = z * VERTS + x;
-        let lowest = index;
-        let drop = 0;
-        for (let n = 0; n < neighbors.length; n += 1) {
-          const nx = x + neighbors[n][0];
-          const nz = z + neighbors[n][1];
-          const other = nz * VERTS + nx;
-          const diagonal = neighbors[n][0] !== 0 && neighbors[n][1] !== 0;
-          const delta = (heights[index] - heights[other]) / (diagonal ? 1.414 : 1);
-          if (delta > drop) {
-            drop = delta;
-            lowest = other;
-          }
-        }
-        const talus = 0.018;
-        if (drop > talus && lowest !== index) {
-          const move = (drop - talus) * 0.22;
-          next[index] -= move;
-          next[lowest] += move;
-        }
-      }
-    }
-    heights.set(next);
+function ridgeHeight(x, z, seed, span) {
+  const warp = fbm(x * 0.45 + seed, z * 0.4 - seed, 4);
+  const ridge = ridged(x * 0.7 + seed, z * 0.35, 5);
+  const envelope = Math.pow(clamp(1 - Math.abs(z) / span, 0, 1), 1.1);
+  return envelope * (0.18 + ridge * 0.95 + warp * 0.22);
+}
+
+function paintMountain(height, slope, x) {
+  const deep = new THREE.Color("#0c2818");
+  const forest = new THREE.Color("#18482c");
+  const slopeGreen = new THREE.Color("#24603a");
+  const ridge = new THREE.Color("#3d7348");
+  const cream = new THREE.Color("#f7e9dc");
+  const color = deep.clone();
+  color.lerp(forest, clamp(height * 0.7, 0, 1));
+  color.lerp(slopeGreen, clamp((height - 0.25) * 0.8, 0, 0.9));
+  if (slope > 0.45 || height > 0.95) {
+    color.lerp(ridge, clamp((slope - 0.35) * 0.5 + (height - 0.7) * 0.3, 0, 0.65));
   }
+  if (height > 1.55) color.lerp(cream, clamp((height - 1.55) / 0.45, 0, 0.8));
+  const behindText = clamp((0.35 - x) / 2.6, 0, 1);
+  color.multiplyScalar(1 - behindText * 0.48);
+  return color;
 }
 
-function buildField() {
-  const heights = new Float32Array(VERTS * VERTS);
-  let peak = 0.0001;
-  for (let z = 0; z < VERTS; z += 1) {
-    for (let x = 0; x < VERTS; x += 1) {
-      const wx = -HALF + (x / GRID) * SIZE;
-      const wz = -HALF + (z / GRID) * SIZE;
-      const height = rawHeight(wx, wz);
-      heights[z * VERTS + x] = height;
-      if (height > peak) peak = height;
-    }
+function buildTerrain({ width, depth, segments, heightAt, colorAt, yScale = 1 }) {
+  const geometry = new THREE.PlaneGeometry(width, depth, segments, Math.round(segments * (depth / width)));
+  geometry.rotateX(-Math.PI / 2);
+  const positions = geometry.attributes.position;
+  for (let i = 0; i < positions.count; i += 1) {
+    positions.setY(i, heightAt(positions.getX(i), positions.getZ(i)) * yScale);
   }
-  const scale = 1.42 / peak;
-  for (let i = 0; i < heights.length; i += 1) heights[i] *= scale;
-  erode(heights);
-  peak = 0.0001;
-  for (let i = 0; i < heights.length; i += 1) if (heights[i] > peak) peak = heights[i];
-  const settle = 1.38 / peak;
-  for (let i = 0; i < heights.length; i += 1) heights[i] *= settle;
-  return heights;
-}
-
-const field = buildField();
-
-function sampleHeight(x, z) {
-  const u = clamp(((x + HALF) / SIZE) * GRID, 0, GRID - 0.001);
-  const v = clamp(((z + HALF) / SIZE) * GRID, 0, GRID - 0.001);
-  const x0 = Math.floor(u);
-  const z0 = Math.floor(v);
-  const tx = u - x0;
-  const tz = v - z0;
-  const h00 = field[z0 * VERTS + x0];
-  const h10 = field[z0 * VERTS + x0 + 1];
-  const h01 = field[(z0 + 1) * VERTS + x0];
-  const h11 = field[(z0 + 1) * VERTS + x0 + 1];
-  return h00 + (h10 - h00) * tx + (h01 - h00) * tz + (h00 - h10 - h01 + h11) * tx * tz;
-}
-
-function slopeAt(x, z) {
-  const step = SIZE / GRID;
-  const dx = (sampleHeight(x + step, z) - sampleHeight(x - step, z)) / (step * 2);
-  const dz = (sampleHeight(x, z + step) - sampleHeight(x, z - step)) / (step * 2);
-  return Math.hypot(dx, dz);
-}
-
-function mixColor(a, b, t) {
-  return [
-    a[0] + (b[0] - a[0]) * t,
-    a[1] + (b[1] - a[1]) * t,
-    a[2] + (b[2] - a[2]) * t,
-  ];
-}
-
-function terrainPaint(height, slope, x, z) {
-  const forest = [46, 84, 48];
-  const moss = [72, 112, 62];
-  const grass = [88, 118, 64];
-  const talus = [148, 136, 112];
-  const rock = [128, 120, 104];
-  const cliff = [108, 102, 92];
-  const sunRock = [196, 186, 164];
-  const summit = [222, 214, 196];
-  const grain = fbm(x * 18.5, z * 18.5, 4);
-  const strata = Math.sin(height * 36 + fbm(x * 4.4, z * 4.4, 3) * 5) * 0.5 + 0.5;
-
-  let color = mixColor(forest, moss, clamp(height * 0.85, 0, 1));
-  color = mixColor(color, grass, clamp((0.55 - slope) * 1.1, 0, 0.55) * clamp(0.7 - height, 0, 1));
-  const rockLine = 0.58 + grain * 0.07;
-  if (height > rockLine || slope > 0.85) {
-    const rockAmount = clamp((height - rockLine) / 0.26 + (slope - 0.85) * 0.55, 0, 1);
-    color = mixColor(color, mixColor(rock, talus, grain), rockAmount);
-    color = mixColor(color, cliff, strata * rockAmount * 0.28);
+  geometry.computeVertexNormals();
+  const normals = geometry.attributes.normal;
+  const colors = [];
+  for (let i = 0; i < positions.count; i += 1) {
+    const slope = 1 - normals.getY(i);
+    const color = colorAt(positions.getY(i), slope, positions.getX(i), positions.getZ(i));
+    colors.push(color.r, color.g, color.b);
   }
-  if (slope > 1.2) color = mixColor(color, cliff, clamp((slope - 1.2) * 0.7, 0, 0.55));
-  if (height > 1.02) {
-    color = mixColor(color, mixColor(sunRock, summit, strata * 0.4), clamp((height - 1.02) / 0.32, 0, 0.7));
-  }
-  const shade = 0.94 + grain * 0.1;
-  const cavity = valleyShade(x, z);
-  return color.map((channel) => clamp(Math.round(channel * shade * cavity), 0, 255));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  const material = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.92,
+    metalness: 0.02,
+    flatShading: false,
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
 }
 
-function valleyShade(x, z) {
-  const height = sampleHeight(x, z);
-  let rise = 0;
-  for (let i = 0; i < 8; i += 1) {
-    const angle = (i / 8) * Math.PI * 2;
-    rise += Math.max(0, sampleHeight(x + Math.cos(angle) * 0.09, z + Math.sin(angle) * 0.09) - height);
+function buildSkyline(count) {
+  const group = new THREE.Group();
+  const material = new THREE.MeshBasicMaterial({
+    color: 0x2a5340,
+    transparent: true,
+    opacity: 0.38,
+    depthWrite: false,
+  });
+  let x = -4.6;
+  for (let i = 0; i < count; i += 1) {
+    const width = 0.07 + hash(i, 1.4) * 0.16;
+    const height = 0.16 + hash(i, 3.8) * 0.55;
+    const building = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.06), material);
+    building.position.set(x * 0.55 + 1.8, height * 0.5 + 0.72, -2.55);
+    group.add(building);
+    x += width + 0.035 + hash(i, 6.1) * 0.07;
   }
-  return 1 - clamp(rise / 0.85, 0, 0.38);
-}
-
-function makeTextures() {
-  const tex = 512;
-  const albedo = document.createElement("canvas");
-  albedo.width = tex;
-  albedo.height = tex;
-  const albedoCtx = albedo.getContext("2d");
-  const albedoData = albedoCtx.createImageData(tex, tex);
-
-  for (let py = 0; py < tex; py += 1) {
-    for (let px = 0; px < tex; px += 1) {
-      const x = -HALF + (px / (tex - 1)) * SIZE;
-      const z = -HALF + (py / (tex - 1)) * SIZE;
-      const height = sampleHeight(x, z);
-      const slope = slopeAt(x, z);
-      const [r, g, b] = terrainPaint(height, slope, x, z);
-      const index = (py * tex + px) * 4;
-      albedoData.data[index] = r;
-      albedoData.data[index + 1] = g;
-      albedoData.data[index + 2] = b;
-      albedoData.data[index + 3] = 255;
-    }
-  }
-  albedoCtx.putImageData(albedoData, 0, 0);
-
-  const map = new THREE.CanvasTexture(albedo);
-  map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 4;
-  map.needsUpdate = true;
-  return { map };
+  return group;
 }
 
 function createSim() {
@@ -298,9 +193,9 @@ function resetSim(sim) {
 }
 
 function queuePoint(path, slot) {
-  const back = Math.max(0, path.middle - 0.055 * (slot + 1));
+  const back = Math.max(0, path.middle - 0.07 * (slot + 1));
   const point = path.curve.getPointAt(clamp(back / path.total, 0, 1));
-  point.y += 0.02;
+  point.y += 0.025;
   return point;
 }
 
@@ -374,45 +269,26 @@ function dotPosition(path, dot) {
   return dot.from.clone().lerp(along, ease(dot.blend));
 }
 
-function buildTerrain(textures) {
-  const geometry = new THREE.PlaneGeometry(SIZE, SIZE, GRID, GRID);
-  geometry.rotateX(-Math.PI / 2);
-  const positions = geometry.attributes.position;
-  for (let i = 0; i < positions.count; i += 1) {
-    positions.setY(i, sampleHeight(positions.getX(i), positions.getZ(i)));
-  }
-  geometry.computeVertexNormals();
-  const material = new THREE.MeshStandardMaterial({
-    map: textures.map,
-    roughness: 0.86,
-    metalness: 0.0,
-  });
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  return mesh;
-}
-
 function buildPath() {
   const controls = [
-    [-0.72, 0.28],
-    [-0.46, 0.12],
-    [-0.2, 0.0],
-    [0.0, -0.02],
-    [0.24, 0.02],
-    [0.5, 0.14],
-    [0.74, 0.28],
-  ].map(([x, z]) => new THREE.Vector3(x, sampleHeight(x, z) + 0.028, z));
-  const guide = new THREE.CatmullRomCurve3(controls, false, "catmullrom", 0.35);
+    [0.15, 1.15],
+    [0.55, 0.72],
+    [0.88, 0.28],
+    [1.35, -0.02],
+    [1.48, 0.22],
+    [1.86, 0.62],
+    [2.25, 1.05],
+  ].map(([x, z]) => new THREE.Vector3(x, mountainHeight(x, z) + 0.035, z));
+  const guide = new THREE.CatmullRomCurve3(controls, false, "catmullrom", 0.3);
   const lifted = [];
-  for (let i = 0; i <= 72; i += 1) {
-    const point = guide.getPoint(i / 72);
-    lifted.push(new THREE.Vector3(point.x, sampleHeight(point.x, point.z) + 0.03, point.z));
+  for (let i = 0; i <= 80; i += 1) {
+    const point = guide.getPoint(i / 80);
+    lifted.push(new THREE.Vector3(point.x, mountainHeight(point.x, point.z) + 0.04, point.z));
   }
-  const curve = new THREE.CatmullRomCurve3(lifted, false, "catmullrom", 0.12);
+  const curve = new THREE.CatmullRomCurve3(lifted, false, "catmullrom", 0.08);
   let peakU = 0.5;
   let peakH = -Infinity;
-  for (let i = 20; i <= 60; i += 1) {
+  for (let i = 16; i <= 64; i += 1) {
     const u = i / 80;
     const point = curve.getPointAt(u);
     if (point.y > peakH) {
@@ -420,30 +296,43 @@ function buildPath() {
       peakU = u;
     }
   }
-  const stations = [0.18, peakU, 0.82].map((u) => curve.getPointAt(u));
+  const stations = [0.16, peakU, 0.84].map((u) => curve.getPointAt(u));
   const total = curve.getLength();
   let middle = total * 0.5;
   let best = Infinity;
-  for (let i = 0; i <= 90; i += 1) {
-    const point = curve.getPointAt(i / 90);
+  for (let i = 0; i <= 100; i += 1) {
+    const point = curve.getPointAt(i / 100);
     const dist = point.distanceTo(stations[1]);
     if (dist < best) {
       best = dist;
-      middle = (i / 90) * total;
+      middle = (i / 100) * total;
     }
   }
-  return {
-    curve,
-    total,
-    middle,
-    stations,
-    wait: stations[1],
-  };
+  return { curve, total, middle, stations, wait: stations[1] };
+}
+
+function webglAvailable() {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(
+      canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl"),
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function initMountainScene(host) {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const compact = window.matchMedia("(max-width: 860px)");
+  host.classList.remove("hero-canvas--fallback");
+
+  if (!webglAvailable()) {
+    host.classList.add("hero-canvas--fallback");
+    host.replaceChildren();
+    return () => host.classList.remove("hero-canvas--fallback");
+  }
+
   const canvas = document.createElement("canvas");
   const labels = document.createElement("div");
   labels.className = "mountain-labels";
@@ -458,103 +347,121 @@ export function initMountainScene(host) {
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !compact.matches, powerPreference: "high-performance" });
   } catch {
+    host.classList.add("hero-canvas--fallback");
     host.replaceChildren();
-    return () => {};
+    return () => host.classList.remove("hero-canvas--fallback");
   }
+
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.22;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = false;
+  renderer.toneMappingExposure = 1.2;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x00140a, 6.4, 9.2);
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 24);
-  camera.position.set(0.7, 0.66, 4.55);
-  camera.lookAt(-0.04, 0.42, -0.02);
+  scene.fog = new THREE.Fog(0x00180c, 8.6, 16);
 
-  scene.add(new THREE.HemisphereLight(0xe7f2df, 0x1a2818, 0.52));
-  const sun = new THREE.DirectionalLight(0xfff1d6, 2.45);
-  sun.position.set(-2.8, 3.0, 1.5);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536);
-  sun.shadow.bias = -0.0008;
-  sun.shadow.normalBias = 0.03;
-  sun.shadow.camera.near = 0.4;
-  sun.shadow.camera.far = 12;
-  sun.shadow.camera.left = -2.6;
-  sun.shadow.camera.right = 2.6;
-  sun.shadow.camera.top = 2.6;
-  sun.shadow.camera.bottom = -2.6;
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 30);
+  const cameraBase = compact.matches
+    ? new THREE.Vector3(0.2, 0.7, 7.8)
+    : new THREE.Vector3(0.05, 0.52, 7.1);
+  const lookBase = compact.matches
+    ? new THREE.Vector3(0.9, 0.85, -0.3)
+    : new THREE.Vector3(1.2, 0.78, -0.3);
+  camera.position.copy(cameraBase);
+  camera.lookAt(lookBase);
+
+  const sun = new THREE.DirectionalLight(0xfff1d8, 2.6);
+  sun.position.set(-3.4, 1.55, 3.2);
+  sun.castShadow = false;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.bias = -0.0006;
+  sun.shadow.camera.near = 0.5;
+  sun.shadow.camera.far = 16;
+  sun.shadow.camera.left = -6;
+  sun.shadow.camera.right = 6;
+  sun.shadow.camera.top = 5;
+  sun.shadow.camera.bottom = -4;
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0xb7dcc0, 0.32);
-  fill.position.set(1.2, 0.9, 2.3);
-  scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xcfe8c8, 0.5);
-  rim.position.set(2.2, 1.5, -1.6);
-  scene.add(rim);
+  scene.add(new THREE.AmbientLight(0x143222, 0.85));
 
-  const range = new THREE.Group();
-  range.scale.set(1.26, 1.18, 1.26);
-  range.position.set(0.08, -0.46, 0.02);
-  scene.add(range);
+  const segments = compact.matches ? 72 : 168;
+  const mountain = buildTerrain({
+    width: 8.4,
+    depth: 6.2,
+    segments,
+    heightAt: mountainHeight,
+    colorAt: (height, slope, x) => paintMountain(height, slope, x),
+  });
+  mountain.position.set(0.2, -0.72, 0.15);
+  scene.add(mountain);
 
-  const textures = makeTextures();
-  const terrain = buildTerrain(textures);
-  range.add(terrain);
+  const farPaint = () => new THREE.Color("#143222");
+  const midPaint = () => new THREE.Color("#1a3d28");
+  const farRidge = buildTerrain({
+    width: 12,
+    depth: 2.4,
+    segments: compact.matches ? 36 : 72,
+    heightAt: (x, z) => ridgeHeight(x, z, 4.2, 1.3),
+    colorAt: farPaint,
+    yScale: 0.85,
+  });
+  farRidge.position.set(0.8, 0.22, -4.7);
+  scene.add(farRidge);
+
+  const midRidge = buildTerrain({
+    width: 11,
+    depth: 2.6,
+    segments: compact.matches ? 40 : 84,
+    heightAt: (x, z) => ridgeHeight(x + 1.4, z, 9.1, 1.4),
+    colorAt: midPaint,
+    yScale: 1,
+  });
+  midRidge.position.set(-0.15, -0.02, -3.35);
+  scene.add(midRidge);
+
+  const skyline = buildSkyline(compact.matches ? 18 : 34);
+  scene.add(skyline);
 
   const path = buildPath();
+  const trail = new THREE.Group();
+  trail.position.copy(mountain.position);
+  trail.visible = !compact.matches;
+  labels.style.display = compact.matches ? "none" : "";
+  scene.add(trail);
+
   const tube = new THREE.Mesh(
-    new THREE.TubeGeometry(path.curve, 160, 0.0075, 8, false),
-    new THREE.MeshStandardMaterial({
-      color: 0xd7c7a4,
-      roughness: 0.7,
-      metalness: 0.04,
-      emissive: 0x3d4a22,
-      emissiveIntensity: 0.18,
-    }),
+    new THREE.TubeGeometry(path.curve, compact.matches ? 70 : 150, 0.012, 6, false),
+    new THREE.MeshBasicMaterial({ color: 0xc8e86a }),
   );
-  const glow = new THREE.Mesh(
-    new THREE.TubeGeometry(path.curve, 100, 0.016, 8, false),
-    new THREE.MeshBasicMaterial({ color: 0xc8e86a, transparent: true, opacity: 0.16, depthWrite: false }),
-  );
-  tube.castShadow = true;
-  range.add(glow, tube);
+  trail.add(tube);
 
   const stationMeshes = path.stations.map((point) => {
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(0.02, 0.0032, 8, 28),
-      new THREE.MeshBasicMaterial({ color: 0xf3e6d4 }),
+      new THREE.TorusGeometry(0.028, 0.004, 8, 20),
+      new THREE.MeshBasicMaterial({ color: 0xf7e9dc }),
     );
     ring.position.copy(point);
-    ring.lookAt(camera.position);
-    range.add(ring);
+    trail.add(ring);
     return ring;
   });
 
   const dotMeshes = Array.from({ length: 8 }, () => {
     const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(0.026, 16, 16),
-      new THREE.MeshStandardMaterial({
-        color: 0xf7efe4,
-        roughness: 0.35,
-        metalness: 0.05,
-        emissive: 0xf4ead8,
-        emissiveIntensity: 0.28,
-      }),
+      new THREE.SphereGeometry(0.03, 12, 12),
+      new THREE.MeshBasicMaterial({ color: 0xc8e86a }),
     );
     dot.visible = false;
-    dot.castShadow = true;
-    range.add(dot);
+    trail.add(dot);
     return dot;
   });
 
   const sim = createSim();
   let raf = 0;
   let last = 0;
+  let elapsed = 0;
   let visible = true;
   let reduced = motion.matches;
 
@@ -562,7 +469,7 @@ export function initMountainScene(host) {
     const width = host.clientWidth;
     const height = host.clientHeight;
     path.stations.forEach((point, index) => {
-      const projected = range.localToWorld(point.clone()).project(camera);
+      const projected = trail.localToWorld(point.clone()).project(camera);
       const x = (projected.x * 0.5 + 0.5) * width;
       const y = (-projected.y * 0.5 + 0.5) * height;
       labelNodes[index].style.transform = `translate(${x}px, ${y + 14}px) translate(-50%, 0)`;
@@ -578,15 +485,27 @@ export function initMountainScene(host) {
       }
       mesh.visible = true;
       mesh.position.copy(dotPosition(path, dot));
-      mesh.position.y += 0.014;
+      mesh.position.y += 0.016;
     });
+  };
+
+  const drift = (time) => {
+    if (reduced || compact.matches) {
+      camera.position.copy(cameraBase);
+    } else {
+      camera.position.set(
+        cameraBase.x + Math.sin(time * 0.07) * 0.16,
+        cameraBase.y + Math.sin(time * 0.045) * 0.04,
+        cameraBase.z + Math.cos(time * 0.05) * 0.08,
+      );
+    }
+    camera.lookAt(lookBase);
   };
 
   const resize = () => {
     const width = Math.max(1, host.clientWidth);
     const height = Math.max(1, host.clientHeight);
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    renderer.setPixelRatio(dpr);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -595,10 +514,12 @@ export function initMountainScene(host) {
   };
 
   const render = (state) => {
-    if (compact.matches || host.clientWidth < 2) return;
-    paintDots(state);
+    if (host.clientWidth < 2) return;
+    if (trail.visible) paintDots(state);
+    drift(elapsed);
+    stationMeshes.forEach((ring) => ring.lookAt(camera.position));
     renderer.render(scene, camera);
-    placeLabels();
+    if (trail.visible) placeLabels();
   };
 
   const stop = () => {
@@ -609,16 +530,17 @@ export function initMountainScene(host) {
 
   const tick = (now) => {
     raf = 0;
-    if (reduced || !visible || document.hidden || compact.matches) return;
+    if (reduced || !visible || document.hidden) return;
     const dt = last ? Math.min(0.033, (now - last) / 1000) : 0.016;
     last = now;
+    elapsed += dt;
     stepSim(sim, path, dt);
     render(sim);
     raf = requestAnimationFrame(tick);
   };
 
   const start = () => {
-    if (reduced || !visible || document.hidden || compact.matches || raf) return;
+    if (reduced || !visible || document.hidden || raf) return;
     last = 0;
     raf = requestAnimationFrame(tick);
   };
@@ -628,10 +550,11 @@ export function initMountainScene(host) {
     resize();
     if (reduced) {
       stop();
+      elapsed = 0;
       render(simulateTo(STATIC_TIME, path));
       return;
     }
-    if (visible && !document.hidden && !compact.matches) start();
+    if (visible && !document.hidden) start();
     else {
       stop();
       render(sim);
@@ -644,7 +567,7 @@ export function initMountainScene(host) {
       if (visible) start();
       else stop();
     },
-    { threshold: 0.08 },
+    { threshold: 0.05 },
   );
   observer.observe(host);
 
@@ -654,7 +577,6 @@ export function initMountainScene(host) {
   });
   resizeObserver.observe(host);
   motion.addEventListener("change", sync);
-  compact.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
 
   resize();
@@ -666,22 +588,13 @@ export function initMountainScene(host) {
     observer.disconnect();
     resizeObserver.disconnect();
     motion.removeEventListener("change", sync);
-    compact.removeEventListener("change", sync);
     document.removeEventListener("visibilitychange", sync);
-    terrain.geometry.dispose();
-    terrain.material.dispose();
-    textures.map.dispose();
-    tube.geometry.dispose();
-    tube.material.dispose();
-    glow.geometry.dispose();
-    glow.material.dispose();
-    stationMeshes.forEach((ring) => {
-      ring.geometry.dispose();
-      ring.material.dispose();
-    });
-    dotMeshes.forEach((dot) => {
-      dot.geometry.dispose();
-      dot.material.dispose();
+    scene.traverse((object) => {
+      if (object.geometry) object.geometry.dispose();
+      if (object.material) {
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        materials.forEach((material) => material.dispose());
+      }
     });
     renderer.dispose();
     host.replaceChildren();
