@@ -8,12 +8,28 @@ export default function HeroQueue() {
     if (!host) return undefined;
     let dispose = () => {};
     let cancelled = false;
-    import("../lib/mountainScene.js").then(({ initMountainScene }) => {
-      if (cancelled || !hostRef.current) return;
-      dispose = initMountainScene(hostRef.current);
-    });
+    let started = false;
+
+    const start = () => {
+      if (cancelled || started || !hostRef.current) return;
+      started = true;
+      import("../lib/mountainScene.js").then(({ initMountainScene }) => {
+        if (cancelled || !hostRef.current) return;
+        dispose = initMountainScene(hostRef.current);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) start();
+      },
+      { rootMargin: "20% 0px", threshold: 0.01 },
+    );
+    observer.observe(host);
+
     return () => {
       cancelled = true;
+      observer.disconnect();
       dispose();
     };
   }, []);
