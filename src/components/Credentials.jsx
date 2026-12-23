@@ -1,6 +1,6 @@
 const CREDS = [
   { year: "Jul '26", title: "CITI / Huron IRB", badge: "Certified", desc: "Human subjects training for ACE Lab research." },
-  { year: "Oct '25", title: "CPhT (PTCB) + Texas RPhT", badge: "Licensed", desc: "National PTCB exam and Texas State Board of Pharmacy registration." },
+  { year: "Oct '25", title: "CPhT (PTCB) + Texas RPhT", badge: "Certified", desc: "National PTCB exam and Texas State Board of Pharmacy registration." },
   { year: "Aug '26", title: "Nebius Agentic AI Builder", badge: "Certified", desc: "Agentic AI builder certification." },
   { year: "Fall '25", title: "Engineering Academies Resume Challenge", badge: "Winner", desc: "Sole winner across all 13 TAMU Engineering Academy campuses." },
 ];
@@ -9,7 +9,7 @@ const STATS = [
   { val: "3.8", label: "GPA", count: "3.8", decimals: "1" },
   { val: "47%", label: "Wait ↓ CVS", count: "47", suffix: "%" },
   { val: "Winner", label: "Resume challenge", count: null },
-  { val: "CPhT", label: "Licensed", count: null },
+  { val: "CPhT", label: "Certified", count: null },
 ];
 
 export default function Credentials() {
