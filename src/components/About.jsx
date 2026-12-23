@@ -41,7 +41,7 @@ export default function About() {
     <section id="about" className="section section-quiet relative overflow-hidden">
       <div className="wrap relative z-10">
         <div className="mx-auto max-w-3xl lg:mx-0 lg:max-w-3xl">
-          <p className="eyebrow reveal text-green">01 About</p>
+          <p className="eyebrow reveal text-green">01 About · Floor</p>
           <h2 className="pin-title display-lg mt-4 text-balance text-forest">
             Systems that lose people deserve better engineering.
           </h2>
@@ -60,15 +60,15 @@ export default function About() {
           <span className="rule-grow h-px flex-1 origin-left bg-green/30" />
         </div>
 
-        <div className="stagger-children mt-2 border-y border-forest/12">
+        <div className="floor-board stagger-children mt-2">
           {CURRENTLY.map(([k, t, d], i, rows) => (
             <article
               key={k}
-              className={`grid gap-2 py-5 md:grid-cols-[7.5rem_1fr_1.2fr] md:items-baseline md:gap-6 ${
+              className={`floor-board-row grid gap-2 py-5 md:grid-cols-[7.5rem_1fr_1.2fr] md:items-baseline md:gap-6 ${
                 i < rows.length - 1 ? "border-b border-forest/12" : ""
               }`}
             >
-              <span className="text-[0.65rem] font-extrabold tracking-[0.14em] text-green uppercase">
+              <span className="floor-board-key text-[0.65rem] font-extrabold tracking-[0.14em] text-green uppercase">
                 {k}
               </span>
               <h3 className="font-display text-2xl leading-snug tracking-[-0.03em] text-forest md:text-[1.65rem]">
