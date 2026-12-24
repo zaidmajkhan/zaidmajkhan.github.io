@@ -1712,11 +1712,19 @@ footer :focus-visible,
   }
 }
 
-/* Forest surfaces stay. Type turns to a bright metallic gold. */
+/* Forest surfaces stay. Type turns to a champagne metal, not a flat yellow. */
 :root {
-  --color-type: #f0d078;
-  --color-type-soft: rgba(240, 208, 120, 0.9);
-  --color-type-hero: #f6dc96;
+  --color-type: #d8c49a;
+  --color-type-soft: rgba(216, 196, 154, 0.9);
+  --color-type-hero: #e8d7ae;
+  --metal-sheen: linear-gradient(
+    180deg,
+    #f7f1e4 0%,
+    #e7d4a6 22%,
+    #c9ae72 46%,
+    #f3e6c4 68%,
+    #c4a36a 100%
+  );
 }
 body,
 .hero-forest,
@@ -1821,17 +1829,26 @@ footer .text-mute,
 .proof-panel .font-display,
 .about-now h3,
 .site-main .card h3,
-[aria-label="Mobile navigation"] a {
-  color: #f6dc96;
-  text-shadow: 0 0 18px rgba(240, 208, 120, 0.55);
-}
-.hero-shell,
+.project-card h3,
+.cred-item h3,
+.proof-stats .font-display,
+[aria-label="Mobile navigation"] a:not(.btn),
 .hero-shell .display-xl,
 .hero-shell .display-xl span,
+.hero-stats .font-display {
+  color: #e8d7ae;
+  background-image: var(--metal-sheen);
+  background-size: 100% 1.15em;
+  background-repeat: repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.hero-shell,
 .hero-shell .body-strong,
 .hero-shell .eyebrow,
 .hero-stats,
-.hero-stats .font-display,
 .hero-stats p {
   color: var(--color-type-hero);
 }
@@ -1842,7 +1859,7 @@ footer .text-mute,
 .hero-shell .eyebrow,
 .hero-stats,
 .hero-stats .font-display {
-  text-shadow: 0 1px 2px rgba(0, 6, 3, 0.95), 0 0 18px rgba(0, 8, 4, 0.7), 0 0 14px rgba(255, 236, 186, 0.45);
+  filter: drop-shadow(0 1px 1px rgba(0, 6, 3, 0.95)) drop-shadow(0 0 10px rgba(0, 8, 4, 0.55));
 }
 .btn-cream,
 .btn-cream:hover,
@@ -1876,13 +1893,13 @@ header.is-solid .btn-ghost-cream,
 .site-main .btn-ghost,
 .social-icon-btn,
 header button[aria-expanded] {
-  border-color: rgba(240, 208, 120, 0.82);
+  border-color: rgba(216, 196, 154, 0.78);
 }
 .site-main .form-input:-webkit-autofill,
 .site-main .form-input:-webkit-autofill:hover,
 .site-main .form-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #f0d078;
-  caret-color: #f0d078;
+  -webkit-text-fill-color: #d8c49a;
+  caret-color: #d8c49a;
 }
 .site-main .form-input:focus {
   border-color: var(--color-gold-hi);
@@ -1894,4 +1911,14 @@ header button[aria-expanded] {
 footer :focus-visible,
 [aria-label="Mobile navigation"] :focus-visible {
   outline-color: var(--color-gold-hi);
+}
+@media (max-width: 1023px) {
+  header.is-over-hero .brand-mark {
+    color: #e8d7ae;
+    background-color: rgba(0, 12, 6, 0.46);
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: #e8d7ae;
+  }
 }
