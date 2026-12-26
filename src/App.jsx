@@ -14,15 +14,23 @@ import { useMotion } from "./hooks/useMotion.js";
 import { anchorTop } from "./lib/scroll.js";
 
 /**
- * Portfolio always plays the loader + UI motion.
+ * Portfolio plays the loader on the first visit, and UI motion every time.
  * OS "reduce motion" only dials back heavy effects (Lenis / 3D),
  * it no longer skips the whole experience (that was killing desktop).
  */
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [introActive, setIntroActive] = useState(true);
-  const [motionReady, setMotionReady] = useState(false);
-  const [revealsReady, setRevealsReady] = useState(false);
+  /* The intro plays on a visitor's first visit only */
+  const [firstVisit] = useState(() => {
+    try {
+      return !localStorage.getItem("introSeen");
+    } catch {
+      return true;
+    }
+  });
+  const [introActive, setIntroActive] = useState(firstVisit);
+  const [motionReady, setMotionReady] = useState(!firstVisit);
+  const [revealsReady, setRevealsReady] = useState(!firstVisit);
   const [playedIntro] = useState(true);
 
   const scrollToStart = useCallback(() => {
@@ -46,12 +54,22 @@ export default function App() {
     scrollToStart();
     document.documentElement.classList.add("intro-seen");
     document.documentElement.classList.remove("intro-leaving");
+    try {
+      localStorage.setItem("introSeen", "1");
+    } catch {
+      /* ignore */
+    }
     setIntroActive(false);
     setMotionReady(true);
     setRevealsReady(true);
   }, [scrollToStart]);
 
   useMotion(motionReady, playedIntro, revealsReady);
+
+  /* Without the intro, nothing else jumps to a linked section */
+  useEffect(() => {
+    if (!firstVisit) requestAnimationFrame(scrollToStart);
+  }, [firstVisit, scrollToStart]);
 
   /* Pin scroll to top for every load / refresh (incl. hard refresh) */
   useEffect(() => {
