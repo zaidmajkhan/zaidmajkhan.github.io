@@ -14,7 +14,6 @@ const siteConfig = {
   twitterUrl: "https://x.com/zaidmajkhan",
   newsletterUrl: "https://buttondown.com/zaidkhan",
   linkedinUrl: "https://linkedin.com/in/zaidmajkhan",
-  phone: "(469) 919-8378",
 };
 
 export default siteConfig;
