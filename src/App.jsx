@@ -78,19 +78,24 @@ export default function App() {
     };
   }, [mobileOpen, introActive]);
 
+  /* Delegated so buttons mounted later (mobile menu, email draft) are tracked too */
   useEffect(() => {
-    const nodes = document.querySelectorAll(".track-cta");
-    const handlers = [];
-    nodes.forEach((el) => {
-      const onClick = () => {
-        const name = el.getAttribute("data-track");
-        if (name && window.plausible) window.plausible(name);
-      };
-      el.addEventListener("click", onClick);
-      handlers.push([el, onClick]);
-    });
-    return () => handlers.forEach(([el, onClick]) => el.removeEventListener("click", onClick));
-  }, [motionReady]);
+    const onClick = (event) => {
+      const name = event.target.closest?.(".track-cta")?.getAttribute("data-track");
+      if (name && window.plausible) window.plausible(name);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   return (
     <>
