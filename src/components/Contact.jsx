@@ -233,6 +233,7 @@ export default function Contact() {
                           <button
                             key={item.value}
                             type="button"
+                            aria-pressed={topic === item.value}
                             className={`topic min-h-[44px] px-4 text-sm font-semibold tracking-[0.08em] uppercase transition-colors ${topic === item.value ? "active" : ""}`}
                             onClick={() => setTopic(item.value)}
                           >
