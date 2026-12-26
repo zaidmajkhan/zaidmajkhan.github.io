@@ -90,8 +90,6 @@
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         const hashId = location.hash.slice(1);
         if (!hashId || hashId === "hero") window.scrollTo(0, 0);
-        sessionStorage.removeItem("introSeen");
-        document.documentElement.classList.remove("intro-seen");
       } catch (e) {}
     </script>
   </head>
