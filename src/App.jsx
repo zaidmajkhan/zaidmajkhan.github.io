@@ -14,15 +14,23 @@ import { useMotion } from "./hooks/useMotion.js";
 import { anchorTop } from "./lib/scroll.js";
 
 /**
- * Portfolio always plays the loader + UI motion.
+ * Portfolio plays the loader on the first visit, and UI motion every time.
  * OS "reduce motion" only dials back heavy effects (Lenis / 3D),
  * it no longer skips the whole experience (that was killing desktop).
  */
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [introActive, setIntroActive] = useState(true);
-  const [motionReady, setMotionReady] = useState(false);
-  const [revealsReady, setRevealsReady] = useState(false);
+  /* The intro plays on a visitor's first visit only */
+  const [firstVisit] = useState(() => {
+    try {
+      return !localStorage.getItem("introSeen");
+    } catch {
+      return true;
+    }
+  });
+  const [introActive, setIntroActive] = useState(firstVisit);
+  const [motionReady, setMotionReady] = useState(!firstVisit);
+  const [revealsReady, setRevealsReady] = useState(!firstVisit);
   const [playedIntro] = useState(true);
 
   const scrollToStart = useCallback(() => {
@@ -46,12 +54,22 @@ export default function App() {
     scrollToStart();
     document.documentElement.classList.add("intro-seen");
     document.documentElement.classList.remove("intro-leaving");
+    try {
+      localStorage.setItem("introSeen", "1");
+    } catch {
+      /* ignore */
+    }
     setIntroActive(false);
     setMotionReady(true);
     setRevealsReady(true);
   }, [scrollToStart]);
 
   useMotion(motionReady, playedIntro, revealsReady);
+
+  /* Without the intro, nothing else jumps to a linked section */
+  useEffect(() => {
+    if (!firstVisit) requestAnimationFrame(scrollToStart);
+  }, [firstVisit, scrollToStart]);
 
   /* Pin scroll to top for every load / refresh (incl. hard refresh) */
   useEffect(() => {
@@ -78,19 +96,24 @@ export default function App() {
     };
   }, [mobileOpen, introActive]);
 
+  /* Delegated so buttons mounted later (mobile menu, email draft) are tracked too */
   useEffect(() => {
-    const nodes = document.querySelectorAll(".track-cta");
-    const handlers = [];
-    nodes.forEach((el) => {
-      const onClick = () => {
-        const name = el.getAttribute("data-track");
-        if (name && window.plausible) window.plausible(name);
-      };
-      el.addEventListener("click", onClick);
-      handlers.push([el, onClick]);
-    });
-    return () => handlers.forEach(([el, onClick]) => el.removeEventListener("click", onClick));
-  }, [motionReady]);
+    const onClick = (event) => {
+      const name = event.target.closest?.(".track-cta")?.getAttribute("data-track");
+      if (name && window.plausible) window.plausible(name);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   return (
     <>
