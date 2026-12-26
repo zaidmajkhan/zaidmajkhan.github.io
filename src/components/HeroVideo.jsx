@@ -76,7 +76,7 @@ export default function HeroVideo() {
           autoPlay
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           disablePictureInPicture
         />
       ) : null}

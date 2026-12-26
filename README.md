@@ -30,4 +30,4 @@ Edit [`src/config/siteConfig.js`](src/config/siteConfig.js).
 
 - Source: [Aerial Shot of a Cargo Train](https://www.pexels.com/video/aerial-shot-of-a-cargo-train-4904574/) by On Shot
 - License: [Pexels License](https://www.pexels.com/license/). Free to use. Attribution is not required.
-- Desktop and mobile files are 1920×1080 encodes of that clip.
+- Desktop and mobile files are 1920×1080 encodes of that clip, with a 0.4s crossfade loop and the color grade baked in.
