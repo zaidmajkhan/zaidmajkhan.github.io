@@ -7,7 +7,7 @@ const siteConfig = {
    * Web3Forms access key (public by design). When set, the contact form sends
    * straight to the inbox it was issued for. When empty, it opens the visitor's email app.
    */
-  web3formsAccessKey: "",
+  web3formsAccessKey: "3a07beda-0a90-4dd8-a1fc-cc5ff6e588c3",
   githubUrl: "https://github.com/zaidmajkhan",
   twitterUrl: "https://x.com/zaidmajkhan",
   newsletterUrl: "https://buttondown.com/zaidkhan",
