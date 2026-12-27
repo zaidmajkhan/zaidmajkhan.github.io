@@ -1,39 +1,26 @@
 const CURRENTLY = [
   ["Studying", "ISEN @ Texas A&M", "Engineering Honors · 3.8 GPA · Dec 2028"],
-  [
-    "Researching",
-    "ACE Lab",
-    "Lab research and operations support",
-  ],
-  [
-    "Building",
-    "AI Lead Follow-Up Agent",
-    "Python, Claude API, Gmail API · GitHub Actions CI/CD",
-  ],
-  [
-    "Working",
-    "CPhT · CVS Health",
-    "47% wait reduction",
-  ],
-  [
-    "Also",
-    "Handshake AI · LLM Evaluation",
-    "Model response and output evaluation",
-  ],
+  ["Researching", "ACE Lab", "Hypertension coaching data analysis and lab website admin"],
+  ["Building", "Supply Chain Ops Copilot", "In progress · Python, Claude API, SQLite"],
+  ["Working", "CPhT · CVS Health", "47% wait reduction"],
 ];
 
 const SKILLS = [
   "Python",
   "SQL",
+  "SQLite",
   "Java",
   "JavaScript",
   "Claude API",
-  "CI/CD",
-  "Prompt engineering",
+  "FastAPI",
+  "PuLP",
   "LLM evaluation",
-  "Process improvement",
-  "Root cause analysis",
-  "Operations leadership",
+  "Prompt engineering",
+  "Git",
+  "GitHub Actions",
+  "CI/CD",
+  "Docker",
+  "Microsoft Excel",
 ];
 
 export default function About() {
@@ -47,10 +34,11 @@ export default function About() {
           </h2>
           <p className="body reveal mt-5 max-w-2xl text-mute">
             I grew up watching my family navigate a healthcare system that felt designed to lose
-            people in the cracks. An engineer looks at that and sees fixable problems, and the
-            toolkit is software as much as operations: Python agents, human-centered research,
-            and pharmacy-floor process design. Long term, I want to build technology that helps
-            people with disabilities live more independently.
+            people in the cracks, and I see those as problems an engineer can fix. At CVS, I
+            redesigned task sequencing to cut patient wait times by 47% (per my manager&apos;s
+            tracking). At Texas A&amp;M, I study industrial and systems engineering, work on
+            hypertension coaching research, and build with Python and the Claude API. Long term, I
+            want to build technology that helps people with disabilities live more independently.
           </p>
         </div>
 
