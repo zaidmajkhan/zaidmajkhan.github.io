@@ -54,7 +54,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-7 flex flex-col gap-2 border-t border-line pt-5 text-sm text-mute sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Zaid Khan · McKinney, TX</p>
+          <p>© {year} Zaid Khan · Dallas, TX</p>
           <a href="#hero" className="inline-flex min-h-11 items-center font-semibold text-green focus-ring">
             Back to top ↑
           </a>

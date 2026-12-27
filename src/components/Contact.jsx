@@ -1,43 +1,28 @@
 import { useEffect, useState } from "react";
 import siteConfig from "../config/siteConfig.js";
 
-const TOPICS = [
-  { value: "recruiter", label: "Internship" },
-  { value: "collab", label: "Collab" },
-  { value: "other", label: "Other" },
+const REASONS = [
+  { value: "resume", label: "Resume" },
+  { value: "internship", label: "Internship" },
+  { value: "other", label: "Something else" },
 ];
 
-const RESUME_NOTE = "I would like to request your resume.";
+const SEND_URL = "https://api.web3forms.com/submit";
 
-function topicLabel(topic) {
-  return TOPICS.find((item) => item.value === topic)?.label || "Other";
-}
-
-function buildDraft({ mode, email, name, from, role, topic, note }) {
-  const subject = mode === "resume" ? `Resume request from ${name}` : `${topicLabel(topic)} note from ${name}`;
-  const lines =
-    mode === "resume"
-      ? [
-          `Hi Zaid,`,
-          ``,
-          `I'm requesting your resume.`,
-          ``,
-          `Name: ${name}`,
-          `Email: ${from}`,
-          `Role or company: ${role}`,
-          ``,
-          note.trim() || RESUME_NOTE,
-        ]
-      : [
-          `Hi Zaid,`,
-          ``,
-          `Name: ${name}`,
-          `Email: ${from}`,
-          `Topic: ${topicLabel(topic)}`,
-          ``,
-          note.trim(),
-        ];
-  const body = lines.join("\n");
+function buildDraft({ reason, email, name, from, company, note }) {
+  const label = REASONS.find((item) => item.value === reason).label;
+  const subject = reason === "resume" ? `Resume request from ${name}` : `${label} note from ${name}`;
+  const body = [
+    "Hi Zaid,",
+    "",
+    note || (reason === "resume" ? "I would like to request your resume." : ""),
+    "",
+    `Name: ${name}`,
+    `Email: ${from}`,
+    company ? `Company: ${company}` : null,
+  ]
+    .filter((line) => line !== null)
+    .join("\n");
   const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   return { subject, body, href };
 }
@@ -53,28 +38,21 @@ function openMail(href) {
 
 export default function Contact() {
   const email = siteConfig.contactEmail;
-  const [mode, setMode] = useState("message");
-  const [topic, setTopic] = useState("recruiter");
-  const [name, setName] = useState("");
-  const [formEmail, setFormEmail] = useState("");
-  const [role, setRole] = useState("");
-  const [note, setNote] = useState("");
-  const [resumeNote, setResumeNote] = useState("");
+  const key = siteConfig.web3formsAccessKey;
+  const [reason, setReason] = useState("resume");
+  const [fields, setFields] = useState({ name: "", from: "", company: "", note: "" });
+  /* idle | sending | sent | drafted | failed */
+  const [status, setStatus] = useState("idle");
   const [draft, setDraft] = useState(null);
-  const [copied, setCopied] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const openResume = () => {
-      setDraft(null);
-      setCopied("");
-      setMode("resume");
-      setResumeNote((current) => current || RESUME_NOTE);
+    const open = (next) => () => {
+      setStatus("idle");
+      setReason(next);
     };
-    const openMessage = () => {
-      setDraft(null);
-      setCopied("");
-      setMode("message");
-    };
+    const openResume = open("resume");
+    const openMessage = open("internship");
     window.addEventListener("resume-request", openResume);
     window.addEventListener("contact-message", openMessage);
     return () => {
@@ -83,187 +61,161 @@ export default function Contact() {
     };
   }, []);
 
-  function onSubmit(event) {
-    event.preventDefault();
-    const next = buildDraft({
-      mode,
-      email,
-      name: name.trim(),
-      from: formEmail.trim(),
-      role: role.trim(),
-      topic,
-      note: mode === "resume" ? resumeNote : note,
-    });
-    setDraft(next);
-    setCopied("");
-    openMail(next.href);
-    if (window.plausible) window.plausible(mode === "resume" ? "Resume Request Draft" : "Contact Draft");
-  }
+  const resume = reason === "resume";
+  const bind = (field) => ({
+    name: field,
+    value: fields[field],
+    onChange: (event) => setFields((current) => ({ ...current, [field]: event.target.value })),
+  });
 
-  async function copyText(label, text) {
+  async function onSubmit(event) {
+    event.preventDefault();
+    const botcheck = event.currentTarget.elements.botcheck.checked;
+    const trimmed = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v.trim()]));
+    const next = buildDraft({ reason, email, ...trimmed });
+    setDraft(next);
+    setCopied(false);
+
+    /* Without a form key, fall back to the visitor's email app */
+    if (!key) {
+      setStatus("drafted");
+      openMail(next.href);
+      window.plausible?.(resume ? "Resume Request Draft" : "Contact Draft");
+      return;
+    }
+
+    setStatus("sending");
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(label);
+      const response = await fetch(SEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: key,
+          subject: next.subject,
+          from_name: trimmed.name,
+          name: trimmed.name,
+          email: trimmed.from,
+          company: trimmed.company,
+          message: next.body,
+          botcheck,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error("send failed");
+      setStatus("sent");
+      setFields({ name: "", from: "", company: "", note: "" });
+      window.plausible?.(resume ? "Resume Request Sent" : "Contact Sent");
     } catch {
-      setCopied("");
+      setStatus("failed");
     }
   }
 
-  const resume = mode === "resume";
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(`To: ${email}\nSubject: ${draft.subject}\n\n${draft.body}`);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
     <section id="contact" className="section section-quiet relative overflow-hidden">
       <div className="wrap">
-        <div className="card max-w-3xl mx-auto text-center reveal">
+        <div className="card reveal mx-auto max-w-xl">
           <p className="eyebrow text-lime">05 Contact</p>
           <h2 className="display-lg mt-2">
-            Let&apos;s talk internships
-            <br />
-            <span className="text-lime">&amp; what&apos;s next.</span>
+            Let&apos;s talk <span className="text-lime">internships.</span>
           </h2>
-          <p className="body mx-auto mt-4">
-            Summer 2027 applied AI and operations, with SWE and ISE roles.
-            Recruiters: LinkedIn is fastest. Weekday replies within 24h.
-          </p>
+          <p className="body mt-3">Summer 2027 applied AI, operations, SWE, and ISE. Weekday replies within 24h.</p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
-            <a href={`mailto:${email}`} className="btn btn-copper track-cta max-w-full" data-track="Email Contact Card">
-              {email}
-            </a>
-            <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" className="btn btn-ghost track-cta" data-track="LinkedIn Contact Card">
-              LinkedIn
-            </a>
-            <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer" className="btn btn-ghost track-cta" data-track="GitHub Contact Card">
-              GitHub
-            </a>
-            <a href="#contact" className="btn btn-ghost track-cta" data-track="Request Resume Contact Card" data-resume-request>
-              Request resume
-            </a>
-          </div>
-        </div>
-
-        <div className="reveal mt-8 max-w-xl mx-auto">
-          <div className="card">
-            {draft ? (
-              <div className="grid gap-4">
-                <p className="eyebrow text-forest-bright">{resume ? "Resume request" : "Email draft"}</p>
-                <h3 className="display-md">{resume ? "Request ready to send." : "Note ready to send."}</h3>
-                <p className="text-sm text-ink-muted">
-                  {resume
-                    ? "Your email app should open with this request. Send it from there. I reply if I can share the resume."
-                    : "Your email app should open with this note. Send it from there, or copy it if the app did not open."}
-                </p>
-                <pre className="contact-draft">{`${draft.subject}\n\n${draft.body}`}</pre>
-                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <a href={draft.href} className="btn btn-cream track-cta" data-track="Open Contact Draft">
-                    Open email
-                  </a>
-                  <button type="button" className="btn btn-ghost track-cta" onClick={() => copyText("note", `${draft.subject}\n\n${draft.body}`)}>
-                    {copied === "note" ? "Copied note" : "Copy note"}
-                  </button>
-                  <button type="button" className="btn btn-ghost track-cta" onClick={() => copyText("email", email)}>
-                    {copied === "email" ? "Copied email" : "Copy email"}
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  className="justify-self-start text-sm font-semibold text-lime focus-ring"
-                  onClick={() => {
-                    setDraft(null);
-                    setCopied("");
-                  }}
-                >
-                  Edit the note
-                </button>
-              </div>
-            ) : (
-              <>
-                <div className="flex flex-wrap gap-2" role="tablist" aria-label="Contact options">
+          {status === "sent" ? (
+            <div className="mt-6 grid gap-3" role="status">
+              <h3 className="display-md">Sent. Thank you.</h3>
+              <p className="text-sm text-ink-muted">I&apos;ll reply to the email you gave.</p>
+              <button type="button" className="justify-self-start min-h-11 text-sm font-semibold text-lime focus-ring" onClick={() => setStatus("idle")}>
+                Send another
+              </button>
+            </div>
+          ) : (
+            <form className="mt-6 grid gap-4" onSubmit={onSubmit}>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="What do you need?">
+                {REASONS.map((item) => (
                   <button
+                    key={item.value}
                     type="button"
-                    role="tab"
-                    aria-selected={!resume}
-                    className={`topic min-h-[44px] px-4 text-sm font-semibold tracking-[0.08em] uppercase ${resume ? "" : "active"}`}
-                    onClick={() => setMode("message")}
-                  >
-                    Write a note
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={resume}
-                    className={`topic min-h-[44px] px-4 text-sm font-semibold tracking-[0.08em] uppercase ${resume ? "active" : ""}`}
+                    aria-pressed={reason === item.value}
+                    className={`topic min-h-[44px] px-4 text-sm font-semibold ${reason === item.value ? "active" : ""}`}
                     onClick={() => {
-                      setMode("resume");
-                      setResumeNote((current) => current || RESUME_NOTE);
+                      setReason(item.value);
+                      setStatus("idle");
                     }}
                   >
-                    Request resume
+                    {item.label}
                   </button>
-                </div>
+                ))}
+              </div>
 
-                <p className="mt-4 text-sm text-ink-muted">
-                  {resume
-                    ? "Tell me who you are. The resume stays private until I reply."
-                    : "Role, team, and timeline help most. This opens your email app so the note comes from you."}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-2">
+                  <span className="form-label">Name</span>
+                  <input className="form-input" autoComplete="name" required {...bind("name")} />
+                </label>
+                <label className="grid gap-2">
+                  <span className="form-label">Email</span>
+                  <input className="form-input" type="email" autoComplete="email" required {...bind("from")} />
+                </label>
+              </div>
+
+              <label className="grid gap-2">
+                <span className="form-label">{resume ? "Company" : "Company (optional)"}</span>
+                <input className="form-input" autoComplete="organization" required={resume} {...bind("company")} />
+              </label>
+
+              <label className="grid gap-2">
+                <span className="form-label">{resume ? "Note (optional)" : "Message"}</span>
+                <textarea className="form-input min-h-[104px]" required={!resume} maxLength={1000} {...bind("note")} />
+              </label>
+
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
+
+              <button type="submit" className="btn btn-cream" disabled={status === "sending"}>
+                {status === "sending" ? "Sending…" : resume ? "Request resume" : "Send message"}
+              </button>
+
+              {status === "drafted" || status === "failed" ? (
+                <p className="text-sm text-ink-muted" role="status">
+                  {status === "failed" ? "That didn't send. " : "Your email app should open. Press send there. "}
+                  <a href={draft.href} className="font-semibold text-lime underline">
+                    Open email
+                  </a>{" "}
+                  or{" "}
+                  <button type="button" className="font-semibold text-lime underline" onClick={copyDraft}>
+                    {copied ? "copied" : "copy the message"}
+                  </button>
+                  .
                 </p>
+              ) : null}
+            </form>
+          )}
 
-                <form className="mt-6 grid gap-5" onSubmit={onSubmit}>
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <label className="grid gap-2">
-                      <span className="form-label">Name</span>
-                      <input className="form-input" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Your name" />
-                    </label>
-                    <label className="grid gap-2">
-                      <span className="form-label">Email</span>
-                      <input className="form-input" type="email" value={formEmail} onChange={(e) => setFormEmail(e.target.value)} required placeholder="you@company.com" />
-                    </label>
-                  </div>
-
-                  {resume ? (
-                    <label className="grid gap-2">
-                      <span className="form-label">Role or company</span>
-                      <input className="form-input" value={role} onChange={(e) => setRole(e.target.value)} required placeholder="Recruiter, team, or company" />
-                    </label>
-                  ) : (
-                    <div className="grid gap-2">
-                      <span className="form-label">Topic</span>
-                      <div className="flex flex-wrap gap-2 border-b border-line pb-3">
-                        {TOPICS.map((item) => (
-                          <button
-                            key={item.value}
-                            type="button"
-                            aria-pressed={topic === item.value}
-                            className={`topic min-h-[44px] px-4 text-sm font-semibold tracking-[0.08em] uppercase transition-colors ${topic === item.value ? "active" : ""}`}
-                            onClick={() => setTopic(item.value)}
-                          >
-                            {item.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  <label className="grid gap-2">
-                    <span className="form-label">{resume ? "Note" : "Message"}</span>
-                    <textarea
-                      className="form-input min-h-[140px]"
-                      value={resume ? resumeNote : note}
-                      onChange={(e) => (resume ? setResumeNote(e.target.value) : setNote(e.target.value))}
-                      required={!resume}
-                      maxLength={1000}
-                      placeholder={resume ? "Optional context" : "Team, role, timeline…"}
-                    />
-                  </label>
-
-                  <button type="submit" className="btn btn-cream track-cta" data-track={resume ? "Resume Request Submit" : "Contact Draft Submit"}>
-                    {resume ? "Prepare resume request" : "Prepare email"}
-                  </button>
-                  <p className="text-sm text-ink-muted">Nothing is sent until you send the email. If the app does not open, copy the note and write to {email}.</p>
-                </form>
-              </>
-            )}
-          </div>
+          <p className="mt-6 flex flex-wrap gap-x-5 border-t border-line pt-4 text-sm font-semibold">
+            {[
+              ["LinkedIn", siteConfig.linkedinUrl],
+              ["GitHub", siteConfig.githubUrl],
+              [email, `mailto:${email}`],
+            ].map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="track-cta inline-flex min-h-11 items-center text-lime focus-ring"
+                data-track={`${label === email ? "Email" : label} Contact Card`}
+              >
+                {label}
+              </a>
+            ))}
+          </p>
         </div>
       </div>
     </section>
