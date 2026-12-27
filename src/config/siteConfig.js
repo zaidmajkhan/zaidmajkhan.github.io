@@ -4,12 +4,10 @@ const siteConfig = {
   plausibleDomain: "zaidmajkhan.dev",
   contactEmail: "zaidmajkhan@gmail.com",
   /**
-   * Contact and resume requests open a prefilled email to contactEmail.
-   * The site does not post visitor notes to a form backend.
+   * Web3Forms access key (public by design). When set, the contact form sends
+   * straight to the inbox it was issued for. When empty, it opens the visitor's email app.
    */
-  formspreeEndpoint: "",
   web3formsAccessKey: "",
-  formsubmitEmail: "",
   githubUrl: "https://github.com/zaidmajkhan",
   twitterUrl: "https://x.com/zaidmajkhan",
   newsletterUrl: "https://buttondown.com/zaidkhan",
