@@ -78,7 +78,7 @@ const PRACTICE = [
     num: "07",
     kind: "Evaluation",
     title: "Handshake AI",
-    tag: "Jun to Nov 2026",
+    tag: "Jun 2026 to Present",
     tags: ["LLM evaluation"],
     body: "Evaluated model responses and generated image and video outputs.",
     href: "#experience",
