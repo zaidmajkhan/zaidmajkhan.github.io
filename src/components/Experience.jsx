@@ -22,7 +22,7 @@ const ITEMS = [
     body: "Pharmacy operations, including a 47% wait reduction.",
   },
   {
-    date: "Jun 2026 to Nov 2026",
+    date: "Jun 2026 to Present",
     type: "AI",
     title: "Handshake AI, LLM Evaluation Specialist",
     body: "Evaluated model responses and generated image and video outputs.",
