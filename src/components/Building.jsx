@@ -16,11 +16,11 @@ const PROJECTS = [
   {
     num: "01",
     kind: "Software",
-    title: "AI Lead Follow-Up Agent",
+    title: "Greenlit",
     tag: "Shipped",
-    tags: ["Python", "Gmail API", "Google Sheets API", "Claude API", "MCP"],
-    body: "End-to-end email outreach system I built and use myself. It detects replies and bounces through the Gmail API, drafts every follow-up, and sends nothing without human approval. Includes a local dashboard, Google Sheets sync, an MCP server for AI assistants, and automated tests on every push.",
-    href: "https://github.com/zaidmajkhan/lead-followup-agent",
+    tags: ["Python", "Gmail API", "Google Sheets API", "MCP"],
+    body: "Job search dashboard I built and use myself. It tracks outreach replies and applications from Gmail, finds new internships, and drafts follow-ups. Nothing sends without my approval.",
+    href: "https://github.com/zaidmajkhan/greenlit",
     action: "View repo",
   },
   {
