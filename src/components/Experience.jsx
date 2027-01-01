@@ -12,13 +12,15 @@ export default function Experience() {
     <section id="experience" className="block climb">
       <div className="wrap">
         <h2 data-reveal>The climb so far</h2>
-        <div className="ladder" data-progress>
+        <div className="ladder">
           <div className="rails" aria-hidden="true">
-            <i className="climber" />
+            <i className="climb-fill" />
+            <i className="rungs" />
           </div>
           <ol>
             {RUNGS.map((rung) => (
               <li key={rung.title} data-reveal>
+                <span className="year" aria-hidden="true">{rung.date.match(/\d{4}/)[0]}</span>
                 <article>
                   <small>{rung.date}</small>
                   <h3>{rung.title}</h3>

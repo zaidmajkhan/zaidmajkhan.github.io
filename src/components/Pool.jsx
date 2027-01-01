@@ -21,11 +21,15 @@ export default function Pool() {
   }
 
   return (
-    <section id="skills" className="block">
+    <section id="skills" className="block pool-section">
       <div className="wrap">
         <h2 data-reveal>Dive into the toolkit</h2>
-        <div className="pool" data-reveal onPointerMove={ripple} onPointerDown={(event) => ripple(event, true)}>
+        <p className="hint">Touch the water.</p>
+        <div className="deck" data-reveal>
+        <div className="pool" onPointerMove={ripple} onPointerDown={(event) => ripple(event, true)}>
           <div className="water" aria-hidden="true" />
+          <div className="caustics" aria-hidden="true" />
+          <div className="lanes" aria-hidden="true"><i /><i /></div>
           {ripples.map((r) => (
             <span key={r.id} className="ripple" style={{ left: r.x, top: r.y }} aria-hidden="true" />
           ))}
@@ -36,6 +40,11 @@ export default function Pool() {
               </li>
             ))}
           </ul>
+        </div>
+        <svg className="handrail" viewBox="0 0 120 190" aria-hidden="true">
+          <path d="M22 180V48C22 8 70 8 70 40M62 180V62C62 22 110 22 110 54" />
+          <path d="M22 88h40M22 122h40M22 156h40" />
+        </svg>
         </div>
       </div>
     </section>

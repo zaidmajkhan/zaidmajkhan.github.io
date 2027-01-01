@@ -121,9 +121,6 @@ export default function Contact() {
 
   return (
     <section id="contact" className="contact">
-      <svg className="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 64C180 8 360 8 540 56s360 72 540 24 270-56 360-24v64H0Z" />
-      </svg>
       <div className="wrap contact-grid">
         <div data-reveal>
           <h2>Let&apos;s talk internships.</h2>

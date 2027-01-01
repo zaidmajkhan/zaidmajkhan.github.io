@@ -1,6 +1,81 @@
 import siteConfig from "../config/siteConfig.js";
 
-/* Each project is drawn as a stream. Hollow stops are still planned. */
+function GreenlitArt() {
+  return (
+    <figure className="art art-web">
+      <div className="browser">
+        <div className="bar">
+          <i />
+          <i />
+          <i />
+          <span>Greenlit dashboard</span>
+        </div>
+        <img src="/assets/work/greenlit.webp" alt="Greenlit dashboard listing contacts who replied or are waiting for a follow-up" loading="lazy" width="1280" height="800" />
+      </div>
+      <figcaption>Shown with made-up sample contacts.</figcaption>
+    </figure>
+  );
+}
+
+function PharmaArt() {
+  return (
+    <figure className="art art-phones">
+      <div>
+        {[
+          ["pharma-search", "PharmaSense drug search results"],
+          ["pharma-home", "PharmaSense home screen with a scan button and medication list"],
+          ["pharma-drug", "PharmaSense drug page for lisinopril"],
+        ].map(([file, alt]) => (
+          <span className="phone" key={file}>
+            <img src={`/assets/work/${file}.webp`} alt={alt} loading="lazy" width="640" height="1090" />
+          </span>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
+const STAGES = [
+  ["Data load", true],
+  ["Sample inventory", true],
+  ["Claude agent", false],
+  ["Forecast", false],
+  ["Reorder", false],
+];
+
+function SupplyArt() {
+  return (
+    <figure className="art art-code">
+      <div className="browser code">
+        <div className="bar">
+          <i />
+          <i />
+          <i />
+          <span>schema.sql</span>
+        </div>
+        <pre>{`CREATE TABLE sales (
+  date   TEXT    NOT NULL,
+  store  INTEGER NOT NULL,
+  item   INTEGER NOT NULL,
+  sales  INTEGER NOT NULL,
+  PRIMARY KEY (date, store, item)
+);`}</pre>
+        <p className="big-number">
+          <b>913,000</b> rows of retail sales data
+        </p>
+        <ol>
+          {STAGES.map(([name, built]) => (
+            <li key={name} className={built ? "built" : ""}>
+              {name}
+              <small>{built ? "Built" : "Planned"}</small>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </figure>
+  );
+}
+
 const PROJECTS = [
   {
     title: "Greenlit",
@@ -8,8 +83,8 @@ const PROJECTS = [
     body: "Job search dashboard I built and use myself. It tracks outreach replies and applications from Gmail, finds new internships, and drafts follow-ups. Nothing sends without my approval.",
     tags: ["Python", "Gmail API", "Google Sheets API", "MCP"],
     href: "https://github.com/zaidmajkhan/greenlit",
-    stops: ["Find", "Draft", "Approve", "Send", "Track"],
-    built: 5,
+    Art: GreenlitArt,
+    tone: "forest",
   },
   {
     title: "PharmaSense",
@@ -17,8 +92,8 @@ const PROJECTS = [
     body: "Drug reference and OTC guidance app with label scan, local drug cache, Claude-powered Ask AI, flashcards, and sodium and blood pressure flags. Claude calls run through a server proxy. A reference tool, not medical advice.",
     tags: ["Mobile", "Claude API"],
     href: "https://github.com/zaidmajkhan/PharmaSense",
-    stops: ["Scan", "Read", "Match", "Flag"],
-    built: 4,
+    Art: PharmaArt,
+    tone: "sea",
   },
   {
     title: "Supply Chain Ops Copilot",
@@ -26,73 +101,38 @@ const PROJECTS = [
     body: "A Python agent for supply chain questions over 913,000 rows of retail sales data, with Claude tool use, read-only SQL, demand forecasting, reorder optimization, and Excel export.",
     tags: ["Python", "Claude API", "SQLite", "FastAPI", "PuLP"],
     href: "https://github.com/zaidmajkhan/supply-chain-copilot",
-    stops: ["Sales", "SQLite", "Agent", "Forecast", "Reorder"],
-    built: 2,
+    Art: SupplyArt,
+    tone: "amber",
   },
 ];
 
-/* Points on the stream path, by stop count */
-const SPOTS = {
-  4: [[50, 250], [145, 120], [260, 235], [355, 105]],
-  5: [[45, 255], [115, 130], [205, 190], [290, 100], [355, 215]],
-};
-
-function smooth(points) {
-  return points.reduce((d, [x, y], i) => {
-    if (!i) return `M${x} ${y}`;
-    const [px, py] = points[i - 1];
-    const mid = (px + x) / 2;
-    return `${d}C${mid} ${py} ${mid} ${y} ${x} ${y}`;
-  }, "");
-}
-
-function Stream({ stops, built }) {
-  const points = SPOTS[stops.length];
-  const path = smooth(points);
-  return (
-    <svg className="stream" viewBox="0 0 400 340" role="img" aria-label={`Flow: ${stops.join(", ")}`}>
-      <path className="stream-glow" d={path} />
-      <path className="stream-line" d={path} />
-      {[0, 1.3, 2.6].map((delay) => (
-        <circle key={delay} className="drop" r="5">
-          <animateMotion dur="4s" begin={`${delay}s`} repeatCount="indefinite" path={path} />
-        </circle>
-      ))}
-      {points.map(([x, y], i) => (
-        <g key={stops[i]} className={i < built ? "stop" : "stop planned"}>
-          <circle cx={x} cy={y} r="13" />
-          <text x={x} y={y + (y > 170 ? 38 : -26)}>
-            {stops[i]}
-          </text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 export default function Work() {
   return (
-    <section id="building" className="block">
+    <section id="building" className="block work">
       <div className="wrap">
         <h2 data-reveal>Selected work</h2>
-        {PROJECTS.map((project) => (
-          <article key={project.title} className="project" data-reveal>
-            <div className="project-art">
-              <Stream stops={project.stops} built={project.built} />
-            </div>
-            <div>
-              <span className="pill">{project.status}</span>
-              <h3>{project.title}</h3>
-              <p>{project.body}</p>
-              <p className="tags">{project.tags.join("  ·  ")}</p>
-              <a className="arrow track-cta" href={project.href} target="_blank" rel="noreferrer" data-track={`Repo ${project.title}`}>
-                View repo
-              </a>
-            </div>
-          </article>
-        ))}
-        <p data-reveal>
-          <a className="btn line track-cta" href={siteConfig.githubUrl} target="_blank" rel="noreferrer" data-track="GitHub Building">
+        <div className="stack">
+          {PROJECTS.map(({ Art, ...project }, i) => (
+            <article key={project.title} className={`project ${project.tone}`} style={{ "--i": i }}>
+              <div className="project-copy">
+                <span className="pill">{project.status}</span>
+                <h3>{project.title}</h3>
+                <p>{project.body}</p>
+                <ul>
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                <a className="btn gold track-cta" href={project.href} target="_blank" rel="noreferrer" data-track={`Repo ${project.title}`}>
+                  View repo
+                </a>
+              </div>
+              <Art />
+            </article>
+          ))}
+        </div>
+        <p className="more">
+          <a className="btn glass track-cta" href={siteConfig.githubUrl} target="_blank" rel="noreferrer" data-track="GitHub Building">
             More on GitHub
           </a>
         </p>

@@ -1,3 +1,5 @@
+import SpotlightCard from "./SpotlightCard.jsx";
+
 const TAGS = [
   ["Oct '25", "CPhT (PTCB) + Texas RPhT", "National PTCB exam and Texas State Board of Pharmacy registration."],
   ["Fall '25", "Resume Challenge Winner", "Sole winner across all 13 TAMU Engineering Academy campuses."],
@@ -9,15 +11,16 @@ export default function Proof() {
   return (
     <section id="credentials" className="block">
       <div className="wrap">
-        <h2 data-reveal>Pinned up</h2>
-        <ul className="line-hang">
-          {TAGS.map(([date, title, body], i) => (
-            <li key={title} data-reveal style={{ "--d": `${i * -1.4}s` }}>
-              <div>
+        <h2 data-reveal>Credentials</h2>
+        <ul className="certs">
+          {TAGS.map(([date, title, body]) => (
+            <li key={title} data-reveal>
+              <SpotlightCard className="cert" theme="light" spotlightColor="#b0842f" intensity={0.6}>
+                <i aria-hidden="true">✓</i>
                 <small>{date}</small>
                 <h3>{title}</h3>
                 <p>{body}</p>
-              </div>
+              </SpotlightCard>
             </li>
           ))}
         </ul>
