@@ -1,117 +1,105 @@
 import { useCallback, useEffect, useState } from "react";
 import About from "./components/About.jsx";
-import Building from "./components/Building.jsx";
 import Contact from "./components/Contact.jsx";
-import Credentials from "./components/Credentials.jsx";
 import Experience from "./components/Experience.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
-import IntroOverlay from "./components/IntroOverlay.jsx";
-import MobileNav from "./components/MobileNav.jsx";
-import ScrollProgress from "./components/ScrollProgress.jsx";
-import { useMotion } from "./hooks/useMotion.js";
-import { anchorTop } from "./lib/scroll.js";
+import Intro from "./components/Intro.jsx";
+import Pool from "./components/Pool.jsx";
+import Proof from "./components/Proof.jsx";
+import Work from "./components/Work.jsx";
 
-/**
- * Portfolio always plays the loader + UI motion.
- * OS "reduce motion" only dials back heavy effects (Lenis / 3D),
- * it no longer skips the whole experience (that was killing desktop).
- */
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function goTo(id, behavior) {
+  const target = document.getElementById(id);
+  if (!target) return false;
+  target.scrollIntoView({ behavior, block: "start" });
+  return true;
+}
+
 export default function App() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [introActive, setIntroActive] = useState(true);
-  const [motionReady, setMotionReady] = useState(false);
-  const [revealsReady, setRevealsReady] = useState(false);
-  const [playedIntro] = useState(true);
+  const [intro, setIntro] = useState(true);
 
-  const scrollToStart = useCallback(() => {
+  const endIntro = useCallback(() => {
+    setIntro(false);
     const id = window.location.hash.slice(1);
-    const target = id && id !== "hero" ? document.getElementById(id) : null;
-    const top = target ? anchorTop(target) : 0;
-    window.scrollTo(0, top);
-    try {
-      window.__lenis?.scrollTo?.(top, { immediate: true });
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const onIntroPrepare = useCallback(() => {
-    scrollToStart();
-    setMotionReady(true);
-  }, [scrollToStart]);
-
-  const onIntroDone = useCallback(() => {
-    scrollToStart();
-    document.documentElement.classList.add("intro-seen");
-    document.documentElement.classList.remove("intro-leaving");
-    setIntroActive(false);
-    setMotionReady(true);
-    setRevealsReady(true);
-  }, [scrollToStart]);
-
-  useMotion(motionReady, playedIntro, revealsReady);
-
-  /* Pin scroll to top for every load / refresh (incl. hard refresh) */
-  useEffect(() => {
-    try {
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    } catch {
-      /* ignore */
-    }
-    const pin = () => {
-      const id = window.location.hash.slice(1);
-      if (id && id !== "hero" && document.getElementById(id)) return;
-      window.scrollTo(0, 0);
-    };
-    pin();
-    requestAnimationFrame(pin);
-    window.addEventListener("load", pin);
-    return () => window.removeEventListener("load", pin);
+    if (id) requestAnimationFrame(() => goTo(id, "auto"));
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen || introActive ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen, introActive]);
+    document.body.style.overflow = intro ? "hidden" : "";
+  }, [intro]);
 
-  /* Delegated so buttons mounted later (mobile menu, email draft) are tracked too */
+  /* In-page links, the resume button, and click tracking */
   useEffect(() => {
     const onClick = (event) => {
       const name = event.target.closest?.(".track-cta")?.getAttribute("data-track");
       if (name && window.plausible) window.plausible(name);
+
+      const link = event.target.closest?.('a[href^="#"]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      const href = link.getAttribute("href");
+      const resume = link.hasAttribute("data-resume-request");
+      if (resume) window.dispatchEvent(new CustomEvent("resume-request"));
+      else if (href === "#contact") window.dispatchEvent(new CustomEvent("contact-message"));
+      if (goTo(resume ? "contact-form" : href.slice(1), calm() ? "auto" : "smooth")) {
+        event.preventDefault();
+        history.pushState(null, "", href);
+      }
     };
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
+  /* Reveal on scroll, plus one --p variable per [data-progress] block */
   useEffect(() => {
-    if (!mobileOpen) return undefined;
-    const onKey = (event) => {
-      if (event.key === "Escape") setMobileOpen(false);
+    document.documentElement.classList.add("js");
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }),
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+    const onScroll = () => {
+      document.querySelectorAll("[data-progress]").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const p = (window.innerHeight * 0.6 - rect.top) / rect.height;
+        el.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
+      });
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty("--page", (window.scrollY / Math.max(1, max)).toFixed(4));
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mobileOpen]);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
     <>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <ScrollProgress />
-      <IntroOverlay active={introActive} onPrepare={onIntroPrepare} onDone={onIntroDone} />
-      <Header mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      <MobileNav mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      <main id="main-content" className="site-main">
+      {intro ? <Intro onDone={endIntro} /> : null}
+      <Header />
+      <main id="main-content">
         <Hero />
         <About />
-        <Building />
+        <Work />
         <Experience />
-        <Credentials />
+        <Pool />
+        <Proof />
         <Contact />
       </main>
       <Footer />

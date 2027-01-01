@@ -120,86 +120,15 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section section-quiet relative overflow-hidden">
-      <div className="wrap">
-        <div className="card reveal mx-auto max-w-xl">
-          <p className="eyebrow text-lime">05 Contact</p>
-          <h2 className="display-lg mt-2">
-            Let&apos;s talk <span className="text-lime">internships.</span>
-          </h2>
-          <p className="body mt-3">Summer 2027 applied AI, operations, SWE, and ISE. Weekday replies within 24h.</p>
-
-          {status === "sent" ? (
-            <div className="mt-6 grid gap-3" role="status">
-              <h3 className="display-md">Sent. Thank you.</h3>
-              <p className="text-sm text-ink-muted">I&apos;ll reply to the email you gave.</p>
-              <button type="button" className="justify-self-start min-h-11 text-sm font-semibold text-lime focus-ring" onClick={() => setStatus("idle")}>
-                Send another
-              </button>
-            </div>
-          ) : (
-            <form className="mt-6 grid gap-4" onSubmit={onSubmit}>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="What do you need?">
-                {REASONS.map((item) => (
-                  <button
-                    key={item.value}
-                    type="button"
-                    aria-pressed={reason === item.value}
-                    className={`topic min-h-[44px] px-4 text-sm font-semibold ${reason === item.value ? "active" : ""}`}
-                    onClick={() => {
-                      setReason(item.value);
-                      setStatus("idle");
-                    }}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="grid gap-2">
-                  <span className="form-label">Name</span>
-                  <input className="form-input" autoComplete="name" required {...bind("name")} />
-                </label>
-                <label className="grid gap-2">
-                  <span className="form-label">Email</span>
-                  <input className="form-input" type="email" autoComplete="email" required {...bind("from")} />
-                </label>
-              </div>
-
-              <label className="grid gap-2">
-                <span className="form-label">{resume ? "Company" : "Company (optional)"}</span>
-                <input className="form-input" autoComplete="organization" required={resume} {...bind("company")} />
-              </label>
-
-              <label className="grid gap-2">
-                <span className="form-label">{resume ? "Note (optional)" : "Message"}</span>
-                <textarea className="form-input min-h-[104px]" required={!resume} maxLength={1000} {...bind("note")} />
-              </label>
-
-              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
-
-              <button type="submit" className="btn btn-cream" disabled={status === "sending"}>
-                {status === "sending" ? "Sending…" : resume ? "Request resume" : "Send message"}
-              </button>
-
-              {status === "drafted" || status === "failed" ? (
-                <p className="text-sm text-ink-muted" role="status">
-                  {status === "failed" ? "That didn't send. " : "Your email app should open. Press send there. "}
-                  <a href={draft.href} className="font-semibold text-lime underline">
-                    Open email
-                  </a>{" "}
-                  or{" "}
-                  <button type="button" className="font-semibold text-lime underline" onClick={copyDraft}>
-                    {copied ? "copied" : "copy the message"}
-                  </button>
-                  .
-                </p>
-              ) : null}
-            </form>
-          )}
-
-          <p className="mt-6 flex flex-wrap gap-x-5 border-t border-line pt-4 text-sm font-semibold">
+    <section id="contact" className="contact">
+      <svg className="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 64C180 8 360 8 540 56s360 72 540 24 270-56 360-24v64H0Z" />
+      </svg>
+      <div className="wrap contact-grid">
+        <div data-reveal>
+          <h2>Let&apos;s talk internships.</h2>
+          <p>Summer 2027 applied AI, operations, SWE, and ISE. Weekday replies within 24h.</p>
+          <p className="contact-links">
             {[
               ["LinkedIn", siteConfig.linkedinUrl],
               ["GitHub", siteConfig.githubUrl],
@@ -209,13 +138,75 @@ export default function Contact() {
                 key={label}
                 href={href}
                 {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="track-cta inline-flex min-h-11 items-center text-lime focus-ring"
+                className="track-cta"
                 data-track={`${label === email ? "Email" : label} Contact Card`}
               >
                 {label}
               </a>
             ))}
           </p>
+        </div>
+
+        <div id="contact-form" className="form-shell">
+          {status === "sent" ? (
+            <div role="status">
+              <h3>Sent. Thank you.</h3>
+              <p>I&apos;ll reply to the email you gave.</p>
+              <button type="button" className="textlink" onClick={() => setStatus("idle")}>
+                Send another
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={onSubmit}>
+              <div className="reasons" role="group" aria-label="What do you need?">
+                {REASONS.map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    aria-pressed={reason === item.value}
+                    onClick={() => {
+                      setReason(item.value);
+                      setStatus("idle");
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <div className="pair">
+                <label>
+                  Name
+                  <input autoComplete="name" required {...bind("name")} />
+                </label>
+                <label>
+                  Email
+                  <input type="email" autoComplete="email" required {...bind("from")} />
+                </label>
+              </div>
+              <label>
+                {resume ? "Company" : "Company (optional)"}
+                <input autoComplete="organization" required={resume} {...bind("company")} />
+              </label>
+              <label>
+                {resume ? "Note (optional)" : "Message"}
+                <textarea rows="3" required={!resume} maxLength={1000} {...bind("note")} />
+              </label>
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
+              <button type="submit" className="btn gold" disabled={status === "sending"}>
+                {status === "sending" ? "Sending…" : resume ? "Request resume" : "Send message"}
+              </button>
+              {status === "drafted" || status === "failed" ? (
+                <p role="status">
+                  {status === "failed" ? "That didn't send. " : "Your email app should open. Press send there. "}
+                  <a href={draft.href}>Open email</a> or{" "}
+                  <button type="button" className="textlink" onClick={copyDraft}>
+                    {copied ? "copied" : "copy the message"}
+                  </button>
+                  .
+                </p>
+              ) : null}
+            </form>
+          )}
         </div>
       </div>
     </section>

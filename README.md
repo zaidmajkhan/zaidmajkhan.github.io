@@ -6,13 +6,12 @@ Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, a 
 
 ## Stack
 
-- React 19, Vite 6, and Tailwind CSS v4
-- Lenis for smooth scroll
-- GSAP for entrance motion
+- React 19 and Vite 6, plain CSS
+
 - Hero video of a cargo train
-- Three.js for the intro loader
+- SVG loader, ladder, pool, and project flow drawings
 - Figtree and Newsreader typography
-- Forest, cream, and gold palette
+- Cream, forest, gold, and water palette
 
 ## Develop
 
