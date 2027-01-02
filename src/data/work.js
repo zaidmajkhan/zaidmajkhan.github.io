@@ -40,7 +40,7 @@ export const WORK = [
     phones: true,
     problem: "Drug labels are dense, and a chatbot should never guess a dose. The app draws on my work as a pharmacy technician.",
     did: "I built an app that scans labels, searches 200 drugs from OpenFDA and RxNorm, tracks sodium, and flags medicines that may raise blood pressure. Ask AI only uses that drug data and refuses dose questions.",
-    result: "A complete v1 with 57 passing tests, no accounts, and no tracking.",
+    result: "A complete v1 with 58 passing tests, no accounts, and no tracking.",
     tools: "Expo, React Native, TypeScript, SQLite, Claude API",
     page: "/work/pharmasense/",
     repo: "https://github.com/zaidmajkhan/PharmaSense",
@@ -130,7 +130,7 @@ export const CASES = {
     facts: [
       ["Status", "Complete v1, not yet in an app store"],
       ["Built with", "Expo, React Native, TypeScript, SQLite, Claude API"],
-      ["Tested by", "57 unit tests, plus lint and type checks"],
+      ["Tested by", "58 unit tests, plus lint and type checks"],
       ["Data", "200 drugs from OpenFDA and RxNorm, stored on the phone"],
     ],
     problem: [

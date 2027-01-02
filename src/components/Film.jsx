@@ -3,6 +3,7 @@ import { calm } from "../lib.js";
 
 /**
  * Plays a rendered frame sequence from a progress value (0 to 1) instead of a clock.
+ * Phones get smaller frames from the matching -small folder.
  * Frames load coarse to fine, so scrubbing works before every frame has arrived.
  * focus is the horizontal point kept in view when a narrow screen crops the frame.
  */
@@ -58,6 +59,7 @@ export default function Film({ name, count, progress, still = 0, focus = 0.5, cl
 
     const load = () => {
       started = true;
+      const folder = window.matchMedia("(max-width: 900px)").matches ? `${name}-small` : name;
       const order = [];
       const seen = new Set();
       const first = Math.round((calm() ? still : 0) * (count - 1));
@@ -70,7 +72,7 @@ export default function Film({ name, count, progress, still = 0, focus = 0.5, cl
         const index = order.shift();
         if (index === undefined || !alive) return;
         const image = new Image();
-        image.src = `/film/${name}/${String(index).padStart(3, "0")}.webp`;
+        image.src = `/film/${folder}/${String(index).padStart(3, "0")}.webp`;
         image
           .decode()
           .then(() => {
