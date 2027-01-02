@@ -1,4 +1,4 @@
-import { Lines } from "./Text.jsx";
+import Sheet from "./Sheet.jsx";
 
 const GROUPS = [
   ["Languages and data", ["Python", "SQL", "SQLite", "Java", "JavaScript", "Microsoft Excel"]],
@@ -8,24 +8,17 @@ const GROUPS = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="skills" data-shot="moon">
-      <div className="wrap">
-        <div className="glass" data-land="">
-        <Lines lines={["Skills"]} />
-        <dl>
+    <section id="skills" className="wrap lead" data-shot="moon">
+      <Sheet kind="Skills" title="What I use">
+        <ul className="rows">
           {GROUPS.map(([name, items]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>
-                {items.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </dd>
-            </div>
+            <li key={name}>
+              <p className="date">{name}</p>
+              <p className="tools-list">{items.join(", ")}</p>
+            </li>
           ))}
-        </dl>
-        </div>
-      </div>
+        </ul>
+      </Sheet>
     </section>
   );
 }

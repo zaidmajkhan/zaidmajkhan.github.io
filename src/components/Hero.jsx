@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import siteConfig from "../config/siteConfig.js";
-import { calm, gsap, resting } from "../lib.js";
+import { resting } from "../lib.js";
 import Icon from "./Icon.jsx";
 import StarMap from "./StarMap.jsx";
 
@@ -34,19 +34,6 @@ export default function Hero({ onReady }) {
   useEffect(() => {
     document.documentElement.dataset.rest = playing ? "false" : "true";
   }, [playing]);
-
-  /* Scrolling flies into Neptune, where the first project is */
-  useEffect(() => {
-    if (calm()) return undefined;
-    const context = gsap.context(() => {
-      const shot = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom 20%", scrub: true } });
-      shot
-        .to(".hero-shot .map", { scale: 2.7, ease: "power1.in", duration: 1 }, 0)
-        .to(".hero-shot .label, .hero-shot .map-sunburst", { autoAlpha: 0, ease: "none", duration: 0.25 }, 0.05)
-        .to(".intro, .hexes", { autoAlpha: 0, y: -30, ease: "none", duration: 0.3 }, 0.02);
-    }, root);
-    return () => context.revert();
-  }, []);
 
   return (
     <section id="hero" className="hero" ref={root} data-lit={lit}>

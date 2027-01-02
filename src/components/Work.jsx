@@ -1,30 +1,16 @@
 import { WORK } from "../data/work.js";
 import { Stages, Waits } from "./Figures.jsx";
 import More from "./More.jsx";
-import { Lines, useSeen } from "./Text.jsx";
+import Sheet, { Stats } from "./Sheet.jsx";
 
 const SHOT = { greenlit: "neomuna", pharmasense: "europa", cvs: "mercury", hypercoach: "edz", "supply-chain": "cosmodrome" };
 const FIGURE = { cvs: <Waits />, "supply-chain": <Stages /> };
 
-/** One project, set straight into its scene: title, what it is, the short version, then the numbers. */
 function Project({ work }) {
-  const [ref, seen] = useSeen("0px 0px -22% 0px");
   return (
-    <div className="glass project" ref={ref} data-seen={seen} data-land="">
-      <p className="kind">
-        {work.kind}. {work.status}.
-      </p>
-      <h3>{work.title}</h3>
-      <p className="line">{work.line}</p>
+    <Sheet as="h3" kind={`${work.kind}. ${work.status}.`} title={work.title} line={work.line}>
       <p className="brief">{work.brief}</p>
-      <dl className="stats">
-        {work.stats.map(([value, label]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <Stats items={work.stats} />
       {FIGURE[work.id]}
       <footer>
         {work.page ? (
@@ -44,18 +30,16 @@ function Project({ work }) {
         ) : null}
       </footer>
       {work.tools ? <p className="tools">{work.tools}</p> : null}
-    </div>
+    </Sheet>
   );
 }
 
 export default function Work() {
   return (
     <section id="building" className="work">
-      <div className="wrap work-head">
-        <Lines lines={["Work"]} />
-      </div>
+      <h2 className="sr">Work</h2>
       {WORK.map((work) => (
-        <article className={`wrap lead ${work.id === "supply-chain" ? "lead-right" : ""}`} id={`work-${work.id}`} data-shot={SHOT[work.id]} key={work.id}>
+        <article className="wrap lead" id={`work-${work.id}`} data-shot={SHOT[work.id]} key={work.id}>
           <Project work={work} />
         </article>
       ))}
