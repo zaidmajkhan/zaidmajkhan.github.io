@@ -78,9 +78,9 @@ export const WORLDS = [
     id: "about",
     name: "About me",
     world: "The Last City",
-    wide: [50, 37.5, 4.9],
+    wide: [50, 37.5, 5.6],
     phone: [50, 33, 10.5],
-    ball: { skin: "traveler", glow: [0.96, 0.9, 1], tilt: 0, portal: 1 },
+    disc: "me",
     tip: ["Why I build for people that systems lose"],
   },
   {
@@ -98,7 +98,7 @@ export const WORLDS = [
     world: "Infinite Forest",
     wide: [66.5, 39, 3.5],
     phone: [50, 52, 7],
-    ball: { kind: "eclipse", glow: [0.6, 0.66, 1] },
+    disc: "garden",
     tip: ["Ask for my resume or send a note", "Open to Summer 2027 internships"],
   },
 ];

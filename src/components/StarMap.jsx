@@ -53,6 +53,8 @@ function Lines() {
         ))}
       </svg>
       <i className="map-beam" aria-hidden="true" />
+      <i className="map-vignette" aria-hidden="true" />
+      <i className="map-grain" aria-hidden="true" />
       <i className="map-frame" aria-hidden="true" />
     </>
   );

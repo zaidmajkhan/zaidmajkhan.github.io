@@ -173,7 +173,7 @@ export function createScenery(canvas, places) {
   }
 
   /* Which side goes soft, and how much */
-  const lens = (i, soft) => [places[i].text ?? 0, soft[i], tall ? 1 : 0];
+  const lens = (i, soft) => [places[i].text, places[i].text ? soft[i] : soft[i] * 0.45, tall ? 1 : 0];
 
   function bind(unit, slot) {
     gl.activeTexture(gl.TEXTURE0 + unit);
