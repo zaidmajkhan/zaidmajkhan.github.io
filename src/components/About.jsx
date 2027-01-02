@@ -1,6 +1,6 @@
 const CURRENTLY = [
   ["Studying", "ISEN @ Texas A&M", "Engineering Honors · 3.8 GPA · Dec 2028"],
-  ["Researching", "ACE Lab", "Health research data analysis and lab website admin"],
+  ["Researching", "ACE Lab", "Hypertension coaching data analysis and lab website admin"],
   ["Building", "Supply Chain Ops Copilot", "In progress · Python, Claude API, SQLite"],
   ["Working", "CPhT · CVS Health", "47% wait reduction"],
 ];
@@ -37,7 +37,7 @@ export default function About() {
             people in the cracks, and I see those as problems an engineer can fix. At CVS, I
             redesigned task sequencing to cut patient wait times by 47% (per my manager&apos;s
             tracking). At Texas A&amp;M, I study industrial and systems engineering, work on
-            health research, and build with Python and the Claude API. Long term, I
+            hypertension coaching research, and build with Python and the Claude API. Long term, I
             want to build technology that helps people with disabilities live more independently.
           </p>
         </div>
