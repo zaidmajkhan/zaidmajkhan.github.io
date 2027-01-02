@@ -271,7 +271,7 @@ html[data-ready="false"] .nav { opacity: 0; }
 .foot { background: var(--black); padding: 1.6rem 0 2rem; color: var(--soft);  }
 .foot .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem 2rem; }
 .foot a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 3px; }
-.toasts { position: fixed; z-index: 80; left: 0; right: 0; top: 84px; display: grid; justify-items: center; pointer-events: none; }
+.toasts { position: fixed; z-index: 80; left: 0; right: 0; bottom: 28px; display: grid; justify-items: start; padding-inline: var(--gutter); pointer-events: none; }
 .toasts p { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.25rem 0.75rem 1rem; border-radius: 99px; background: var(--ivory); color: #1b1304; font-weight: 600; box-shadow: 0 16px 34px -12px #01150dcc; }
 .toasts .draw { stroke-dashoffset: 0; }
 
