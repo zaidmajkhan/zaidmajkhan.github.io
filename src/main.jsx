@@ -1,13 +1,8 @@
 import { createRoot } from "react-dom/client";
+import "@fontsource-variable/stix-two-text/wght.css";
+import "@fontsource-variable/stix-two-text/wght-italic.css";
 import App from "./App.jsx";
 import "./index.css";
 
-try {
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const hashId = window.location.hash.slice(1);
-  if (!hashId || hashId === "hero") window.scrollTo(0, 0);
-} catch {
-  /* ignore */
-}
-
-createRoot(document.getElementById("root")).render(<App />);
+/* Case study pages set data-case on <body>; the home page does not */
+createRoot(document.getElementById("root")).render(<App caseId={document.body.dataset.case} />);

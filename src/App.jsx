@@ -1,120 +1,60 @@
-import { useCallback, useEffect, useState } from "react";
-import About from "./components/About.jsx";
-import Building from "./components/Building.jsx";
-import Contact from "./components/Contact.jsx";
-import Credentials from "./components/Credentials.jsx";
-import Experience from "./components/Experience.jsx";
+import { Suspense, lazy, useEffect, useState } from "react";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
-import Hero from "./components/Hero.jsx";
-import IntroOverlay from "./components/IntroOverlay.jsx";
-import MobileNav from "./components/MobileNav.jsx";
-import ScrollProgress from "./components/ScrollProgress.jsx";
-import { useMotion } from "./hooks/useMotion.js";
-import { anchorTop } from "./lib/scroll.js";
+import Toast from "./components/Toast.jsx";
+import { ScrollTrigger, goTo, holdScroll, startScroll, track } from "./lib.js";
 
-/**
- * Portfolio always plays the loader + UI motion.
- * OS "reduce motion" only dials back heavy effects (Lenis / 3D),
- * it no longer skips the whole experience (that was killing desktop).
- */
-export default function App() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [introActive, setIntroActive] = useState(true);
-  const [motionReady, setMotionReady] = useState(false);
-  const [revealsReady, setRevealsReady] = useState(false);
-  const [playedIntro] = useState(true);
+const Home = lazy(() => import("./pages/Home.jsx"));
+const Case = lazy(() => import("./pages/Case.jsx"));
 
-  const scrollToStart = useCallback(() => {
+export default function App({ caseId }) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => startScroll(), []);
+
+  /* Hold the page until it is ready, then honour a deep link */
+  useEffect(() => {
+    holdScroll(!ready);
+    document.documentElement.dataset.ready = ready;
+    if (!ready) return;
+    ScrollTrigger.refresh();
     const id = window.location.hash.slice(1);
-    const target = id && id !== "hero" ? document.getElementById(id) : null;
-    const top = target ? anchorTop(target) : 0;
-    window.scrollTo(0, top);
-    try {
-      window.__lenis?.scrollTo?.(top, { immediate: true });
-    } catch {
-      /* ignore */
-    }
-  }, []);
+    if (id && id !== "hero") requestAnimationFrame(() => goTo(id, true));
+  }, [ready]);
 
-  const onIntroPrepare = useCallback(() => {
-    scrollToStart();
-    setMotionReady(true);
-  }, [scrollToStart]);
-
-  const onIntroDone = useCallback(() => {
-    scrollToStart();
-    document.documentElement.classList.add("intro-seen");
-    document.documentElement.classList.remove("intro-leaving");
-    setIntroActive(false);
-    setMotionReady(true);
-    setRevealsReady(true);
-  }, [scrollToStart]);
-
-  useMotion(motionReady, playedIntro, revealsReady);
-
-  /* Pin scroll to top for every load / refresh (incl. hard refresh) */
-  useEffect(() => {
-    try {
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    } catch {
-      /* ignore */
-    }
-    const pin = () => {
-      const id = window.location.hash.slice(1);
-      if (id && id !== "hero" && document.getElementById(id)) return;
-      window.scrollTo(0, 0);
-    };
-    pin();
-    requestAnimationFrame(pin);
-    window.addEventListener("load", pin);
-    return () => window.removeEventListener("load", pin);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen || introActive ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen, introActive]);
-
-  /* Delegated so buttons mounted later (mobile menu, email draft) are tracked too */
+  /* In-page links, the resume button, and click tracking */
   useEffect(() => {
     const onClick = (event) => {
       const name = event.target.closest?.(".track-cta")?.getAttribute("data-track");
-      if (name && window.plausible) window.plausible(name);
+      if (name) track(name);
+
+      const link = event.target.closest?.('a[href^="#"]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      const href = link.getAttribute("href");
+      const resume = link.hasAttribute("data-resume-request");
+      if (resume) window.dispatchEvent(new CustomEvent("resume-request"));
+      else if (href === "#contact") window.dispatchEvent(new CustomEvent("contact-message"));
+      if (goTo(href.slice(1))) {
+        event.preventDefault();
+        history.pushState(null, "", href);
+      }
     };
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
-  useEffect(() => {
-    if (!mobileOpen) return undefined;
-    const onKey = (event) => {
-      if (event.key === "Escape") setMobileOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mobileOpen]);
-
   return (
-    <>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-      <ScrollProgress />
-      <IntroOverlay active={introActive} onPrepare={onIntroPrepare} onDone={onIntroDone} />
-      <Header mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      <MobileNav mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      <main id="main-content" className="site-main">
-        <Hero />
-        <About />
-        <Building />
-        <Experience />
-        <Credentials />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <a className="skip-link" href={caseId ? "#case" : "#building"}>
+          Skip to content
+        </a>
+        <Header away={Boolean(caseId)} />
+        <Suspense fallback={null}>{caseId ? <Case id={caseId} onReady={setReady} /> : <Home onReady={setReady} />}</Suspense>
+        <Footer home={!caseId} />
+        <Toast />
+      </MotionConfig>
+    </LazyMotion>
   );
 }
