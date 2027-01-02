@@ -85,6 +85,7 @@ export default function Stage() {
         /* The camera pulls focus from the scenery to the text, and back */
         const box = panels[i].getBoundingClientRect();
         view.soft[i] = ease(clamp((h * 0.9 - box.top) / (h * 0.5))) * ease(clamp((box.bottom - h * 0.08) / (h * 0.34)));
+        shot.style.setProperty("--soft", view.soft[i].toFixed(3));
         view.push[i] = 0.02 + along * 0.13;
         shot.style.setProperty("--push", still ? "1" : (1 + along * 0.08).toFixed(4));
         shot.style.setProperty("--in", ease(shown[i]).toFixed(3));

@@ -27,7 +27,7 @@ export function Waits() {
   const [ref, seen] = useSeen();
   return (
     <div
-      className="panel waits"
+      className="waits"
       ref={ref}
       data-seen={seen}
       role="img"
@@ -37,46 +37,25 @@ export function Waits() {
       <i style={{ "--w": "100%" }} />
       <p>Wait after</p>
       <i className="after" style={{ "--w": "53%" }} />
-      <b>47% shorter</b>
-    </div>
-  );
-}
-
-/** What goes into the study, and what I am building from it. */
-export function Study() {
-  return (
-    <div className="panel study">
-      <ul>
-        <li>Mobile app</li>
-        <li>Blood pressure cuff</li>
-        <li>Scale</li>
-      </ul>
-      <svg viewBox="0 0 60 150" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 25C40 25 30 75 60 75M0 75H60M0 125C40 125 30 75 60 75" />
-      </svg>
-      <p>
-        <b>Predictive model</b>
-        Personalized coaching
-      </p>
     </div>
   );
 }
 
 const STAGES = [
-  ["Sales history, 913,000 rows", true],
-  ["Suppliers and inventory", true],
-  ["Demand forecast", false],
-  ["Reorder plan", false],
-  ["Claude agent", false],
+  ["Sales", true],
+  ["Inventory", true],
+  ["Forecast", false],
+  ["Reorders", false],
+  ["Agent", false],
 ];
 
 export function Stages() {
   return (
-    <ol className="panel stages">
+    <ol className="stages">
       {STAGES.map(([name, done]) => (
         <li key={name} data-done={done}>
           {name}
-          <span>{done ? "Done" : "Building"}</span>
+          <span className="sr">{done ? ", done" : ", to do"}</span>
         </li>
       ))}
     </ol>
