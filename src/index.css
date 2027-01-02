@@ -97,7 +97,7 @@ html[data-ready="false"] .nav { opacity: 0; }
 
 /* ---------- opening ---------- */
 .hero { --foot: clamp(92px, 14svh, 140px); position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: linear-gradient(#0a0c0b, #191a18 62%, #171714 84%, var(--black)); }
-.hero-film { position: absolute; left: 0; width: 100%; aspect-ratio: 16 / 9; bottom: calc(var(--foot) - 4.4vw); -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); transform-origin: 62% 80%; will-change: transform; }
+.hero-film { position: absolute; left: 0; width: 100%; aspect-ratio: 16 / 9; bottom: calc(var(--foot) - 4.4vw); -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); transform-origin: 62% 80%; will-change: transform; }
 .hero-film > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .marbles { cursor: pointer; touch-action: pan-y; }
 .hero-lit { -webkit-mask-image: radial-gradient(circle at 84% 4%, #000 calc(var(--lit) - 30%), transparent var(--lit)); mask-image: radial-gradient(circle at 84% 4%, #000 calc(var(--lit) - 30%), transparent var(--lit)); }
