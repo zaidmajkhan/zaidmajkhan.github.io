@@ -51,7 +51,6 @@ h3 { font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.08; }
 
 .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .icon .mark { fill: currentColor; stroke: none; }
-.icon-play path { fill: currentColor; }
 .swap { display: inline-grid; place-items: center; }
 .swap > * { grid-area: 1 / 1; transition: opacity 0.3s, scale 0.3s, filter 0.3s; transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
 .swap[data-on="true"] > :first-child, .swap[data-on="false"] > :last-child { opacity: 0; scale: 0.25; filter: blur(4px); }

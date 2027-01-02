@@ -90,7 +90,7 @@ export const WORLDS = [
     wide: [72, 20.5, 4.2],
     phone: [80, 50, 8.5],
     spire: true,
-    tip: ["Resume Challenge winner, out of 13 campuses", "CPhT, Nebius, and CITI certified"],
+    tip: ["Resume Challenge winner, out of 13 campuses", "CPhT and Nebius certified, CITI trained"],
   },
   {
     id: "contact",
