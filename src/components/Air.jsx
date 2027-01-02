@@ -1,9 +1,12 @@
 import { useEffect, useRef } from "react";
-import { calm } from "../lib.js";
+import { calm, resting } from "../lib.js";
 import { AIR } from "../worlds.js";
 
-/** Snow, rain, embers, or leaves, depending on the world. One light canvas, and it rests when the tab is hidden. */
-export default function Air({ world }) {
+/**
+ * Snow, rain, embers, or leaves, depending on the place. One light canvas, and it rests when the tab is hidden.
+ * front: a few large soft ones that pass in front of the page.
+ */
+export default function Air({ world, front = false }) {
   const ref = useRef(null);
   const target = useRef(world);
   target.current = world;
@@ -12,6 +15,7 @@ export default function Air({ world }) {
     if (calm()) return undefined;
     const canvas = ref.current;
     const context = canvas.getContext("2d");
+    if (front && !window.matchMedia("(min-width: 901px)").matches) return undefined;
     const small = window.matchMedia("(max-width: 900px)").matches;
     let now = null;
     let bits = [];
@@ -33,13 +37,18 @@ export default function Air({ world }) {
     const fill = (name) => {
       now = name;
       const air = AIR[name];
-      bits = Array.from({ length: Math.round(air.count * (small ? 0.45 : 1)) }, () => ({ x: Math.random() * w, y: Math.random() * h, z: 0.35 + Math.random() * 0.9, t: Math.random() * 9 }));
+      bits = Array.from({ length: front ? Math.round(5 + air.count * 0.05) : Math.round(air.count * (small ? 0.45 : 1)) }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        z: front ? 2 + Math.random() * 1.6 : 0.35 + Math.random() * 0.9,
+        t: Math.random() * 9,
+      }));
       context.fillStyle = air.color;
       context.strokeStyle = air.color;
     };
 
     const draw = (stamp) => {
-      const dt = Math.min(0.05, (stamp - last) / 1000 || 0);
+      const dt = resting() && now === target.current && level >= 1 ? 0 : Math.min(0.05, (stamp - last) / 1000 || 0);
       last = stamp;
       /* Clear the air, then let the next world's weather in */
       if (now !== target.current) {
@@ -60,19 +69,19 @@ export default function Air({ world }) {
         const r = air.size * bit.z;
         if (air.kind === "streak") {
           const length = 0.024 + 0.02 * bit.z;
-          context.globalAlpha = Math.max(0, level) * 0.34 * bit.z;
+          context.globalAlpha = Math.max(0, level) * (front ? 0.13 : 0.34 * bit.z);
           context.lineWidth = r;
           context.beginPath();
           context.moveTo(bit.x, bit.y);
           context.lineTo(bit.x - air.x * length, bit.y - air.y * length);
           context.stroke();
         } else if (air.kind === "leaf") {
-          context.globalAlpha = Math.max(0, level) * 0.85;
+          context.globalAlpha = Math.max(0, level) * (front ? 0.5 : 0.85);
           context.beginPath();
           context.ellipse(bit.x, bit.y, r, r * (0.2 + 0.3 * Math.abs(Math.sin(bit.t * 2.1))), bit.t * 1.2, 0, 7);
           context.fill();
         } else {
-          const pulse = air.kind === "glow" ? 0.45 + 0.55 * Math.sin(bit.t * 1.7) ** 2 : 0.85;
+          const pulse = front ? 0.16 : air.kind === "glow" ? 0.45 + 0.55 * Math.sin(bit.t * 1.7) ** 2 : 0.85;
           context.globalAlpha = Math.max(0, level) * pulse * Math.min(1, bit.z);
           context.beginPath();
           context.arc(bit.x, bit.y, r, 0, 7);
@@ -84,7 +93,7 @@ export default function Air({ world }) {
           context.fill();
         }
       });
-      if (air.shooting && !star && Math.random() < dt * 0.34) star = { x: w * (0.2 + Math.random() * 0.7), y: h * Math.random() * 0.3, t: 0 };
+      if (air.shooting && !front && !star && Math.random() < dt * 0.34) star = { x: w * (0.2 + Math.random() * 0.7), y: h * Math.random() * 0.3, t: 0 };
       if (star) {
         star.t += dt * 1.5;
         const p = star.t;
@@ -117,7 +126,7 @@ export default function Air({ world }) {
       size.disconnect();
       document.removeEventListener("visibilitychange", onHide);
     };
-  }, []);
+  }, [front]);
 
-  return <canvas className="air" ref={ref} />;
+  return <canvas className={front ? "air air-front" : "air"} ref={ref} aria-hidden="true" />;
 }

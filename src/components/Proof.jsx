@@ -32,7 +32,7 @@ function Seal() {
 
 export default function Proof() {
   return (
-    <section id="credentials" className="proof" data-shot="night">
+    <section id="credentials" className="proof" data-shot="dreaming">
       <div className="wrap">
         <div className="glass" data-land="">
         <Lines lines={["Credentials"]} />

@@ -2,6 +2,15 @@ import { useSeen } from "./Text.jsx";
 
 const PHONES = ["phone-0", "phone-1", "phone-2"];
 
+/** The real app, standing in the scene at an angle. */
+export function Screen() {
+  return (
+    <div className="standing">
+      <img src="/screens/greenlit-apps.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
 /** Three phones that fan out as their shot dissolves in. */
 export function PhoneFan() {
   return (
@@ -17,7 +26,13 @@ export function PhoneFan() {
 export function Waits() {
   const [ref, seen] = useSeen();
   return (
-    <div className="panel waits" ref={ref} data-seen={seen} role="img" aria-label="Two bars drawn to scale. The patient wait after the change is 47 percent shorter than before.">
+    <div
+      className="panel waits"
+      ref={ref}
+      data-seen={seen}
+      role="img"
+      aria-label="Two bars drawn to scale. The patient wait after the change is 47 percent shorter than before."
+    >
       <p>Wait before</p>
       <i style={{ "--w": "100%" }} />
       <p>Wait after</p>

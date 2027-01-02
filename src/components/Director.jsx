@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { calm, goTo, holdScroll, track } from "../lib.js";
 import { WORLDS } from "../worlds.js";
+import StarMap from "./StarMap.jsx";
 
 /** Star streaks between worlds. Calls half at full speed, then done once it has slowed. */
 function warp(canvas, half, done) {
@@ -41,7 +42,7 @@ function warp(canvas, half, done) {
 }
 
 /** The star map. Pick a world to travel to its section. */
-export default function Director({ open, onClose }) {
+export default function Director({ open, onOpen, onClose }) {
   const dialog = useRef(null);
   const canvas = useRef(null);
   const [trip, setTrip] = useState(false);
@@ -61,8 +62,7 @@ export default function Director({ open, onClose }) {
     }
   }, [open]);
 
-  function travel(event, world) {
-    event.preventDefault();
+  function travel(world) {
     if (trip) return;
     track(`Map ${world.name}`);
     const land = () => {
@@ -82,30 +82,29 @@ export default function Director({ open, onClose }) {
     });
   }
 
+  /* The opening asks for a trip without showing the map first */
+  const go = useRef(travel);
+  go.current = travel;
+  useEffect(() => {
+    const onTravel = ({ detail }) => {
+      if (!calm()) {
+        setTrip(true);
+        onOpen();
+      }
+      go.current(WORLDS.find(({ id }) => id === detail));
+    };
+    window.addEventListener("travel", onTravel);
+    return () => window.removeEventListener("travel", onTravel);
+  }, [onOpen]);
+
   return (
     <dialog className="director" ref={dialog} aria-label="Star map of this page" data-trip={trip} onCancel={onClose} onClose={onClose}>
-      <svg className="orbits" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {[14, 27, 41, 56, 72].map((r) => (
-          <ellipse key={r} cx="52" cy="52" rx={r} ry={r * 0.72} />
-        ))}
-        <polyline points={WORLDS.map(({ at }) => at.join(" ")).join(" ")} />
-      </svg>
-      <header>
+      {open && !trip ? <StarMap label="Sections on the star map" here={here} onPick={(id) => travel(WORLDS.find((world) => world.id === id))} /> : null}
+      <header className="wrap">
         <h2>Star map</h2>
-        <p>Pick a world to go to that section.</p>
+        <p>Pick a place to go to that section</p>
       </header>
-      <ul>
-        {WORLDS.map((world, i) => (
-          <li key={world.id} style={{ "--x": `${world.at[0]}%`, "--y": `${world.at[1]}%`, "--s": world.size, "--i": i }} data-here={here === world.id}>
-            <a href={`#${world.id}`} onClick={(event) => travel(event, world)}>
-              <img src={`/globes/${world.globe}.webp`} alt="" width="240" height="240" loading="lazy" />
-              <b>{world.name}</b>
-              <span>{world.world}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <button type="button" className="btn ghost-btn director-close" onClick={onClose}>
+      <button type="button" className="director-close" onClick={onClose}>
         Close map
       </button>
       <canvas className="warp" ref={canvas} aria-hidden="true" />

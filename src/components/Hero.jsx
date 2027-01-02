@@ -1,38 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import siteConfig from "../config/siteConfig.js";
-import { calm, gsap } from "../lib.js";
-import { IconSwap } from "./Icon.jsx";
-import More from "./More.jsx";
+import { calm, gsap, resting } from "../lib.js";
+import Icon from "./Icon.jsx";
+import StarMap from "./StarMap.jsx";
 
-/** Hairline marks around the sphere: a ticked circle, a diamond at each quarter, and a square set on its corner. */
-function Marks() {
-  return (
-    <svg className="marks" viewBox="-500 -500 1000 1000" aria-hidden="true">
-      <g className="marks-turn">
-        <circle r="392" pathLength="360" strokeDasharray="0.35 2.65" strokeWidth="14" />
-        <path d="M0-452L452 0L0 452L-452 0Z" />
-      </g>
-      <g className="marks-back">
-        <circle r="470" pathLength="360" strokeDasharray="70 20" strokeDashoffset="-10" />
-        {[0, 90, 180, 270].map((turn) => (
-          <path key={turn} className="gem" d="M0-484L14-470L0-456L-14-470Z" transform={`rotate(${turn})`} />
-        ))}
-      </g>
-    </svg>
-  );
-}
+const LINKS = [
+  ["linkedin", "LinkedIn", siteConfig.linkedinUrl],
+  ["github", "GitHub", siteConfig.githubUrl],
+  ["mail", "Email me", `mailto:${siteConfig.contactEmail}`],
+  ["resume", "Ask for my resume", "#contact"],
+];
 
-/** Four layers: sky and sphere, the marks and name, the ridges with the bridge, and the train. */
+/** The opening is the game's Director: every section is a place on the map, and my card sits in the corner. */
 export default function Hero({ onReady }) {
   const root = useRef(null);
   const [lit, setLit] = useState(false);
-  const [playing, setPlaying] = useState(!calm());
+  const [playing, setPlaying] = useState(!resting());
 
   useEffect(() => {
     let alive = true;
-    const images = [...root.current.querySelectorAll(".vista img")].filter((image) => !image.classList.contains("train"));
-    const shown = Promise.all(images.map((image) => image.decode().catch(() => {})));
-    Promise.race([shown, new Promise((done) => window.setTimeout(done, 3500))]).then(() => {
+    const space = new Image();
+    space.src = "/map/space.webp";
+    Promise.race([space.decode().catch(() => {}), new Promise((done) => window.setTimeout(done, 3000))]).then(() => {
       if (!alive) return;
       setLit(true);
       onReady();
@@ -42,61 +31,76 @@ export default function Hero({ onReady }) {
     };
   }, [onReady]);
 
-  /* As the page scrolls, the camera eases in and the name sinks behind the ridges */
+  useEffect(() => {
+    document.documentElement.dataset.rest = playing ? "false" : "true";
+  }, [playing]);
+
+  /* Scrolling flies into Neptune, where the first project is */
   useEffect(() => {
     if (calm()) return undefined;
     const context = gsap.context(() => {
-      const shot = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
+      const shot = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom 20%", scrub: true } });
       shot
-        .to(".vista", { scale: 1.09, ease: "none" }, 0)
-        .to(".vista-back, .marks", { yPercent: 9, ease: "none" }, 0)
-        .to(".vista-name", { yPercent: 58, ease: "none" }, 0)
-        .to(".vista-name", { autoAlpha: 0, ease: "none", duration: 0.2 }, 0.16)
-        .to(".hero-foot", { autoAlpha: 0, y: 50, ease: "none", duration: 0.32 }, 0);
+        .to(".hero-shot .map", { scale: 2.7, ease: "power1.in", duration: 1 }, 0)
+        .to(".hero-shot .label, .hero-shot .map-sunburst", { autoAlpha: 0, ease: "none", duration: 0.25 }, 0.05)
+        .to(".intro, .hexes", { autoAlpha: 0, y: -30, ease: "none", duration: 0.3 }, 0.02);
     }, root);
     return () => context.revert();
   }, []);
 
   return (
-    <section id="hero" className="hero" ref={root} data-lit={lit} data-paused={!playing}>
+    <section id="hero" className="hero" ref={root} data-lit={lit}>
       <div className="hero-shot">
-      <div className="vista">
-        <picture className="vista-back">
-          <source media="(max-aspect-ratio: 1/1)" srcSet="/scenes/vista-back-tall.webp" />
-          <img src="/scenes/vista-back.webp" alt="" fetchPriority="high" />
-        </picture>
-        <Marks />
-        <h1 className="vista-name">
-          <span>Zaid</span> <span>Khan</span>
-        </h1>
-        <picture className="vista-front">
-          <source media="(max-aspect-ratio: 1/1)" srcSet="/scenes/vista-front-tall.webp" />
-          <img src="/scenes/vista-front.webp" alt="" fetchPriority="high" />
-        </picture>
-        <img className="train" src="/scenes/train.webp" alt="" />
+        <StarMap label="Sections on the map" onPick={(id) => window.dispatchEvent(new CustomEvent("travel", { detail: id }))} />
       </div>
-      <div className="hero-fade" aria-hidden="true" />
-      </div>
-      <div className="wrap hero-foot">
-        <div>
-          <p>Industrial engineering at Texas A&amp;M. I find where systems lose people, then build the fix.</p>
-          <p className="open-to">Open to Summer 2027 internships in applied AI, operations, SWE, and ISE.</p>
-        </div>
-        <div className="actions">
-          <a className="btn gloss track-cta" href="#building" data-track="See Work Hero">
+      <div className="wrap hero-front">
+        <div className="intro">
+          <header>
+            <Mark />
+            <h1>
+              <span className="sr">Zaid Khan. </span>I find where systems lose people, then build the fix
+            </h1>
+          </header>
+          <p>Industrial engineering at Texas A&amp;M, 3.8 GPA. Undergraduate researcher and certified pharmacy technician.</p>
+          <p className="open-to">Open to Summer 2027 internships in applied AI, operations, SWE, and ISE</p>
+          <a className="select track-cta" href="#building" data-track="See Work Hero">
             See my work
           </a>
-          <More href={siteConfig.linkedinUrl} name="LinkedIn Hero">
-            LinkedIn
-          </More>
-          <More href={siteConfig.githubUrl} name="GitHub Hero">
-            GitHub
-          </More>
-          <button type="button" className="round" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause the train" : "Start the train"}>
-            <IconSwap on={playing} from="play" to="pause" />
-          </button>
         </div>
+        <ul className="hexes">
+          {LINKS.map(([icon, name, href]) => (
+            <li key={icon} data-icon={icon}>
+              <a
+                href={href}
+                className="track-cta"
+                data-track={`${name} Hero`}
+                {...(icon === "resume" ? { "data-resume-request": true } : {})}
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+              >
+                <svg viewBox="-50 -50 100 100" aria-hidden="true">
+                  {icon === "resume" ? <path d="M0-46L46 0L0 46L-46 0Z" /> : <path d="M0-44L38-22V22L0 44L-38 22V-22Z" />}
+                </svg>
+                <Icon name={icon} />
+                <span>{name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="rest" onClick={() => setPlaying(!playing)}>
+          {playing ? "Pause the motion" : "Start the motion"}
+        </button>
       </div>
     </section>
+  );
+}
+
+/** ZK, drawn as an emblem. */
+export function Mark() {
+  return (
+    <svg className="emblem" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 2L46 24L24 46L2 24Z" />
+      <path className="emblem-in" d="M24 8L40 24L24 40L8 24Z" />
+      <path className="emblem-letter" d="M16.500 18.500H24.500L16.500 29.500H24.500M28 18.500V29.500M33.500 18.500L28 24.500L33.500 29.500" />
+    </svg>
   );
 }

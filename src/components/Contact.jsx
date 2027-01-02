@@ -188,7 +188,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="contact" data-shot="bowl">
+    <section id="contact" className="contact" data-shot="garden">
       <div className="wrap contact-row">
         <div className="glass contact-panel" data-land="">
           <Lines lines={["Let\u2019s talk", "internships."]} />

@@ -18,14 +18,10 @@ Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, sh
 
 ## How the page works
 
-- Every section is set on a different world. `src/components/Stage.jsx` holds one fixed backdrop, and each world dissolves in as its section scrolls up. Sections name their shot with `data-shot`.
-- `src/worlds.js` lists the worlds, their place on the star map, and what is in the air on each one.
-- `src/components/Director.jsx` is the star map. Picking a world plays a short warp and lands on that section.
-- `src/components/Hero.jsx` is four layers: sky, name, ridges with the bridge, and the train.
-- `src/components/Cradle.jsx` is a Newton's cradle with one ball per job. Every degree of swing was rendered, and a small pendulum simulation picks the frame. Drag an end ball to swing it.
-- Reduced motion turns off the weather, warp, parallax, and swinging, and every section still reads.
-
-The 3D scenes are original and made in Blender with Python. See [`scenes/`](scenes/README.md).
+- The opening is a map built like the Director in Destiny 2. `src/components/StarMap.jsx` lays it out, `src/planets.js` draws the turning planets with WebGL, and `src/worlds.js` holds every place on it. Picking one flies to that section.
+- Every section sits in a real place from the game. Sections name theirs with `data-shot`, and it dissolves in as the section scrolls up. `src/components/Stage.jsx` runs this.
+- `src/scenery.js` draws those places. Each picture in `public/places` has a depth map beside it, so near things move further than far ones. Where WebGL would be slow, the page shows plain pictures.
+- Reduced motion turns off the weather, the flights, and the movement, and every section still reads.
 
 ## Develop
 
@@ -41,4 +37,4 @@ Edit [`src/config/siteConfig.js`](src/config/siteConfig.js).
 
 ## Credits
 
-The worlds are inspired by Destiny 2. All scenes were made for this site, and no game assets are used. Not affiliated with or endorsed by Bungie. GitHub and LinkedIn marks are from [Simple Icons](https://simpleicons.org) (CC0). STIX Two is under the SIL Open Font License.
+Scenery pictures are from Destiny 2, © Bungie, Inc., used here as a non-commercial fan tribute. Not affiliated with or endorsed by Bungie. Earth and Moon surfaces are NASA imagery, by way of [three.js](https://github.com/mrdoob/three.js). GitHub and LinkedIn marks are from [Simple Icons](https://simpleicons.org) (CC0). STIX Two is under the SIL Open Font License.

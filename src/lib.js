@@ -5,6 +5,8 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 export const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* True while motion is paused from the opening */
+export const resting = () => calm() || document.documentElement.dataset.rest === "true";
 export const track = (name) => window.plausible?.(name);
 
 let lenis = null;

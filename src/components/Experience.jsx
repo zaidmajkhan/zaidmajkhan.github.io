@@ -4,7 +4,7 @@ import { Lines } from "./Text.jsx";
 
 export default function Experience() {
   return (
-    <section id="experience" className="jobs" data-shot="cradle">
+    <section id="experience" className="jobs" data-shot="titan">
       <div className="wrap">
         <div className="glass jobs-text" data-land="">
         <Lines lines={["Experience"]} />

@@ -8,7 +8,7 @@ const GROUPS = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="skills" data-shot="limb">
+    <section id="skills" className="skills" data-shot="moon">
       <div className="wrap">
         <div className="glass" data-land="">
         <Lines lines={["Skills"]} />

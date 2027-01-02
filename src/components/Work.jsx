@@ -4,13 +4,14 @@ import { Stages, Study, Waits } from "./Figures.jsx";
 import More from "./More.jsx";
 import { Lines, useSeen } from "./Text.jsx";
 
+const SHOT = { greenlit: "neomuna", pharmasense: "europa", hypercoach: "edz", "supply-chain": "cosmodrome" };
 const FLAT = { hypercoach: <Study />, "supply-chain": <Stages /> };
 
 /** Project card. The header carries the name and kind, like an item screen. */
 function Card({ work, children }) {
   const [ref, seen] = useSeen("0px 0px -22% 0px");
   return (
-    <div className={`card ${work.lead ? "card-gold" : ""}`} ref={ref} data-seen={seen} data-land={work.id === "cvs" ? undefined : ""}>
+    <div className={`card ${work.lead ? "card-gold" : ""}`} ref={ref} data-seen={seen} data-land="">
       <header>
         <h3>{work.title}</h3>
         <p>
@@ -60,27 +61,25 @@ export default function Work() {
         <Lines lines={["Work"]} />
       </div>
       {WORK.filter((work) => work.lead).map((work) => (
-        <article className="wrap lead" id={`work-${work.id}`} data-shot={work.id} key={work.id}>
+        <article className="wrap lead" id={`work-${work.id}`} data-shot={SHOT[work.id]} key={work.id}>
           <Card work={work} />
         </article>
       ))}
-      <article className="wrap track" id="work-cvs" data-shot="track">
-        <div className="track-hold">
-          <Card work={WORK.find((work) => work.id === "cvs")}>
-            <Waits />
-          </Card>
-        </div>
+      <article className="wrap lead" id="work-cvs" data-shot="mercury">
+        <Card work={WORK.find((work) => work.id === "cvs")}>
+          <Waits />
+        </Card>
       </article>
-      <div className="wrap sides" data-shot="forest">
-        {WORK.filter((work) => FLAT[work.id]).map((work) => (
-          <article className="side" id={`work-${work.id}`} key={work.id}>
-            <Card work={work}>{FLAT[work.id]}</Card>
-          </article>
-        ))}
-        <More href={siteConfig.githubUrl} name="GitHub Building">
-          More on GitHub
-        </More>
-      </div>
+      {WORK.filter((work) => FLAT[work.id]).map((work) => (
+        <article className={`wrap lead ${work.id === "supply-chain" ? "lead-right" : ""}`} id={`work-${work.id}`} data-shot={SHOT[work.id]} key={work.id}>
+          <Card work={work}>{FLAT[work.id]}</Card>
+          {work.id === "supply-chain" ? (
+            <More href={siteConfig.githubUrl} name="GitHub Building">
+              More on GitHub
+            </More>
+          ) : null}
+        </article>
+      ))}
     </section>
   );
 }
