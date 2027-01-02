@@ -1,33 +1,38 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import About from "./components/About.jsx";
 import Contact from "./components/Contact.jsx";
 import Experience from "./components/Experience.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
-import Intro from "./components/Intro.jsx";
 import Pool from "./components/Pool.jsx";
 import Proof from "./components/Proof.jsx";
+import Toast from "./components/Toast.jsx";
 import Work from "./components/Work.jsx";
-import { goTo, gsap, holdScroll, startScroll } from "./lib.js";
+import { ScrollTrigger, goTo, holdScroll, startScroll, track } from "./lib.js";
 
 export default function App() {
-  const [intro, setIntro] = useState(true);
-
-  const endIntro = useCallback(() => {
-    setIntro(false);
-    const id = window.location.hash.slice(1);
-    if (id) requestAnimationFrame(() => goTo(id, true));
-  }, []);
+  const [ready, setReady] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
 
   useEffect(() => startScroll(), []);
-  useEffect(() => holdScroll(intro), [intro]);
+
+  /* Hold the page until the lights are up, then honour a deep link */
+  useEffect(() => {
+    holdScroll(!ready);
+    document.documentElement.dataset.ready = ready;
+    if (!ready) return;
+    ScrollTrigger.refresh();
+    const id = window.location.hash.slice(1);
+    if (id && id !== "hero") requestAnimationFrame(() => goTo(id, true));
+  }, [ready]);
 
   /* In-page links, the resume button, and click tracking */
   useEffect(() => {
     const onClick = (event) => {
       const name = event.target.closest?.(".track-cta")?.getAttribute("data-track");
-      if (name && window.plausible) window.plausible(name);
+      if (name) track(name);
 
       const link = event.target.closest?.('a[href^="#"]');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
@@ -35,7 +40,7 @@ export default function App() {
       const resume = link.hasAttribute("data-resume-request");
       if (resume) window.dispatchEvent(new CustomEvent("resume-request"));
       else if (href === "#contact") window.dispatchEvent(new CustomEvent("contact-message"));
-      if (goTo(resume ? "contact-form" : href.slice(1))) {
+      if (goTo(href.slice(1))) {
         event.preventDefault();
         history.pushState(null, "", href);
       }
@@ -44,36 +49,25 @@ export default function App() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  /* Scroll motion */
-  useLayoutEffect(() => {
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.utils.toArray("[data-reveal]").forEach((el) => {
-        gsap.from(el, { y: 28, autoAlpha: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
-      });
-      gsap.to(".hero-copy", { yPercent: -12, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    });
-    gsap.to(".nav-progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
-    return () => media.revert();
-  }, []);
-
   return (
-    <>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-      {intro ? <Intro onDone={endIntro} /> : null}
-      <Header />
-      <main id="main-content">
-        <Hero />
-        <About />
-        <Work />
-        <Experience />
-        <Pool />
-        <Proof />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <a className="skip-link" href="#about">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main-content">
+          <Hero onReady={onReady} />
+          <About />
+          <Work />
+          <Experience />
+          <Pool />
+          <Proof />
+          <Contact />
+        </main>
+        <Footer />
+        <Toast />
+      </MotionConfig>
+    </LazyMotion>
   );
 }

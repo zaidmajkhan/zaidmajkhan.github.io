@@ -1,17 +1,21 @@
 # zaidmajkhan.github.io
 
-Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, a shipped Python agent, and pharmacy-floor systems work.
+Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, shipped software, and pharmacy-floor systems work.
 
 **Live:** https://zaidmajkhan.dev
 
 ## Stack
 
 - React 19 and Vite 6, plain CSS
+- GSAP ScrollTrigger and Lenis for scroll, Motion for small state changes
+- Archivo, self-hosted
 
-- Hero video of a cargo train
-- GSAP and Lenis motion: video loader, ladder, pool
-- Figtree and Newsreader typography
-- Cream, forest, gold, and water palette
+## How the page works
+
+- The opening, the broken track, and the rocket are 3D scenes rendered in Blender. The opening is a looping video. The other two are frame sequences in `public/film` that `src/components/Film.jsx` plays from scroll position.
+- `src/marbles.js` drops marbles on the name. They collide with a distance map rendered from the same scene (`public/film/hero-*-map.png`).
+- `src/water.js` is the skills pool: a small WebGL2 wave simulation plus one shading pass.
+- Reduced motion shows stills, and every section reads without the effects.
 
 ## Develop
 
@@ -25,8 +29,6 @@ npm run build
 
 Edit [`src/config/siteConfig.js`](src/config/siteConfig.js).
 
-## Hero video
+## Credits
 
-- Source: [Aerial Shot of a Cargo Train](https://www.pexels.com/video/aerial-shot-of-a-cargo-train-4904574/) by On Shot
-- License: [Pexels License](https://www.pexels.com/license/). Free to use. Attribution is not required.
-- Desktop and mobile files are 1920×1080 encodes of that clip, with a 0.4s crossfade loop, light sharpening, and the color grade baked in.
+Scenes, water, and marbles were made for this site. GitHub and LinkedIn marks are from [Simple Icons](https://simpleicons.org) (CC0).

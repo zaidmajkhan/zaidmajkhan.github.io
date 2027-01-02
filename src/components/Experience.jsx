@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import Head from "./Head.jsx";
+import { onProgress } from "../lib.js";
+import Film from "./Film.jsx";
+import More from "./More.jsx";
+import { Lines } from "./Text.jsx";
 
 const RUNGS = [
   { date: "Jul 2026 to Now", title: "ACE Lab, Texas A&M", role: "Undergraduate Researcher", body: "Analyzed research data and supported lab operations.", link: "https://acelab.tamu.edu" },
@@ -10,56 +13,58 @@ const RUNGS = [
   { date: "2021 to 2026", title: "IACC Sunday School", role: "Operations Team Leader / Teacher", body: "Led classroom operations and teaching." },
 ];
 
-export default function Experience() {
-  const list = useRef(null);
-  const [active, setActive] = useState(0);
+/* Film time runs from -1 (rocket on the pad) through 0 to 6 (one rung per job) to 6.35 (ladder gone) */
+const FILM_START = -1;
+const FILM_LENGTH = 7.35;
 
-  useEffect(() => {
-    const items = [...list.current.children];
-    const onScroll = () => {
-      const line = window.innerHeight * 0.5;
-      let current = 0;
-      items.forEach((item, i) => {
-        if (item.getBoundingClientRect().top < line) current = i;
-      });
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+/* On phones the film fills the top half, so jobs are read below it */
+const readingLine = () => window.innerHeight * (window.matchMedia("(max-width: 900px)").matches ? 0.8 : 0.5);
+
+export default function Experience() {
+  const root = useRef(null);
+  const launch = useRef(null);
+  const list = useRef(null);
+  const progress = useRef(0);
+  const [active, setActive] = useState(-1);
+
+  /* Liftoff while the heading is pinned, then the marble sits mid-rung as each job is read */
+  useEffect(
+    () =>
+      onProgress(root.current, { start: "top bottom", end: "bottom top" }, () => {
+        const line = readingLine();
+        const top = list.current.getBoundingClientRect().top;
+        const runway = launch.current.offsetHeight - line;
+        const rung = top > line ? (line - top) / runway : (line - top) / list.current.firstElementChild.offsetHeight;
+        progress.current = Math.min(1, Math.max(0, (rung - FILM_START) / FILM_LENGTH));
+        setActive(Math.min(RUNGS.length - 1, Math.floor(rung)));
+      }),
+    [],
+  );
 
   return (
-    <section id="experience" className="block">
-      <div className="wrap">
-        <Head n="03" label="Experience" title="Research labs, pharmacy floors, shipped software." />
-        <div className="cols">
-          <div className="cols-side climb" aria-hidden="true">
-            <div className="climb-box">
-              <div className="rungs">
-                {RUNGS.map((rung, i) => (
-                  <i key={rung.title} className={i === active ? "on" : ""} />
-                ))}
-              </div>
-              <b>{RUNGS[active].date.match(/\d{4}/)[0]}</b>
-            </div>
-          </div>
-          <ol ref={list} className="timeline">
-            {RUNGS.map((rung, i) => (
-              <li key={rung.title} className={i === active ? "on" : ""}>
-                <span className="label">{rung.date}</span>
-                <h3>{rung.title}</h3>
-                <b>{rung.role}</b>
-                <p>{rung.body}</p>
-                {rung.link ? (
-                  <a className="arrow" href={rung.link} target="_blank" rel="noreferrer">
-                    Lab site
-                  </a>
-                ) : null}
-              </li>
-            ))}
-          </ol>
+    <section id="experience" className="climb" ref={root}>
+      <div className="climb-stage">
+        <Film name="ladder" count={120} progress={progress} still={0.06} focus={0.285} />
+      </div>
+      <div className="wrap climb-text">
+        <div className="climb-launch" ref={launch}>
+          <Lines lines={["Experience"]} />
         </div>
+        <ol ref={list}>
+          {RUNGS.map((rung, i) => (
+            <li key={rung.title} data-on={i === active}>
+              <p className="date">{rung.date}</p>
+              <h3>{rung.title}</h3>
+              <p className="role">{rung.role}</p>
+              <p>{rung.body}</p>
+              {rung.link ? (
+                <More href={rung.link} name="ACE Lab Site">
+                  Lab site
+                </More>
+              ) : null}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -5,12 +5,13 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 export const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const track = (name) => window.plausible?.(name);
 
 let lenis = null;
 
 export function startScroll() {
   if (calm()) return () => {};
-  lenis = new Lenis({ lerp: 0.11 });
+  lenis = new Lenis({ lerp: 0.1 });
   lenis.on("scroll", ScrollTrigger.update);
   const tick = (time) => lenis.raf(time * 1000);
   gsap.ticker.add(tick);
@@ -23,7 +24,7 @@ export function startScroll() {
 }
 
 export function holdScroll(hold) {
-  document.body.style.overflow = hold ? "hidden" : "";
+  document.documentElement.classList.toggle("held", hold);
   if (hold) lenis?.stop();
   else lenis?.start();
 }
@@ -31,12 +32,21 @@ export function holdScroll(hold) {
 export function goTo(id, immediate = false) {
   const target = document.getElementById(id);
   if (!target) return false;
-  if (lenis && !immediate) lenis.scrollTo(target, { offset: -96 });
-  else {
-    target.scrollIntoView({ block: "start" });
-    lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
-  }
+  if (lenis) lenis.scrollTo(target, { immediate, force: true, duration: 1.4 });
+  else target.scrollIntoView({ block: "start" });
   return true;
+}
+
+/** Scroll progress (0 to 1) of an element through the viewport, as a plain callback. */
+export function onProgress(element, { start, end }, callback) {
+  const trigger = ScrollTrigger.create({
+    trigger: element,
+    start,
+    end,
+    onUpdate: (self) => callback(self.progress),
+    onRefresh: (self) => callback(self.progress),
+  });
+  return () => trigger.kill();
 }
 
 export { gsap, ScrollTrigger };
