@@ -1,15 +1,12 @@
 import { EXPERIENCE } from "../data/work.js";
-import Cradle from "./Cradle.jsx";
 import More from "./More.jsx";
 import { Lines } from "./Text.jsx";
 
 export default function Experience() {
   return (
-    <section id="experience" className="jobs">
-      <div className="jobs-stage">
-        <Cradle />
-      </div>
-      <div className="wrap jobs-text">
+    <section id="experience" className="jobs" data-shot="cradle">
+      <div className="wrap">
+        <div className="glass jobs-text" data-land="">
         <Lines lines={["Experience"]} />
         <ol>
           {EXPERIENCE.map((job) => (
@@ -30,6 +27,7 @@ export default function Experience() {
             </li>
           ))}
         </ol>
+        </div>
       </div>
     </section>
   );

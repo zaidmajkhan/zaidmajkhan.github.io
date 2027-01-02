@@ -1,18 +1,21 @@
 # Scenes
 
-Python scripts that build and render the 3D scenes on the site. They run with the `bpy` package (Blender as a Python module, 5.3) plus `numpy`, `pillow`, and `scipy`.
+Python scripts that build and render the 3D worlds. They run with the `bpy` package (Blender as a Python module, 5.3) plus `numpy`, `pillow`, and `scipy`.
 
 ```bash
 cd scenes
-mkdir -p out/hd out/hm out/cr out/gap
-python render.py hd    # opening, wide (hm = tall)
-python cradle.py f     # the cradle, one crop per degree of swing
-python render.py gap   # the broken track
-python work.py f greenlit,plate,rack,bowl,pulse,ph0,ph1,ph2,cogA,cogB,cogC
-python shelf.py f      # the interests shelf
-python maps.py         # collision maps for the loose marbles
-python balls.py        # marble sprites
+mkdir -p out/cr out/gp
+python vista.py hero                                  # opening: sky, ridges with the bridge, train
+python planets.py stills greenlit,plate,violet,bowl   # Io, Europa, the violet night, the red trees
+python planets.py tall greenlit,plate,bowl            # the same, framed for phones
+python planets.py cradle                              # Titan, one crop per degree of swing
+python planets.py gap                                 # Mars, 64 frames
+python shots.py f forest,shore,limb                   # Earth, the sunset, and orbit
+python globes.py                                      # small planets for the star map
+python grade.py hero stills shots cradle gap globes
 ```
 
-`kit.py` holds the materials, track, gear, and lighting helpers. The wall and enamel colors are set there.
-The contacts in `screens/greenlit2x.png` are made up. `stix-bold.ttf` is STIX Two Text Bold (SIL Open Font License).
+- `kit.py` has the materials, track, gear, and lighting helpers.
+- `vista.py`, `planets.py`, and `shots.py` build the worlds.
+- `grade.py` does the color grade and writes the web files. Its paths at the top need to match your machine.
+- The contacts in `screens/` are made up. `stix-bold.ttf` is STIX Two Text Bold (SIL Open Font License).

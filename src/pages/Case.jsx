@@ -1,7 +1,5 @@
 import { useEffect } from "react";
 import More from "../components/More.jsx";
-import Phones from "../components/Phones.jsx";
-import Shot from "../components/Shot.jsx";
 import { CASES } from "../data/work.js";
 
 function Screens({ screens, title }) {
@@ -74,14 +72,9 @@ export default function Case({ id, onReady }) {
 
   return (
     <main id="case" className="case">
-      <header className="case-top">
-        <div className="case-picture">
-          <Shot name={item.shot} alt={item.alt}>
-            {item.phones ? <Phones /> : null}
-          </Shot>
-        </div>
-        <div className="wrap case-head">
-          <h1>{item.title}</h1>
+      <header className="wrap case-head">
+        <h1>{item.title}</h1>
+        <div>
           <p>{item.summary}</p>
           <More href={item.repo} name={`Repo ${item.title} Case`}>
             See the code
@@ -98,6 +91,9 @@ export default function Case({ id, onReady }) {
         ))}
       </dl>
 
+      {item.screens ? <Screens screens={item.screens} title={item.title} /> : null}
+      {item.build ? <Build build={item.build} /> : null}
+
       <section className="wrap case-split">
         <h2>The problem</h2>
         <div>
@@ -106,26 +102,6 @@ export default function Case({ id, onReady }) {
           ))}
         </div>
       </section>
-
-      {item.screens ? <Screens screens={item.screens} title={item.title} /> : null}
-      {item.build ? <Build build={item.build} /> : null}
-
-      {item.steps ? (
-        <section className="case-steps">
-          <div className="wrap">
-            <h2>{item.steps.title}</h2>
-            <ol>
-              {item.steps.items.map(([name, text], i) => (
-                <li key={name}>
-                  <img src={`/shots/marble-${i === item.steps.items.length - 1 ? "brass" : "steel"}.webp`} alt="" width="160" height="160" loading="lazy" />
-                  <h3>{name}</h3>
-                  <p>{text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      ) : null}
 
       <section className="wrap case-split">
         <h2>Decisions</h2>
@@ -138,6 +114,22 @@ export default function Case({ id, onReady }) {
           ))}
         </ul>
       </section>
+
+      {item.steps ? (
+        <section className="case-steps">
+          <div className="wrap">
+            <h2>{item.steps.title}</h2>
+            <ol>
+              {item.steps.items.map(([name, text]) => (
+                <li key={name}>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : null}
 
       {item.limits ? (
         <section className="wrap case-split">

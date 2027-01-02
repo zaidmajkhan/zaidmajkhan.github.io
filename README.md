@@ -18,11 +18,14 @@ Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, sh
 
 ## How the page works
 
-- The scenes are 3D renders made in Blender (`scenes/`). The opening is a looping video, and the broken track is a frame sequence in `public/film` that `src/components/Film.jsx` plays from scroll position.
+- Every section is set on a different world. `src/components/Stage.jsx` holds one fixed backdrop, and each world dissolves in as its section scrolls up. Sections name their shot with `data-shot`.
+- `src/worlds.js` lists the worlds, their place on the star map, and what is in the air on each one.
+- `src/components/Director.jsx` is the star map. Picking a world plays a short warp and lands on that section.
+- `src/components/Hero.jsx` is four layers: sky, name, ridges with the bridge, and the train.
 - `src/components/Cradle.jsx` is a Newton's cradle with one ball per job. Every degree of swing was rendered, and a small pendulum simulation picks the frame. Drag an end ball to swing it.
-- `src/marbles.js` drops marbles on the name. They collide with a distance map rendered from the same scene (`public/film/hero-*-map.png`).
-- `src/water.js` is the skills pool: a small WebGL2 wave simulation plus one shading pass.
-- Reduced motion shows stills, and every section reads without the effects.
+- Reduced motion turns off the weather, warp, parallax, and swinging, and every section still reads.
+
+The 3D scenes are original and made in Blender with Python. See [`scenes/`](scenes/README.md).
 
 ## Develop
 
@@ -38,4 +41,4 @@ Edit [`src/config/siteConfig.js`](src/config/siteConfig.js).
 
 ## Credits
 
-Scenes, water, and marbles were made for this site. GitHub and LinkedIn marks are from [Simple Icons](https://simpleicons.org) (CC0).
+The worlds are inspired by Destiny 2. All scenes were made for this site, and no game assets are used. Not affiliated with or endorsed by Bungie. GitHub and LinkedIn marks are from [Simple Icons](https://simpleicons.org) (CC0). STIX Two is under the SIL Open Font License.

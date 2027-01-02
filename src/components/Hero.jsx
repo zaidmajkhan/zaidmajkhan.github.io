@@ -1,115 +1,82 @@
 import { useEffect, useRef, useState } from "react";
 import siteConfig from "../config/siteConfig.js";
 import { calm, gsap } from "../lib.js";
-import { Digits } from "./Text.jsx";
 import { IconSwap } from "./Icon.jsx";
-import Marbles from "./Marbles.jsx";
 import More from "./More.jsx";
 
-const TALL = "(max-aspect-ratio: 1/1)";
+/** Hairline marks around the sphere: a ticked circle, a diamond at each quarter, and a square set on its corner. */
+function Marks() {
+  return (
+    <svg className="marks" viewBox="-500 -500 1000 1000" aria-hidden="true">
+      <g className="marks-turn">
+        <circle r="392" pathLength="360" strokeDasharray="0.35 2.65" strokeWidth="14" />
+        <path d="M0-452L452 0L0 452L-452 0Z" />
+      </g>
+      <g className="marks-back">
+        <circle r="470" pathLength="360" strokeDasharray="70 20" strokeDashoffset="-10" />
+        {[0, 90, 180, 270].map((turn) => (
+          <path key={turn} className="gem" d="M0-484L14-470L0-456L-14-470Z" transform={`rotate(${turn})`} />
+        ))}
+      </g>
+    </svg>
+  );
+}
 
-/**
- * Opens dark with only the edge light on. Once the film can play, the stage
- * lights come up from the spiral and the page is ready.
- */
+/** Four layers: sky and sphere, the marks and name, the ridges with the bridge, and the train. */
 export default function Hero({ onReady }) {
   const root = useRef(null);
-  const video = useRef(null);
-  const [tall, setTall] = useState(() => window.matchMedia(TALL).matches);
-  const [load, setLoad] = useState(0);
-  const [lit, setLit] = useState("false");
-  const [playing, setPlaying] = useState(() => !calm());
-  const wanted = useRef(!calm());
+  const [lit, setLit] = useState(false);
+  const [playing, setPlaying] = useState(!calm());
 
   useEffect(() => {
-    const query = window.matchMedia(TALL);
-    const sync = () => setTall(query.matches);
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, []);
-
-  /* Loader: at least 1.1s so the lights read as a moment, at most 6s on a slow line */
-  useEffect(() => {
-    const quick = calm() || window.location.hash.length > 1;
-    const started = performance.now();
-    let raf = 0;
-    let done = false;
-    const step = () => {
-      const time = (performance.now() - started) / 1000;
-      const element = video.current;
-      const ready = quick || element?.readyState >= 3 || time > 6;
-      const floor = quick ? 1 : Math.min(1, time / 1.1);
-      const shown = ready ? floor : Math.min(0.92, floor);
-      setLoad(Math.round(shown * 100));
-      if (shown >= 1 && !done) {
-        done = true;
-        setLit(quick ? "done" : "true");
-        window.setTimeout(onReady, quick ? 0 : 900);
-        window.setTimeout(() => setLit("done"), 2100);
-        return;
-      }
-      raf = requestAnimationFrame(step);
+    let alive = true;
+    const images = [...root.current.querySelectorAll(".vista img")].filter((image) => !image.classList.contains("train"));
+    const shown = Promise.all(images.map((image) => image.decode().catch(() => {})));
+    Promise.race([shown, new Promise((done) => window.setTimeout(done, 3500))]).then(() => {
+      if (!alive) return;
+      setLit(true);
+      onReady();
+    });
+    return () => {
+      alive = false;
     };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
   }, [onReady]);
 
-  /* Play only while on screen, and only if the visitor has not paused it */
+  /* As the page scrolls, the camera eases in and the name sinks behind the ridges */
   useEffect(() => {
-    const element = video.current;
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && wanted.current) element.play().catch(() => setPlaying(false));
-      else element.pause();
-    });
-    io.observe(element);
-    return () => io.disconnect();
-  }, [tall]);
-
-  useEffect(() => {
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const line = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
-      line.to(".hero-film", { scale: 1.16, yPercent: 7, ease: "none" }, 0).to(".hero-foot", { y: -70, autoAlpha: 0, ease: "none", duration: 0.35 }, 0);
-    });
-    return () => media.revert();
+    if (calm()) return undefined;
+    const context = gsap.context(() => {
+      const shot = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
+      shot
+        .to(".vista", { scale: 1.09, ease: "none" }, 0)
+        .to(".vista-back, .marks", { yPercent: 9, ease: "none" }, 0)
+        .to(".vista-name", { yPercent: 58, ease: "none" }, 0)
+        .to(".vista-name", { autoAlpha: 0, ease: "none", duration: 0.2 }, 0.16)
+        .to(".hero-foot", { autoAlpha: 0, y: 50, ease: "none", duration: 0.32 }, 0);
+    }, root);
+    return () => context.revert();
   }, []);
 
-  function toggle() {
-    wanted.current = !playing;
-    if (playing) video.current.pause();
-    else video.current.play().catch(() => {});
-    setPlaying(!playing);
-  }
-
-  const size = tall ? "tall" : "wide";
   return (
-    <section id="hero" className="hero" ref={root} data-lit={lit}>
-      <h1 className="sr">Zaid Khan</h1>
-      <div className="hero-film">
-        <img className="hero-dark" src={`/film/hero-${size}-dark.webp`} alt="" fetchPriority="high" />
-        <video
-          key={size}
-          ref={video}
-          className="hero-lit"
-          src={`/film/hero-${size}.mp4`}
-          poster={`/film/hero-${size}.webp`}
-          muted
-          loop
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          aria-hidden="true"
-        />
-        <Marbles key={`marbles-${size}`} size={size} running={playing} />
+    <section id="hero" className="hero" ref={root} data-lit={lit} data-paused={!playing}>
+      <div className="hero-shot">
+      <div className="vista">
+        <picture className="vista-back">
+          <source media="(max-aspect-ratio: 1/1)" srcSet="/scenes/vista-back-tall.webp" />
+          <img src="/scenes/vista-back.webp" alt="" fetchPriority="high" />
+        </picture>
+        <Marks />
+        <h1 className="vista-name">
+          <span>Zaid</span> <span>Khan</span>
+        </h1>
+        <picture className="vista-front">
+          <source media="(max-aspect-ratio: 1/1)" srcSet="/scenes/vista-front-tall.webp" />
+          <img src="/scenes/vista-front.webp" alt="" fetchPriority="high" />
+        </picture>
+        <img className="train" src="/scenes/train.webp" alt="" />
       </div>
-
-      <div className="loader" role="status" aria-label="Loading">
-        <span className="shimmer" aria-hidden="true">
-          Loading
-        </span>
-        <Digits value={String(load)} />
+      <div className="hero-fade" aria-hidden="true" />
       </div>
-
       <div className="wrap hero-foot">
         <div>
           <p>Industrial engineering at Texas A&amp;M. I find where systems lose people, then build the fix.</p>
@@ -125,7 +92,7 @@ export default function Hero({ onReady }) {
           <More href={siteConfig.githubUrl} name="GitHub Hero">
             GitHub
           </More>
-          <button type="button" className="round" onClick={toggle} aria-label={playing ? "Pause the film" : "Play the film"}>
+          <button type="button" className="round" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause the train" : "Start the train"}>
             <IconSwap on={playing} from="play" to="pause" />
           </button>
         </div>

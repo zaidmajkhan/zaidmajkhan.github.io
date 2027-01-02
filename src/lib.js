@@ -32,10 +32,14 @@ export function holdScroll(hold) {
 export function goTo(id, immediate = false) {
   const target = document.getElementById(id);
   if (!target) return false;
+  /* Sections open with a stretch of scenery, so land on the panel instead, centred when it fits */
+  const panel = target.querySelector("[data-land]");
+  const spot = panel ?? target;
+  const offset = panel ? -Math.max(84, (window.innerHeight - panel.offsetHeight) / 2) : 0;
   if (lenis) {
     lenis.resize(); // it measures the page on a delay, and a fresh page has just changed height
-    lenis.scrollTo(target, { immediate, force: true, duration: 1.4 });
-  } else target.scrollIntoView({ block: "start" });
+    lenis.scrollTo(spot, { immediate, offset, force: true, duration: 1.6 });
+  } else window.scrollTo(0, spot.getBoundingClientRect().top + window.scrollY + offset);
   return true;
 }
 

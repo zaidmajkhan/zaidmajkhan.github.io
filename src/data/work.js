@@ -3,12 +3,11 @@
 export const WORK = [
   {
     id: "greenlit",
+    lead: true,
     title: "Greenlit",
     line: "A job search dashboard that reads Gmail, so nothing slips",
     kind: "Software",
     status: "Shipped",
-    shot: "greenlit",
-    alt: "Laptop showing Greenlit's Applications tab with sample data",
     story: [
       ["Problem", "Recruiting lives in an inbox. Who replied, who bounced, who is owed a follow-up, and which application moved all get buried."],
       ["What I did", "I built a dashboard that runs on my own computer. It sorts application emails by stage, lists new US internships, and drafts follow-ups. It is also an MCP server, so Claude can draft and send but never approve."],
@@ -19,29 +18,12 @@ export const WORK = [
     repo: "https://github.com/zaidmajkhan/greenlit",
   },
   {
-    id: "cvs",
-    title: "CVS Health",
-    line: "Patient waits cut by 47%",
-    kind: "Operations",
-    status: "Certified Pharmacy Technician",
-    film: "gap",
-    alt: "Marbles fall through a gap in a track until the missing piece is set in place",
-    story: [
-      ["Problem", "A high-volume pharmacy serving 200+ patients a day kept backing up at the same peak hours."],
-      ["What I did", "I analyzed our RxConnect performance data to find the bottlenecks that kept coming back, then redesigned the order tasks were done in."],
-      ["Result", "Patient wait times fell 47%, per my manager's tracking."],
-    ],
-    tools: "RxConnect data, bottleneck analysis, task sequencing",
-  },
-  {
     id: "pharmasense",
+    lead: true,
     title: "PharmaSense",
     line: "Medicine labels and sodium, made readable",
     kind: "Mobile app",
     status: "Complete, not yet in an app store",
-    shot: "plate",
-    alt: "",
-    phones: true,
     story: [
       ["Problem", "Drug labels are dense, and a chatbot should never guess a dose. The app draws on my work as a pharmacy technician."],
       ["What I did", "I built an app that scans labels, searches 200 drugs from OpenFDA and RxNorm, tracks sodium, and flags medicines that may raise blood pressure. Ask AI answers only from that data and refuses dose questions."],
@@ -52,14 +34,25 @@ export const WORK = [
     repo: "https://github.com/zaidmajkhan/PharmaSense",
   },
   {
+    id: "cvs",
+    title: "CVS Health",
+    line: "Patient waits cut by 47%",
+    kind: "Operations",
+    status: "Certified Pharmacy Technician",
+    story: [
+      ["Problem", "A high-volume pharmacy serving 200+ patients a day kept backing up at the same peak hours."],
+      ["What I did", "I analyzed our RxConnect performance data to find the bottlenecks that kept coming back, then redesigned the order tasks were done in."],
+      ["Result", "Patient wait times fell 47%, per my manager's tracking."],
+    ],
+    tools: "RxConnect data, bottleneck analysis, task sequencing",
+  },
+  {
     /* Resume wording only */
     id: "hypercoach",
     title: "HyperCoach, ACE Lab",
     line: "Personalizing patient coaching with a predictive model",
     kind: "Research",
     status: "July 2026 to now",
-    shot: "pulse",
-    alt: "Steel marbles threaded on a brass rod in the shape of a heartbeat",
     story: [
       ["The study", "HyperCoach is a remote 90-day hypertension coaching study that uses a mobile app and a Bluetooth blood pressure cuff and scale."],
       ["What I do", "I analyze its data to build a predictive model that personalizes patient coaching."],
@@ -73,8 +66,6 @@ export const WORK = [
     line: "Supply chain questions, answered from 913,000 rows of sales",
     kind: "Software",
     status: "In progress",
-    shot: "rack",
-    alt: "Brass warehouse rack, partly filled with parcels",
     story: [
       ["Problem", "Supply chain questions are asked in plain English, but the answers sit in a database."],
       ["What I'm building", "A Python agent that answers them over 913,000 rows of retail sales using Claude tool use, with read-only SQL, demand forecasting, reorder optimization, and Excel export."],
@@ -90,8 +81,6 @@ export const CASES = {
   greenlit: {
     title: "Greenlit",
     summary: "A job search dashboard that runs on your own computer. It tracks outreach and applications from Gmail, finds new internships, and drafts follow-ups. Nothing sends until you approve it.",
-    shot: "greenlit",
-    alt: "Laptop showing Greenlit's Applications tab with sample data",
     repo: "https://github.com/zaidmajkhan/greenlit",
     facts: [
       ["Status", "Shipped, and in use for my own search"],
@@ -133,9 +122,6 @@ export const CASES = {
   pharmasense: {
     title: "PharmaSense",
     summary: "A phone app for people watching their blood pressure. Scan a medicine or nutrition label, keep a simple medication list, and see today's sodium at a glance.",
-    shot: "plate",
-    alt: "",
-    phones: true,
     repo: "https://github.com/zaidmajkhan/PharmaSense",
     facts: [
       ["Status", "Complete v1, not yet in an app store"],
@@ -181,8 +167,6 @@ export const CASES = {
   "supply-chain-copilot": {
     title: "Supply Chain Ops Copilot",
     summary: "A Python agent that answers plain-English supply chain questions over 913,000 rows of retail sales. In progress: the data layer is done, and the agent comes next.",
-    shot: "rack",
-    alt: "Brass warehouse rack, partly filled with parcels",
     repo: "https://github.com/zaidmajkhan/supply-chain-copilot",
     facts: [
       ["Status", "In progress"],

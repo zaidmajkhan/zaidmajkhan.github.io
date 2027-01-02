@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Director from "./Director.jsx";
 import { Swap } from "./Text.jsx";
 
 const NAV = [
@@ -14,6 +15,7 @@ export default function Header({ away: elsewhere = false }) {
   const base = elsewhere ? "/" : "";
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
+  const [map, setMap] = useState(false);
   const button = useRef(null);
 
   /* Step aside while reading down, come back on the way up */
@@ -27,6 +29,12 @@ export default function Header({ away: elsewhere = false }) {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onMap = () => setMap(true);
+    window.addEventListener("open-map", onMap);
+    return () => window.removeEventListener("open-map", onMap);
   }, []);
 
   useEffect(() => {
@@ -46,6 +54,7 @@ export default function Header({ away: elsewhere = false }) {
   }, [open]);
 
   return (
+    <>
     <header className="nav" data-open={open} data-away={away && !open}>
       <div className="wrap nav-row">
         <a className="brand" href={elsewhere ? "/" : "#hero"} aria-label={elsewhere ? "Zaid Khan, home" : "Zaid Khan, back to top"}>
@@ -57,6 +66,11 @@ export default function Header({ away: elsewhere = false }) {
               {label}
             </a>
           ))}
+          {elsewhere ? null : (
+            <button type="button" className="map-button" onClick={() => setMap(true)}>
+              Star map
+            </button>
+          )}
         </nav>
         <a className="btn gloss track-cta" href={elsewhere ? "/#contact" : "#contact"} data-track="Request Resume Header" data-resume-request>
           Request resume
@@ -73,5 +87,7 @@ export default function Header({ away: elsewhere = false }) {
         </button>
       </div>
     </header>
+    {elsewhere ? null : <Director open={map} onClose={() => setMap(false)} />}
+    </>
   );
 }

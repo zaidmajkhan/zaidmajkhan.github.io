@@ -1,48 +1,54 @@
 import { Lines } from "./Text.jsx";
 
-const PLATES = [
-  ["Winner", "Engineering Academies Resume Challenge", "Fall 2025", "Sole winner across all 13 Texas A&M Engineering Academy campuses, representing Collin College."],
-  ["Certified", "CPhT (PTCB) and Texas RPhT", "October 2025", "National PTCB exam and Texas State Board of Pharmacy registration."],
-  ["Certified", "Nebius Agentic AI Builder", "August 2026", "Agentic AI builder certification."],
-  ["Certified", "CITI / Huron IRB", "July 2026", "Human subjects training for ACE Lab research."],
-  ["Top 6%", "Wharton Global Investment Competition", "2023 to 2025", "Placed in the top 6% of 4,000 teams with the Founders Classical Academy Investment Club."],
+const ROWS = [
+  ["Fall 2025", "Engineering Academies Resume Challenge", "Sole winner across all 13 Texas A&M Engineering Academy campuses, representing Collin College."],
+  ["2023 to 2025", "Wharton Global Investment Competition", "Top 6% of 4,000 teams with the Founders Classical Academy Investment Club."],
+  ["August 2026", "Nebius Agentic AI Builder", "Agentic AI builder certification."],
+  ["July 2026", "CITI / Huron IRB", "Human subjects training for ACE Lab research."],
+  ["October 2025", "CPhT (PTCB) and Texas RPhT", "National PTCB exam and Texas State Board of Pharmacy registration."],
 ];
 
-/* Thirteen campuses packed 4, 5, 4, with the winner in the middle */
-const PACK = [[0, 1, 2, 3], [4, 5, 6, 7, 8], [9, 10, 11, 12]];
-const WINNER = 6;
-
-function Thirteen() {
+/** Thirteen points on a circle, one for each campus, with the winner lit. */
+function Seal() {
   return (
-    <div className="thirteen" aria-hidden="true">
-      {PACK.map((row) => (
-        <div key={row[0]}>
-          {row.map((i) => (
-            <img key={i} className={i === WINNER ? "won" : ""} style={{ "--i": i }} src={`/shots/marble-${i === WINNER ? "brass" : "steel"}.webp`} alt="" width="160" height="160" loading="lazy" />
-          ))}
-        </div>
-      ))}
-    </div>
+    <svg className="seal" viewBox="-200 -200 400 400" role="img" aria-label="A seal with thirteen points, one of them lit">
+      <circle r="186" />
+      <circle r="122" />
+      <circle r="122" className="seal-ticks" pathLength="130" strokeDasharray="0.4 1.6" />
+      {Array.from({ length: 13 }, (_, i) => {
+        const turn = (i * 360) / 13;
+        return (
+          <g key={turn} transform={`rotate(${turn})`}>
+            <path className="ray" d="M0-122V-142" />
+            <path className={i === 0 ? "point won" : "point"} d="M0-170L10-154L0-138L-10-154Z" />
+          </g>
+        );
+      })}
+      <path className="seal-star" d="M0-96L22-22L96 0L22 22L0 96L-22 22L-96 0L-22-22Z" />
+      <text y="9">1 of 13</text>
+    </svg>
   );
 }
 
 export default function Proof() {
   return (
-    <section id="credentials" className="proof">
+    <section id="credentials" className="proof" data-shot="night">
       <div className="wrap">
+        <div className="glass" data-land="">
         <Lines lines={["Credentials"]} />
-        <ul className="plates">
-          {PLATES.map(([kind, title, date, body]) => (
-            <li key={title} className={kind === "Winner" ? "won-plate" : ""}>
-              {kind === "Winner" ? <Thirteen /> : null}
-              <p className="date">
-                {kind}, {date}
-              </p>
+        <div className="proof-row">
+          <Seal />
+          <ul>
+          {ROWS.map(([date, title, body]) => (
+            <li key={title}>
+              <p className="date">{date}</p>
               <h3>{title}</h3>
               <p>{body}</p>
             </li>
           ))}
-        </ul>
+          </ul>
+        </div>
+        </div>
       </div>
     </section>
   );

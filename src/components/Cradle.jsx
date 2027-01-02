@@ -104,8 +104,9 @@ export default function Cradle() {
       if (visible) push();
     };
     let pushed = false;
+    const onAir = () => Number(canvas.closest(".shot")?.style.opacity || 0) > 0.6;
     const push = () => {
-      if (pushed) return;
+      if (pushed || !onAir()) return;
       pushed = true;
       speed = -30 * PACE;
       wake();
@@ -116,6 +117,7 @@ export default function Cradle() {
       const moved = Math.min(60, Math.abs(window.scrollY - from));
       from = window.scrollY;
       if (!started || !visible || held) return;
+      push();
       if (Math.hypot(angle, speed / PACE) < 17) speed += (speed < 0 ? -1 : 1) * moved * 0.22;
       wake();
     };

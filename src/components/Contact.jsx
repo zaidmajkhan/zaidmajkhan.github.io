@@ -3,7 +3,6 @@ import { AnimatePresence, m } from "motion/react";
 import siteConfig from "../config/siteConfig.js";
 import { calm, track } from "../lib.js";
 import Icon, { IconSwap } from "./Icon.jsx";
-import Shot from "./Shot.jsx";
 import { Lines, Swap } from "./Text.jsx";
 import { toast } from "./Toast.jsx";
 
@@ -189,10 +188,9 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="contact">
-      <Shot name="bowl" alt="" tilt={false} />
+    <section id="contact" className="contact" data-shot="bowl">
       <div className="wrap contact-row">
-        <div className="contact-panel">
+        <div className="glass contact-panel" data-land="">
           <Lines lines={["Let\u2019s talk", "internships."]} />
           <p className="contact-lede">Summer 2027 applied AI, operations, SWE, and ISE. Weekday replies within 24h.</p>
 
@@ -301,6 +299,7 @@ export default function Contact() {
               </a>
             </p>
           </div>
+
         </div>
       </div>
     </section>
