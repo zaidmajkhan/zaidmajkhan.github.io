@@ -1,101 +1,91 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import siteConfig from "../config/siteConfig.js";
-import { gsap } from "../lib.js";
+import { WORK } from "../data/work.js";
+import { onProgress } from "../lib.js";
+import Film from "./Film.jsx";
 import More from "./More.jsx";
+import Phones from "./Phones.jsx";
 import Shot from "./Shot.jsx";
 import { Lines } from "./Text.jsx";
 
-const PHONES = [
-  ["phone-0", "PharmaSense search results for blood pressure medicines"],
-  ["phone-1", "PharmaSense home screen with a scan button and medication list"],
-  ["phone-2", "PharmaSense page for lisinopril"],
-];
-
-/** Three phones that fan out with a spring on hover, focus, or tap. */
-function Phones() {
-  const [open, setOpen] = useState(false);
+/** The broken track gets its missing piece as the picture passes through the screen. */
+function GapFilm({ alt }) {
+  const box = useRef(null);
+  const progress = useRef(0);
+  useEffect(() => onProgress(box.current, { start: "top 70%", end: "bottom 25%" }, (p) => (progress.current = p)), []);
   return (
-    <button type="button" className="phones" data-open={open} aria-label="Fan out the three PharmaSense screens" onClick={() => setOpen(!open)}>
-      {PHONES.map(([file, alt]) => (
-        <img key={file} src={`/shots/${file}.webp`} alt={alt} loading="lazy" decoding="async" width="700" height="1260" />
-      ))}
-    </button>
+    <div className="shot shot-film" ref={box} role="img" aria-label={alt}>
+      <Film name="gap" count={64} progress={progress} still={0.9} />
+    </div>
   );
 }
 
-const PROJECTS = [
-  {
-    title: "Greenlit",
-    status: "Shipped",
-    shot: "greenlit",
-    alt: "Laptop showing the Greenlit dashboard with sample contacts, beside a brass marble track",
-    body: "Job search dashboard I built and use myself. It tracks outreach replies and applications from Gmail, finds new internships, and drafts follow-ups. Nothing sends without my approval.",
-    tools: "Python, Gmail API, Google Sheets API, MCP",
-    note: "Contacts on screen are made up.",
-    href: "https://github.com/zaidmajkhan/greenlit",
-  },
-  {
-    title: "PharmaSense",
-    status: "Complete",
-    shot: "plate",
-    alt: "",
-    body: "Drug reference and OTC guidance app with label scan, local drug cache, Claude-powered Ask AI, flashcards, and sodium and blood pressure flags. Claude calls run through a server proxy.",
-    tools: "Mobile, Claude API",
-    note: "A reference tool, not medical advice.",
-    href: "https://github.com/zaidmajkhan/PharmaSense",
-  },
-  {
-    title: "Supply Chain Ops Copilot",
-    status: "In progress",
-    shot: "rack",
-    alt: "Brass warehouse rack, partly filled with parcels",
-    body: "A Python agent for supply chain questions over 913,000 rows of retail sales data, with Claude tool use, read-only SQL, demand forecasting, reorder optimization, and Excel export.",
-    tools: "Python, Claude API, SQLite, FastAPI, PuLP",
-    note: "Data load and sample inventory are built. The agent, forecast, and reorder steps are next.",
-    href: "https://github.com/zaidmajkhan/supply-chain-copilot",
-  },
-];
+function Entry({ work }) {
+  return (
+    <article className="job" id={`work-${work.id}`}>
+      <div className="job-picture">
+        {work.film ? (
+          <GapFilm alt={work.alt} />
+        ) : (
+          <Shot name={work.shot} alt={work.alt}>
+            {work.phones ? <Phones /> : null}
+          </Shot>
+        )}
+        <div className="wrap job-title">
+          <p>
+            {work.kind}. <span className={work.status === "In progress" ? "shimmer" : ""}>{work.status}.</span>
+          </p>
+          <h3>{work.title}</h3>
+          <p>{work.line}</p>
+        </div>
+      </div>
+      <div className="wrap job-facts">
+        <div>
+          <h4>Problem</h4>
+          <p>{work.problem}</p>
+        </div>
+        <div>
+          <h4>What I did</h4>
+          <p>{work.did}</p>
+        </div>
+        <div>
+          <h4>{work.status.startsWith("In progress") ? "Next" : work.status.startsWith("Ongoing") ? "Where it stands" : "Result"}</h4>
+          <p>{work.result}</p>
+        </div>
+        <div className="job-more">
+          <p className="tools">{work.tools}</p>
+          <p className="job-links">
+            {work.page ? (
+              <a className="btn gloss track-cta" href={work.page} data-track={`Case ${work.title}`}>
+                Read the case study
+              </a>
+            ) : null}
+            {work.repo ? (
+              <More href={work.repo} name={`Repo ${work.title}`}>
+                Code
+              </More>
+            ) : null}
+            {work.site ? (
+              <More href={work.site} name={`Site ${work.title}`}>
+                Lab site
+              </More>
+            ) : null}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function Work() {
-  const root = useRef(null);
-
-  useEffect(() => {
-    const media = gsap.matchMedia(root);
-    media.add("(prefers-reduced-motion: no-preference) and (min-width: 901px)", () => {
-      gsap.utils.toArray(".scene").forEach((scene, i, all) => {
-        const plane = scene.querySelector(".shot");
-        gsap.fromTo(plane, { scale: 1.14 }, { scale: 1, ease: "none", scrollTrigger: { trigger: scene, start: "top bottom", end: "top top", scrub: true } });
-        if (i < all.length - 1)
-          gsap.to(scene.querySelector(".scene-dim"), { opacity: 0.72, ease: "none", scrollTrigger: { trigger: all[i + 1], start: "top bottom", end: "top top", scrub: true } });
-      });
-    });
-    return () => media.revert();
-  }, []);
-
   return (
-    <section id="building" className="work" ref={root}>
+    <section id="building" className="work">
       <div className="wrap work-head">
-        <Lines lines={["Selected work"]} />
+        <Lines lines={["Work"]} />
+        <p>Software, operations, and research. Three of these have full case studies with screens, decisions, and code.</p>
       </div>
-      {PROJECTS.map((project) => (
-        <article className="scene" key={project.title} data-shot={project.shot}>
-          <Shot name={project.shot} alt={project.alt}>
-            {project.shot === "plate" ? <Phones /> : null}
-          </Shot>
-          <div className="wrap scene-row">
-            <div className="scene-copy">
-              <h3>{project.title}</h3>
-              <p className={project.status === "In progress" ? "status shimmer" : "status"}>{project.status}</p>
-              <p>{project.body}</p>
-              <p className="tools">{project.tools}</p>
-              <p className="note">{project.note}</p>
-              <More href={project.href} name={`Repo ${project.title}`}>
-                View repo
-              </More>
-            </div>
-          </div>
-          <i className="scene-dim" aria-hidden="true" />
-        </article>
+      {WORK.map((work) => (
+        <Entry key={work.id} work={work} />
       ))}
       <p className="wrap work-foot">
         <More href={siteConfig.githubUrl} name="GitHub Building">

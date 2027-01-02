@@ -1,10 +1,11 @@
 import { Lines } from "./Text.jsx";
 
 const PLATES = [
-  ["Winner", "Engineering Academies Resume Challenge", "Fall 2025", "Sole winner across all 13 Texas A&M Engineering Academy campuses."],
+  ["Winner", "Engineering Academies Resume Challenge", "Fall 2025", "Sole winner across all 13 Texas A&M Engineering Academy campuses, representing Collin College."],
   ["Certified", "CPhT (PTCB) and Texas RPhT", "October 2025", "National PTCB exam and Texas State Board of Pharmacy registration."],
   ["Certified", "Nebius Agentic AI Builder", "August 2026", "Agentic AI builder certification."],
   ["Certified", "CITI / Huron IRB", "July 2026", "Human subjects training for ACE Lab research."],
+  ["Top 6%", "Wharton Global Investment Competition", "2023 to 2025", "Placed in the top 6% of 4,000 teams with the Founders Classical Academy Investment Club."],
 ];
 
 /* Thirteen campuses packed 4, 5, 4, with the winner in the middle */

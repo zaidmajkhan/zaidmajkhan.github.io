@@ -10,6 +10,12 @@ Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, sh
 - GSAP ScrollTrigger and Lenis for scroll, Motion for small state changes
 - Archivo, self-hosted
 
+## Content
+
+- All project, case study, and job text lives in [`src/data/work.js`](src/data/work.js). Keep it to facts from the repos and the resume.
+- Case studies are real pages: `work/greenlit/`, `work/pharmasense/`, `work/supply-chain-copilot/`. Each has its own `index.html` with its title and preview image.
+- Screens in `public/screens` and the phones use sample data only.
+
 ## How the page works
 
 - The opening, the broken track, and the rocket are 3D scenes rendered in Blender. The opening is a looping video. The other two are frame sequences in `public/film` that `src/components/Film.jsx` plays from scroll position.

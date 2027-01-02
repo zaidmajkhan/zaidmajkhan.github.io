@@ -32,8 +32,10 @@ export function holdScroll(hold) {
 export function goTo(id, immediate = false) {
   const target = document.getElementById(id);
   if (!target) return false;
-  if (lenis) lenis.scrollTo(target, { immediate, force: true, duration: 1.4 });
-  else target.scrollIntoView({ block: "start" });
+  if (lenis) {
+    lenis.resize(); // it measures the page on a delay, and a fresh page has just changed height
+    lenis.scrollTo(target, { immediate, force: true, duration: 1.4 });
+  } else target.scrollIntoView({ block: "start" });
   return true;
 }
 

@@ -3,4 +3,5 @@ import "@fontsource-variable/archivo/standard.css";
 import App from "./App.jsx";
 import "./index.css";
 
-createRoot(document.getElementById("root")).render(<App />);
+/* Case study pages set data-case on <body>; the home page does not */
+createRoot(document.getElementById("root")).render(<App caseId={document.body.dataset.case} />);

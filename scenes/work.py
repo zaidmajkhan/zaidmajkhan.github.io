@@ -46,7 +46,7 @@ def laptop(M):
     tp=slab(2.3,1.3,.01,.08,mat('tp',(.07,.095,.088),.28,1),.003); tp.location=(0,-1.36,.066); parts.append(tp)
     parent(parts,(0,0,.065),(0,0,0))
     lid=slab(W,Dp*.965,.07,.2,M['alu'],.02); bez=slab(W-.06,Dp*.965-.06,.012,.18,M['glass'],.003); bez.location.z=.036
-    sc=screen(W-.34,(W-.34)*.625,.07,img_mat('g','screens/greenlit2x.png',2.6),.0435); sc.location.y=.03
+    sc=screen(W-.34,(W-.34)*.625,.07,img_mat('g','greenlit2x.png',2.6),.0435); sc.location.y=.03
     a=math.radians(106); h=Dp*.965/2; e=parent([lid,bez,sc],(0,Dp/2-.05+ -math.cos(a)*-1*0+math.cos(math.pi-a)*h*1.0,.13+math.sin(a)*h),(a-0*math.pi,0,0))
     return e
 def phone(M,img,w=2.0,h=4.33):
@@ -99,6 +99,19 @@ def bowl(port):
     cogs(M,[(-4.6,6.8,2.9,2.3,26,'enamel',0),(-.9,6.8,1.3,1.5,17,'brassd',.1),(3.2,7.5,6.9,1.9,21,'enamel',.1)] if not port else [(-3.6,6.8,2.6,2.0,23,'enamel',0),(3.4,7,7.4,1.9,21,'enamel',.1)])
     c=camera((0,-17,4.8),(0,0,2.0),46,1.8,(0,-.5,1.5)); c.data.shift_x=.235 if not port else 0
     if port: c.data.lens=60
+def pulse(port):
+    S,M=base(); b=3.0; beat=[(0,0),(.9,0),(1.3,.34),(1.7,0),(2.1,0),(2.35,-.35),(2.75,2.9),(3.2,-1.15),(3.5,0),(4.1,0),(4.7,.62),(5.3,0),(5.9,0)]
+    pts=[]
+    for k in range(-3,4): pts+=[(x+k*5.9-1.6,0,b+z) for x,z in beat[:-1]]
+    P=resample(catmull(pts,10),.04)[0]; P=smooth(P,9); T,side,up=frames(P)
+    n=18; a=np.linspace(0,2*math.pi,n,endpoint=False); V=(P[:,None,:]+.075*(side[:,None,:]*np.cos(a)[None,:,None]+up[:,None,:]*np.sin(a)[None,:,None])).reshape(-1,3)
+    mesh('rod',V,[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(len(P)-1) for j in range(n)],M['brass'])
+    Q=resample(P,.50)[0]
+    for k,q in enumerate(Q): sphere(.215,M['enamel'] if k%7==3 else M['steel'],q)
+    for x in np.arange(-19,20,5.9): 
+        i=int(np.abs(P[:,0]-x-.0).argmin()); cyl((P[i,0],0,0),(P[i,0],0,P[i,2]),.06,M['brassd']); cyl((P[i,0],0,0),(P[i,0],0,.07),.2,M['brassd'])
+    cogs(M,[(-9.0,5.5,5.4,2.5,28,'enamel',.1),(8.4,6.5,6.4,2.3,26,'enamel',0),(11.9,6.5,4.3,1.5,17,'brassd',.1)] if not port else [(3.6,6.5,7.6,2.3,26,'enamel',0)])
+    lit(); c=camera((1.5,-17,4.0),(.6,0,3.35),50,2.0,(0,-.3,3))
 def ring():
     S,M=base(True,False); bpy.ops.mesh.primitive_torus_add(major_radius=2.0,minor_radius=.16,major_segments=160,minor_segments=40,rotation=(math.pi/2,0,0)); o=bpy.context.object; o.data.materials.append(M['brass'])
     for p in o.data.polygons: p.use_smooth=True
@@ -111,7 +124,7 @@ if __name__=='__main__':
     for j in jobs:
         nm,port=(j[:-1],True) if j.endswith('P') else (j,False)
         if nm.startswith('ph'): 
-            i=int(nm[2]); onephone(['screens/ps-list.png','screens/ps-home.png','screens/ps-drug.png'][i],[14,0,-14][i]); w,h,s=(300,540,16) if q=='t' else (700,1260,48); render(f'{j}_{q}.png',w,h,s); continue
+            i=int(nm[2]); onephone(['ps-list.png','ps-home.png','ps-drug.png'][i],[14,0,-14][i]); w,h,s=(300,540,16) if q=='t' else (700,1260,48); render(f'{j}_{q}.png',w,h,s); continue
         if nm.startswith('cog'):
             n,h,mm,px={'cogA':(36,.80,'enamel',1100),'cogB':(20,.80,'brassd',640),'cogC':(20,.80,'enamel',640)}[j]; cog(n,h,mm,0); render(f'{j}_f.png',px,px,24 if q=='t' else 70); continue
         if nm=='ring': ring(); render('ring_f.png',1000,1000,64); continue

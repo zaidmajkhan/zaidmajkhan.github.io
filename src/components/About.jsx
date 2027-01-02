@@ -1,22 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { calm, onProgress } from "../lib.js";
-import Film from "./Film.jsx";
-import { Digits, useSeen } from "./Text.jsx";
-
-/* The missing piece of track lands at 36% of the film */
-const FIXED_AT = 0.37;
+import { Digits, Lines, useSeen } from "./Text.jsx";
 
 const FACTS = [
   ["47%", "shorter patient waits at CVS"],
   ["3.8", "GPA, Engineering Honors"],
   ["13", "campuses, one resume winner"],
-];
-
-const NOW = [
-  ["Studying", "ISEN at Texas A&M", "Engineering Honors, Dec 2028"],
-  ["Researching", "ACE Lab", "Hypertension coaching data analysis and lab website admin"],
-  ["Building", "Supply Chain Ops Copilot", "In progress with Python, Claude API, and SQLite"],
-  ["Working", "CVS Health", "Certified Pharmacy Technician"],
 ];
 
 /**
@@ -54,34 +43,12 @@ function Gears() {
 }
 
 export default function About() {
-  const run = useRef(null);
-  const progress = useRef(0);
-  const [fixed, setFixed] = useState(false);
-
-  useEffect(
-    () =>
-      onProgress(run.current, { start: "top top", end: "bottom bottom" }, (p) => {
-        progress.current = p;
-        setFixed(p > FIXED_AT);
-      }),
-    [],
-  );
-
   return (
     <section id="about" className="about">
-      <div className="gap" ref={run}>
-        <div className="gap-stage">
-          <Film name="gap" count={64} progress={progress} still={0.9} />
-          <h2 className="wrap gap-title" data-fixed={fixed}>
-            <span>Systems that lose people </span>
-            <span>deserve better engineering.</span>
-          </h2>
-        </div>
-      </div>
-
       <div className="wrap story">
         <Gears />
         <div className="story-text">
+          <Lines lines={["Systems that lose people", "deserve better engineering."]} />
           <p>
             I grew up watching my family navigate a healthcare system that felt designed to lose people
             in the cracks, and I see those as problems an engineer can fix.
@@ -94,18 +61,6 @@ export default function About() {
           </p>
         </div>
       </div>
-
-      <dl className="wrap now">
-        {NOW.map(([verb, what, detail]) => (
-          <div key={verb}>
-            <dt>{verb}</dt>
-            <dd>
-              <b>{what}</b>
-              <span>{detail}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

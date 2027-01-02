@@ -30,7 +30,7 @@ export default function Hero({ onReady }) {
 
   /* Loader: at least 1.1s so the lights read as a moment, at most 6s on a slow line */
   useEffect(() => {
-    const quick = calm();
+    const quick = calm() || window.location.hash.length > 1;
     const started = performance.now();
     let raf = 0;
     let done = false;
@@ -111,9 +111,10 @@ export default function Hero({ onReady }) {
       </div>
 
       <div className="wrap hero-foot">
-        <p>
-          Industrial engineering at Texas A&amp;M. I find where systems lose people, then build the fix.
-        </p>
+        <div>
+          <p>Industrial engineering at Texas A&amp;M. I find where systems lose people, then build the fix.</p>
+          <p className="open-to">Open to Summer 2027 internships in applied AI, operations, SWE, and ISE.</p>
+        </div>
         <div className="actions">
           <a className="btn gloss track-cta" href="#building" data-track="See Work Hero">
             See my work

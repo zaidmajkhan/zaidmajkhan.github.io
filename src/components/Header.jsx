@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { Swap } from "./Text.jsx";
 
 const NAV = [
-  ["#about", "About"],
   ["#building", "Work"],
   ["#experience", "Experience"],
   ["#skills", "Skills"],
+  ["#about", "About"],
   ["#contact", "Contact"],
 ];
 
-export default function Header() {
+/** away: on a case study page, so links lead back to the home page. */
+export default function Header({ away: elsewhere = false }) {
+  const base = elsewhere ? "/" : "";
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
   const button = useRef(null);
@@ -46,17 +48,17 @@ export default function Header() {
   return (
     <header className="nav" data-open={open} data-away={away && !open}>
       <div className="wrap nav-row">
-        <a className="brand" href="#hero" aria-label="Zaid Khan, back to top">
+        <a className="brand" href={elsewhere ? "/" : "#hero"} aria-label={elsewhere ? "Zaid Khan, home" : "Zaid Khan, back to top"}>
           ZK
         </a>
         <nav aria-label="Primary" id="menu" onClick={() => setOpen(false)}>
           {NAV.map(([href, label]) => (
-            <a key={href} href={href}>
+            <a key={href} href={`${base}${href}`}>
               {label}
             </a>
           ))}
         </nav>
-        <a className="btn gloss track-cta" href="#contact" data-track="Request Resume Header" data-resume-request>
+        <a className="btn gloss track-cta" href={elsewhere ? "/#contact" : "#contact"} data-track="Request Resume Header" data-resume-request>
           Request resume
         </a>
         <button

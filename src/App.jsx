@@ -1,24 +1,19 @@
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
-import About from "./components/About.jsx";
-import Contact from "./components/Contact.jsx";
-import Experience from "./components/Experience.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
-import Hero from "./components/Hero.jsx";
-import Pool from "./components/Pool.jsx";
-import Proof from "./components/Proof.jsx";
 import Toast from "./components/Toast.jsx";
-import Work from "./components/Work.jsx";
 import { ScrollTrigger, goTo, holdScroll, startScroll, track } from "./lib.js";
 
-export default function App() {
+const Home = lazy(() => import("./pages/Home.jsx"));
+const Case = lazy(() => import("./pages/Case.jsx"));
+
+export default function App({ caseId }) {
   const [ready, setReady] = useState(false);
-  const onReady = useCallback(() => setReady(true), []);
 
   useEffect(() => startScroll(), []);
 
-  /* Hold the page until the lights are up, then honour a deep link */
+  /* Hold the page until it is ready, then honour a deep link */
   useEffect(() => {
     holdScroll(!ready);
     document.documentElement.dataset.ready = ready;
@@ -52,20 +47,12 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        <a className="skip-link" href="#about">
+        <a className="skip-link" href={caseId ? "#case" : "#building"}>
           Skip to content
         </a>
-        <Header />
-        <main id="main-content">
-          <Hero onReady={onReady} />
-          <About />
-          <Work />
-          <Experience />
-          <Pool />
-          <Proof />
-          <Contact />
-        </main>
-        <Footer />
+        <Header away={Boolean(caseId)} />
+        <Suspense fallback={null}>{caseId ? <Case id={caseId} onReady={setReady} /> : <Home onReady={setReady} />}</Suspense>
+        <Footer home={!caseId} />
         <Toast />
       </MotionConfig>
     </LazyMotion>
