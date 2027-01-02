@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger, calm, resting } from "../lib.js";
 import { createScenery } from "../scenery.js";
-import Air from "./Air.jsx";
 import { PhoneFan, Screen } from "./Figures.jsx";
 import { WORLDS } from "../worlds.js";
 
@@ -165,9 +164,7 @@ export default function Stage() {
             {front}
           </div>
         ))}
-        <Air world={name} />
       </div>
-      <Air world={name} front />
       <nav className="rail" aria-label="Places on this page">
         {WORLDS.map(({ id, name: section, world }) => (
           <a key={id} href={`#${id}`} data-on={world.startsWith(name)}>

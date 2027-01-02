@@ -14,7 +14,7 @@ uniform sampler2D picA, farA, picB, farB;
 uniform vec4 fitA, fitB;
 uniform vec3 softA, softB;
 uniform vec2 look;
-uniform float pushA, pushB, mixed, hasA, time;
+uniform float pushA, pushB, mixed, hasA;
 
 /* How out of focus this part of the screen is: the side the text is on, or the lower part on phones */
 float focus(vec3 soft) {
@@ -51,9 +51,7 @@ vec3 place(sampler2D pic, sampler2D depth, vec4 fit, float push, vec3 soft, out 
     vec3 b = textureLod(pic, spot + r, lod).rgb + textureLod(pic, spot - r, lod).rgb + textureLod(pic, spot + vec2(r.x, -r.y), lod).rgb + textureLod(pic, spot + vec2(-r.x, r.y), lod).rgb;
     c = mix(c, b * 0.25, smoothstep(0.0, 0.3, blur));
   }
-  /* Lights breathe a little */
-  float light = dot(c, vec3(0.21, 0.72, 0.07));
-  return c * (1.0 + smoothstep(0.66, 1.0, light) * 0.07 * sin(time * 1.2 + spot.x * 9.0));
+  return c;
 }
 
 void main() {
@@ -64,7 +62,12 @@ void main() {
   vec3 a = hasA > 0.5 && m < 1.0 ? place(picA, farA, fitA, pushA, softA, nearA) : vec3(0.0);
   float shade = 1.0 - 0.34 * smoothstep(0.24, 0.0, v.y) - 0.42 * smoothstep(0.7, 1.0, v.y);
   float cover = mix(m, 1.0, hasA);
-  color = vec4(mix(a * hasA, b, m) * shade, cover);
+  vec3 c = mix(a * hasA, b, m) * shade;
+  /* One quiet grade for every place, so they read as a set */
+  float grey = dot(c, vec3(0.21, 0.72, 0.07));
+  c = mix(vec3(grey), c, 0.62);
+  c = c / (1.0 + max(grey - 0.35, 0.0) * 0.9) * 0.92;
+  color = vec4(c, cover);
 }`;
 
 function program(gl) {
@@ -100,7 +103,7 @@ export function createScenery(canvas, places) {
   gl.vertexAttribPointer(gl.getAttribLocation(made, "p"), 2, gl.FLOAT, false, 0, 0);
   const at = (name) => gl.getUniformLocation(made, name);
   const spots = Object.fromEntries(
-    ["picA", "farA", "picB", "farB", "fitA", "fitB", "softA", "softB", "look", "pushA", "pushB", "mixed", "hasA", "time"].map((name) => [name, at(name)]),
+    ["picA", "farA", "picB", "farB", "fitA", "fitB", "softA", "softB", "look", "pushA", "pushB", "mixed", "hasA"].map((name) => [name, at(name)]),
   );
   ["picA", "farA", "picB", "farB"].forEach((name, unit) => gl.uniform1i(spots[name], unit));
 
@@ -183,7 +186,7 @@ export function createScenery(canvas, places) {
   }
 
   /** top: the place dissolving in. mixed: how far along it is. push: how far the camera has moved into each. soft: how far each is out of focus. */
-  function draw({ top, mixed, push, soft, look, time, dt }) {
+  function draw({ top, mixed, push, soft, look, dt }) {
     const b = shelf[top];
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -206,7 +209,6 @@ export function createScenery(canvas, places) {
       gl.uniform3f(spots.softA, ...lens(top - 1, soft));
     }
     gl.uniform2f(spots.look, look.x, look.y);
-    gl.uniform1f(spots.time, time);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 

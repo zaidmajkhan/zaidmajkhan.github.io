@@ -8,7 +8,7 @@ function Screens({ screens, title }) {
       <div className={screens.phones ? "phone-row" : "desk-rows"}>
         {screens.items.map(([file, name, text], i) => (
           <figure key={file}>
-            <div className="screen">
+            <div className="screen" tabIndex={0} role="group" aria-label="Screenshot">
               <img
                 src={`/screens/${file}.webp`}
                 alt={`${title}, ${name}`}
@@ -19,7 +19,7 @@ function Screens({ screens, title }) {
               />
             </div>
             <figcaption>
-              <h3>{name}</h3>
+              <b>{name}</b>
               <p>{text}</p>
             </figcaption>
           </figure>

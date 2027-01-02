@@ -7,11 +7,10 @@ import StarMap from "./StarMap.jsx";
 const LINKS = [
   ["linkedin", "LinkedIn", siteConfig.linkedinUrl],
   ["github", "GitHub", siteConfig.githubUrl],
-  ["mail", "Email me", `mailto:${siteConfig.contactEmail}`],
-  ["resume", "Ask for my resume", "#contact"],
+  ["mail", "Email", `mailto:${siteConfig.contactEmail}`],
 ];
 
-/** The opening is the game's Director: every section is a place on the map, and my card sits in the corner. */
+/** The opening is the game's Director: every section is a place on the map, with who I am along the bottom. */
 export default function Hero({ onReady }) {
   const root = useRef(null);
   const [lit, setLit] = useState(false);
@@ -42,39 +41,27 @@ export default function Hero({ onReady }) {
       </div>
       <div className="wrap hero-front">
         <div className="intro">
-          <header>
-            <Mark />
-            <h1>
-              <span className="sr">Zaid Khan. </span>I find where systems lose people, then build the fix
-            </h1>
-          </header>
-          <p>Industrial engineering at Texas A&amp;M, 3.8 GPA. Undergraduate researcher and certified pharmacy technician.</p>
-          <p className="open-to">Open to Summer 2027 internships in applied AI, operations, SWE, and ISE</p>
-          <a className="select track-cta" href="#building" data-track="See Work Hero">
-            See my work
-          </a>
+          <h1>
+            <span className="sr">Zaid Khan. </span>I find where systems lose people, then build the fix.
+          </h1>
+          <p>Open to Summer 2027 internships in applied AI, operations, SWE, and ISE.</p>
         </div>
-        <ul className="hexes">
+        <a className="btn gloss track-cta" href="#building" data-track="See Work Hero">
+          See my work
+        </a>
+        <ul className="links">
           {LINKS.map(([icon, name, href]) => (
-            <li key={icon} data-icon={icon}>
-              <a
-                href={href}
-                className="track-cta"
-                data-track={`${name} Hero`}
-                {...(icon === "resume" ? { "data-resume-request": true } : {})}
-                {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-              >
-                <svg viewBox="-50 -50 100 100" aria-hidden="true">
-                  {icon === "resume" ? <path d="M0-46L46 0L0 46L-46 0Z" /> : <path d="M0-44L38-22V22L0 44L-38 22V-22Z" />}
-                </svg>
+            <li key={icon}>
+              <a href={href} className="track-cta" data-track={`${name} Hero`} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
                 <Icon name={icon} />
-                <span>{name}</span>
+                {name}
               </a>
             </li>
           ))}
         </ul>
         <button type="button" className="rest" onClick={() => setPlaying(!playing)}>
-          {playing ? "Pause the motion" : "Start the motion"}
+          <Icon name={playing ? "pause" : "play"} />
+          {playing ? "Pause motion" : "Play motion"}
         </button>
       </div>
     </section>

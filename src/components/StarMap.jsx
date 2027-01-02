@@ -26,7 +26,6 @@ function Lines() {
         {[18, 33.75, 54, 72].map((y) => (
           <path key={y} d={`M0 ${y}H160`} />
         ))}
-        <path className="scratch" d="M26 12L36 17M30 11L41 15M17 42L26 35M18 44L28 36.500M112 78L121 73M128 9L134 13" />
       </svg>
       <svg className="map-halo" viewBox="-200 -200 400 400" aria-hidden="true">
         <circle r="66" />
@@ -55,7 +54,6 @@ function Lines() {
       <i className="map-beam" aria-hidden="true" />
       <i className="map-vignette" aria-hidden="true" />
       <i className="map-grain" aria-hidden="true" />
-      <i className="map-frame" aria-hidden="true" />
     </>
   );
 }
@@ -68,7 +66,6 @@ function Tip({ world }) {
         <>
           <header>
             <b>{world.name}</b>
-            <span>{world.world}</span>
           </header>
           <p>{world.tip[0]}</p>
           {world.tip.length > 1 ? (
@@ -78,7 +75,6 @@ function Tip({ world }) {
               ))}
             </ul>
           ) : null}
-          <footer>Select</footer>
         </>
       ) : null}
     </div>
@@ -199,7 +195,7 @@ export default function StarMap({ onPick, here = "", label }) {
       <Lines />
       <nav aria-label={label}>
         <ul>
-          {WORLDS.map(({ id, name, world, wide, phone, disc, spire, lead }, i) => (
+          {WORLDS.map(({ id, name, wide, phone, disc, spire, lead }, i) => (
             <li
               key={id}
               data-here={here === id}
@@ -232,7 +228,6 @@ export default function StarMap({ onPick, here = "", label }) {
                 <i className="orb">{disc || spire ? <img src={`/map/${disc ?? "spire"}.webp`} alt="" /> : null}</i>
                 <span className="label">
                   <b>{name}</b>
-                  <small>{world}</small>
                 </span>
               </a>
             </li>

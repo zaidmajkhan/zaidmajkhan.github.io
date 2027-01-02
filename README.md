@@ -18,10 +18,10 @@ Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, sh
 
 ## How the page works
 
-- The opening is a map built like the Director in Destiny 2. `src/components/StarMap.jsx` lays it out, `src/planets.js` draws the turning planets with WebGL, and `src/worlds.js` holds every place on it. Picking one flies to that section.
+- The opening is a map, inspired by the Director in Destiny 2. `src/components/StarMap.jsx` lays it out, `src/planets.js` draws the turning planets with WebGL, and `src/worlds.js` holds every place on it. Picking one flies to that section.
 - Every section sits in a real place from the game. Sections name theirs with `data-shot`, and it dissolves in as the section scrolls up. `src/components/Stage.jsx` runs this.
 - `src/scenery.js` draws those places. Each picture in `public/places` has a depth map beside it, so near things move further than far ones. Where WebGL would be slow, the page shows plain pictures.
-- Reduced motion turns off the weather, the flights, and the movement, and every section still reads.
+- Reduced motion turns off the movement and the fades, and every section still reads.
 
 ## Develop
 

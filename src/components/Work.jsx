@@ -4,6 +4,11 @@ import More from "./More.jsx";
 import Sheet, { Stats } from "./Sheet.jsx";
 
 const SHOT = { greenlit: "neomuna", pharmasense: "europa", cvs: "mercury", hypercoach: "edz", "supply-chain": "cosmodrome" };
+/* On phones the app sits in the page, above its text */
+const APP = {
+  greenlit: ["/screens/greenlit-apps.webp", "The Greenlit dashboard, listing job applications by stage"],
+  pharmasense: ["/screens/ps-home.webp", "The PharmaSense home screen, showing today's sodium"],
+};
 const FIGURE = { cvs: <Waits />, "supply-chain": <Stages /> };
 
 function Project({ work }) {
@@ -40,6 +45,7 @@ export default function Work() {
       <h2 className="sr">Work</h2>
       {WORK.map((work) => (
         <article className="wrap lead" id={`work-${work.id}`} data-shot={SHOT[work.id]} key={work.id}>
+          {APP[work.id] ? <img className={`inline-app inline-${work.id}`} src={APP[work.id][0]} alt={APP[work.id][1]} loading="lazy" decoding="async" /> : null}
           <Project work={work} />
         </article>
       ))}
