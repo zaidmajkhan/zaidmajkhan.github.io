@@ -75,7 +75,7 @@ export default function Header({ away: elsewhere = false }) {
     <>
       <header className="nav" data-open={open} data-away={away && !open} data-solid={solid}>
         <div className="wrap nav-row">
-          <a className="brand" href={elsewhere ? "/" : "#hero"} aria-label={elsewhere ? "Zaid Khan, home" : "Zaid Khan, back to top"}>
+          <a className="brand" href={elsewhere ? "/" : "#hero"}>
             <Mark />
             <span>
               <b>Zaid Khan</b>
@@ -90,7 +90,7 @@ export default function Header({ away: elsewhere = false }) {
             ))}
             {elsewhere ? null : (
               <button type="button" className="map-button" onClick={() => setMap(true)}>
-                Star map
+                Map
               </button>
             )}
           </nav>
