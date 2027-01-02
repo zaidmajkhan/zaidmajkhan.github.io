@@ -3,7 +3,7 @@ import { ScrollTrigger, calm, resting } from "../lib.js";
 import { createScenery } from "../scenery.js";
 import Air from "./Air.jsx";
 import { PhoneFan, Screen } from "./Figures.jsx";
-import { Swap } from "./Text.jsx";
+import { WORLDS } from "../worlds.js";
 
 /* Each place: the name sections use in data-shot, what the marker says, the part of the picture to keep in view,
    which side its text is on (-1 left, 1 right, 0 all of it),
@@ -13,12 +13,12 @@ const PLACES = [
   { pic: "europa", name: "Europa", focus: 0.6, text: -1, front: <PhoneFan key="f" /> },
   { pic: "mercury", name: "Mercury", focus: 0.55, text: -1 },
   { pic: "edz", name: "EDZ", focus: 0.66, text: -1 },
-  { pic: "cosmodrome", name: "Cosmodrome", focus: 0.42, text: 1 },
+  { pic: "cosmodrome", name: "Cosmodrome", focus: 0.58, text: -1 },
   { pic: "titan", name: "Titan", focus: 0.62, text: -1 },
-  { pic: "moon", name: "The Moon", focus: 0.5, text: 0 },
-  { pic: "city", name: "The Last City", focus: 0.52, text: 1 },
-  { pic: "dreaming", name: "Dreaming City", focus: 0.5, text: 0 },
-  { pic: "garden", name: "Infinite Forest", focus: 0.4, text: 1 },
+  { pic: "moon", name: "The Moon", focus: 0.5, text: -1 },
+  { pic: "city", name: "The Last City", focus: 0.52, text: -1 },
+  { pic: "dreaming", name: "Dreaming City", focus: 0.5, text: -1 },
+  { pic: "garden", name: "Infinite Forest", focus: 0.6, text: -1 },
 ];
 const HOME = "Orbit";
 
@@ -50,9 +50,13 @@ export default function Stage() {
     const opening = document.querySelector(".hero-shot");
     const still = calm();
     const scenery = still ? null : createScenery(canvas.current, PLACES);
-    const view = { top: 0, mixed: 0, push: PLACES.map(() => 0), soft: PLACES.map(() => 0) };
-    const panels = sections.map((section) => section.querySelector("[data-land]"));
+    const view = { top: 0, mixed: 0, push: PLACES.map(() => 0.03), soft: PLACES.map(() => 0.7) };
     setFlat(!scenery);
+    /* Fetch every place early, so jumping across the page never lands on a blank one */
+    const early = window.setTimeout(() => {
+      const shape = window.innerWidth < window.innerHeight ? "-tall" : "";
+      PLACES.forEach(({ pic }) => (new Image().src = `/places/${pic}${shape}.webp`));
+    }, 2500);
 
     const update = () => {
       const h = window.innerHeight;
@@ -80,14 +84,6 @@ export default function Stage() {
         if (state !== "on") return;
         const gone = scenery && shown[i + 1] > 0 ? 1 - shown[i + 1] : 1;
         shot.style.opacity = (ease(shown[i]) * ease(gone)).toFixed(3);
-        const run = Math.max(h, (tops[i + 1] ?? tops[i] + sections[i].offsetHeight) - tops[i]);
-        const along = clamp((h * 0.98 - tops[i]) / (run + h * 0.6));
-        /* The camera pulls focus from the scenery to the text, and back */
-        const box = panels[i].getBoundingClientRect();
-        view.soft[i] = ease(clamp((h * 0.9 - box.top) / (h * 0.5))) * ease(clamp((box.bottom - h * 0.08) / (h * 0.34)));
-        shot.style.setProperty("--soft", view.soft[i].toFixed(3));
-        view.push[i] = 0.02 + along * 0.13;
-        shot.style.setProperty("--push", still ? "1" : (1 + along * 0.08).toFixed(4));
         shot.style.setProperty("--in", ease(shown[i]).toFixed(3));
       });
     };
@@ -145,6 +141,7 @@ export default function Stage() {
     update();
     return () => {
       trigger.kill();
+      window.clearTimeout(early);
       cancelAnimationFrame(raf);
       size.disconnect();
       scenery?.end();
@@ -171,9 +168,13 @@ export default function Stage() {
         <Air world={name} />
       </div>
       <Air world={name} front />
-      <button type="button" className="where" onClick={() => window.dispatchEvent(new Event("open-map"))} aria-label={`Open the star map. You are at ${name}.`}>
-        <Swap>{name}</Swap>
-      </button>
+      <nav className="rail" aria-label="Places on this page">
+        {WORLDS.map(({ id, name: section, world }) => (
+          <a key={id} href={`#${id}`} data-on={world.startsWith(name)}>
+            <span>{section}</span>
+          </a>
+        ))}
+      </nav>
     </>
   );
 }

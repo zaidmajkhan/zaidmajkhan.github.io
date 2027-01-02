@@ -3,7 +3,8 @@ import { AnimatePresence, m } from "motion/react";
 import siteConfig from "../config/siteConfig.js";
 import { calm, track } from "../lib.js";
 import Icon, { IconSwap } from "./Icon.jsx";
-import { Lines, Swap } from "./Text.jsx";
+import Sheet from "./Sheet.jsx";
+import { Swap } from "./Text.jsx";
 import { toast } from "./Toast.jsx";
 
 const REASONS = [
@@ -188,120 +189,118 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="contact" data-shot="garden">
-      <div className="wrap contact-row">
-        <div className="glass contact-panel" data-land="">
-          <Lines lines={["Let\u2019s talk", "internships."]} />
-          <p className="contact-lede">Summer 2027 applied AI, operations, SWE, and ISE. Weekday replies within 24h.</p>
-
-          <div id="contact-form" ref={shell} className="form-shell">
-            <AnimatePresence mode="wait" initial={false}>
-              {status === "sent" ? (
-                <m.div key="sent" className="sent" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                  <span className="sent-check">
-                    <Icon name="check" />
-                  </span>
-                  <h3>Sent. Thank you.</h3>
-                  <p>I&apos;ll reply to the email you gave.</p>
-                  <button type="button" className="textlink" onClick={() => setStatus("idle")}>
-                    Send another
-                  </button>
-                </m.div>
-              ) : (
-                <m.form key="form" ref={form} noValidate onSubmit={onSubmit} exit={{ opacity: 0, filter: "blur(6px)" }} transition={{ duration: 0.2 }}>
-                  <fieldset className="reasons">
-                    <legend className="sr">What do you need?</legend>
-                    {REASONS.map((item) => (
-                      <label key={item.value}>
-                        <input
-                          type="radio"
-                          name="reason"
-                          value={item.value}
-                          checked={reason === item.value}
-                          onChange={() => {
-                            setReason(item.value);
-                            setErrors({});
-                            setStatus("idle");
-                          }}
-                        />
-                        <span className="tick">
-                          <Icon name="check" />
-                        </span>
-                        {item.label}
-                      </label>
-                    ))}
-                  </fieldset>
-                  <div className="pair">
-                    <Field label="Name" error={errors.name} tries={tries}>
-                      <input autoComplete="name" {...bind("name")} />
-                    </Field>
-                    <Field label="Email" error={errors.from} tries={tries}>
-                      <input type="email" autoComplete="email" {...bind("from")} />
-                    </Field>
-                  </div>
-                  <Field label={resume ? "Company" : "Company (optional)"} error={errors.company} tries={tries}>
-                    <input autoComplete="organization" {...bind("company")} />
+    <section id="contact" className="wrap lead contact" data-shot="garden">
+      <Sheet kind="Contact" title={"Let\u2019s talk internships"} line="Summer 2027 applied AI, operations, SWE, and ISE. Weekday replies within 24h.">
+        <div id="contact-form" ref={shell} className="form-shell">
+          <AnimatePresence mode="wait" initial={false}>
+            {status === "sent" ? (
+              <m.div key="sent" className="sent" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <span className="sent-check">
+                  <Icon name="check" />
+                </span>
+                <h3>Sent. Thank you.</h3>
+                <p>I&apos;ll reply to the email you gave.</p>
+                <button type="button" className="textlink" onClick={() => setStatus("idle")}>
+                  Send another
+                </button>
+              </m.div>
+            ) : (
+              <m.form key="form" ref={form} noValidate onSubmit={onSubmit} exit={{ opacity: 0, filter: "blur(6px)" }} transition={{ duration: 0.2 }}>
+                <fieldset className="reasons">
+                  <legend className="sr">What do you need?</legend>
+                  {REASONS.map((item) => (
+                    <label key={item.value}>
+                      <input
+                        type="radio"
+                        name="reason"
+                        value={item.value}
+                        checked={reason === item.value}
+                        onChange={() => {
+                          setReason(item.value);
+                          setErrors({});
+                          setStatus("idle");
+                        }}
+                      />
+                      <span className="tick">
+                        <Icon name="check" />
+                      </span>
+                      {item.label}
+                    </label>
+                  ))}
+                </fieldset>
+                <div className="pair">
+                  <Field label="Name" error={errors.name} tries={tries}>
+                    <input autoComplete="name" {...bind("name")} />
                   </Field>
-                  <div className="note-wrap">
-                    <Field label={resume ? "Note (optional)" : "Message"} error={errors.note} tries={tries}>
-                      <textarea rows="3" maxLength={1000} {...bind("note")} />
-                      {ghost ? (
-                        <span className="ghost" aria-hidden="true">
-                          {ghost.split(/(\s+)/).map((word, i) => (
-                            <span key={`${word}-${i}`} style={{ "--i": Math.min(i, 24) }}>
-                              {word}
-                            </span>
-                          ))}
-                        </span>
-                      ) : null}
-                    </Field>
-                    {fields.note ? (
-                      <button type="button" className="clear" onClick={clearNote} aria-label="Clear the message">
-                        <Icon name="close" />
-                      </button>
+                  <Field label="Email" error={errors.from} tries={tries}>
+                    <input type="email" autoComplete="email" {...bind("from")} />
+                  </Field>
+                </div>
+                <Field label={resume ? "Company" : "Company (optional)"} error={errors.company} tries={tries}>
+                  <input autoComplete="organization" {...bind("company")} />
+                </Field>
+                <div className="note-wrap">
+                  <Field label={resume ? "Note (optional)" : "Message"} error={errors.note} tries={tries}>
+                    <textarea rows="3" maxLength={1000} {...bind("note")} />
+                    {ghost ? (
+                      <span className="ghost" aria-hidden="true">
+                        {ghost.split(/(\s+)/).map((word, i) => (
+                          <span key={`${word}-${i}`} style={{ "--i": Math.min(i, 24) }}>
+                            {word}
+                          </span>
+                        ))}
+                      </span>
                     ) : null}
-                  </div>
-                  <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
-                  <button type="submit" className="btn gloss wide" disabled={status === "sending"}>
-                    <Swap id={`${status === "sending"}-${resume}`}>
-                      {status === "sending" ? <span className="shimmer dark">Sending…</span> : resume ? "Request resume" : "Send message"}
-                    </Swap>
-                  </button>
-                  {status === "drafted" || status === "failed" ? (
-                    <p className="fallback" role="status">
-                      {status === "failed" ? "That didn\u2019t send. " : "Your email app should open. Press send there. "}
-                      <a href={draft.href}>Open email</a> or{" "}
-                      <button type="button" className="textlink" onClick={() => copy(`To: ${email}\nSubject: ${draft.subject}\n\n${draft.body}`, "Message copied")}>
-                        copy the message
-                      </button>
-                      .
-                    </p>
+                  </Field>
+                  {fields.note ? (
+                    <button type="button" className="clear" onClick={clearNote} aria-label="Clear the message">
+                      <Icon name="close" />
+                    </button>
                   ) : null}
-                </m.form>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <div className="reach">
-            <button type="button" className="email" onClick={copyEmail}>
-              <IconSwap on={copied} from="copy" to="check" />
-              {email}
-            </button>
-            <p className="dock">
-              <a className="track-cta" href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" data-track="LinkedIn Contact Card" aria-label="LinkedIn">
-                <Icon name="linkedin" />
-              </a>
-              <a className="track-cta" href={siteConfig.githubUrl} target="_blank" rel="noreferrer" data-track="GitHub Contact Card" aria-label="GitHub">
-                <Icon name="github" />
-              </a>
-              <a className="track-cta" href={`mailto:${email}`} data-track="Email Contact Card" aria-label="Open an email to Zaid">
-                <Icon name="mail" />
-              </a>
-            </p>
-          </div>
-
+                </div>
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
+                <button type="submit" className="btn gloss wide" disabled={status === "sending"}>
+                  <Swap id={`${status === "sending"}-${resume}`}>
+                    {status === "sending" ? <span className="shimmer dark">Sending…</span> : resume ? "Request resume" : "Send message"}
+                  </Swap>
+                </button>
+                {status === "drafted" || status === "failed" ? (
+                  <p className="fallback" role="status">
+                    {status === "failed" ? "That didn\u2019t send. " : "Your email app should open. Press send there. "}
+                    <a href={draft.href}>Open email</a> or{" "}
+                    <button
+                      type="button"
+                      className="textlink"
+                      onClick={() => copy(`To: ${email}\nSubject: ${draft.subject}\n\n${draft.body}`, "Message copied")}
+                    >
+                      copy the message
+                    </button>
+                    .
+                  </p>
+                ) : null}
+              </m.form>
+            )}
+          </AnimatePresence>
         </div>
-      </div>
+
+        <div className="reach">
+          <button type="button" className="email" onClick={copyEmail}>
+            <IconSwap on={copied} from="copy" to="check" />
+            {email}
+          </button>
+          <p className="dock">
+            <a className="track-cta" href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" data-track="LinkedIn Contact Card" aria-label="LinkedIn">
+              <Icon name="linkedin" />
+            </a>
+            <a className="track-cta" href={siteConfig.githubUrl} target="_blank" rel="noreferrer" data-track="GitHub Contact Card" aria-label="GitHub">
+              <Icon name="github" />
+            </a>
+            <a className="track-cta" href={`mailto:${email}`} data-track="Email Contact Card" aria-label="Open an email to Zaid">
+              <Icon name="mail" />
+            </a>
+          </p>
+        </div>
+      </Sheet>
     </section>
   );
 }

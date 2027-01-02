@@ -78,9 +78,9 @@ export const WORLDS = [
     id: "about",
     name: "About me",
     world: "The Last City",
-    wide: [50, 37.5, 5.6],
+    wide: [50, 37.5, 5.2],
     phone: [50, 33, 10.5],
-    disc: "me",
+    ball: { skin: "traveler", glow: [0.96, 0.9, 1], tilt: 0 },
     tip: ["Why I build for people that systems lose"],
   },
   {
