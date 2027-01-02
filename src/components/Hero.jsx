@@ -2,9 +2,9 @@ import siteConfig from "../config/siteConfig.js";
 import HeroVideo from "./HeroVideo.jsx";
 
 const STATS = [
-  ["47%", "shorter patient waits at CVS"],
-  ["3.8", "GPA, Engineering Honors"],
-  ["13", "campuses, one Resume Challenge winner"],
+  ["3.8", "GPA"],
+  ["47%", "Wait time cut at CVS"],
+  ["CPhT", "Certified"],
 ];
 
 export default function Hero() {
@@ -25,10 +25,10 @@ export default function Hero() {
               <a className="btn gold track-cta" href="#building" data-track="See Work Hero">
                 See my work
               </a>
-              <a className="btn glass track-cta" href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" data-track="LinkedIn Hero">
+              <a className="btn line track-cta" href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" data-track="LinkedIn Hero">
                 LinkedIn
               </a>
-              <a className="btn glass track-cta" href={siteConfig.githubUrl} target="_blank" rel="noreferrer" data-track="GitHub Hero">
+              <a className="btn line track-cta" href={siteConfig.githubUrl} target="_blank" rel="noreferrer" data-track="GitHub Hero">
                 GitHub
               </a>
             </p>

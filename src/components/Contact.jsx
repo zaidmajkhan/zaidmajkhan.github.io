@@ -1,3 +1,4 @@
+import Head from "./Head.jsx";
 import { useEffect, useState } from "react";
 import siteConfig from "../config/siteConfig.js";
 
@@ -120,10 +121,11 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="contact">
-      <div className="wrap contact-grid">
+    <section id="contact" className="contact block">
+      <div className="wrap">
+        <Head n="06" label="Contact" title="Let's talk internships." />
+        <div className="contact-grid">
         <div data-reveal>
-          <h2>Let&apos;s talk internships.</h2>
           <p>Summer 2027 applied AI, operations, SWE, and ISE. Weekday replies within 24h.</p>
           <p className="contact-links">
             {[
@@ -189,7 +191,7 @@ export default function Contact() {
                 <textarea rows="3" required={!resume} maxLength={1000} {...bind("note")} />
               </label>
               <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
-              <button type="submit" className="btn gold" disabled={status === "sending"}>
+              <button type="submit" className="btn solid" disabled={status === "sending"}>
                 {status === "sending" ? "Sending…" : resume ? "Request resume" : "Send message"}
               </button>
               {status === "drafted" || status === "failed" ? (
@@ -204,6 +206,7 @@ export default function Contact() {
               ) : null}
             </form>
           )}
+        </div>
         </div>
       </div>
     </section>

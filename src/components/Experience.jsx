@@ -1,3 +1,6 @@
+import { useEffect, useRef, useState } from "react";
+import Head from "./Head.jsx";
+
 const RUNGS = [
   { date: "Jul 2026 to Now", title: "ACE Lab, Texas A&M", role: "Undergraduate Researcher", body: "Analyzed research data and supported lab operations.", link: "https://acelab.tamu.edu" },
   { date: "Jul 2026 to Dec 2026", title: "Human Factors & Cognitive Systems Lab", role: "Research Volunteer", body: "Collected and analyzed study data." },
@@ -8,30 +11,51 @@ const RUNGS = [
 ];
 
 export default function Experience() {
+  const list = useRef(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const items = [...list.current.children];
+    const onScroll = () => {
+      const line = window.innerHeight * 0.5;
+      let current = 0;
+      items.forEach((item, i) => {
+        if (item.getBoundingClientRect().top < line) current = i;
+      });
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <section id="experience" className="block climb">
+    <section id="experience" className="block">
       <div className="wrap">
-        <h2 data-reveal>The climb so far</h2>
-        <div className="ladder">
-          <div className="rails" aria-hidden="true">
-            <i className="climb-fill" />
-            <i className="rungs" />
+        <Head n="03" label="Experience" title="Research labs, pharmacy floors, shipped software." />
+        <div className="cols">
+          <div className="cols-side climb" aria-hidden="true">
+            <div className="climb-box">
+              <div className="rungs">
+                {RUNGS.map((rung, i) => (
+                  <i key={rung.title} className={i === active ? "on" : ""} />
+                ))}
+              </div>
+              <b>{RUNGS[active].date.match(/\d{4}/)[0]}</b>
+            </div>
           </div>
-          <ol>
-            {RUNGS.map((rung) => (
-              <li key={rung.title} data-reveal>
-                <span className="year" aria-hidden="true">{rung.date.match(/\d{4}/)[0]}</span>
-                <article>
-                  <small>{rung.date}</small>
-                  <h3>{rung.title}</h3>
-                  <b>{rung.role}</b>
-                  <p>{rung.body}</p>
-                  {rung.link ? (
-                    <a className="arrow" href={rung.link} target="_blank" rel="noreferrer">
-                      Lab site
-                    </a>
-                  ) : null}
-                </article>
+          <ol ref={list} className="timeline">
+            {RUNGS.map((rung, i) => (
+              <li key={rung.title} className={i === active ? "on" : ""}>
+                <span className="label">{rung.date}</span>
+                <h3>{rung.title}</h3>
+                <b>{rung.role}</b>
+                <p>{rung.body}</p>
+                {rung.link ? (
+                  <a className="arrow" href={rung.link} target="_blank" rel="noreferrer">
+                    Lab site
+                  </a>
+                ) : null}
               </li>
             ))}
           </ol>

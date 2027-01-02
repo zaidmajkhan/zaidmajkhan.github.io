@@ -5,7 +5,6 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} Zaid Khan · Dallas, TX</span>
         <a href="#hero">Back to top ↑</a>
       </p>
-      <div aria-hidden="true">Zaid Khan</div>
     </footer>
   );
 }

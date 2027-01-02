@@ -6,7 +6,6 @@ import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import Intro from "./components/Intro.jsx";
-import Marquee from "./components/Marquee.jsx";
 import Pool from "./components/Pool.jsx";
 import Proof from "./components/Proof.jsx";
 import Work from "./components/Work.jsx";
@@ -50,15 +49,9 @@ export default function App() {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.utils.toArray("[data-reveal]").forEach((el) => {
-        gsap.from(el, { y: 60, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+        gsap.from(el, { y: 28, autoAlpha: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
-      gsap.fromTo(
-        ".statement .w",
-        { opacity: 0.14 },
-        { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".statement", start: "top 82%", end: "bottom 50%", scrub: true } },
-      );
       gsap.to(".hero-copy", { yPercent: -12, opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-      gsap.fromTo(".climb-fill", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".ladder", start: "top 65%", end: "bottom 65%", scrub: true } });
     });
     gsap.to(".nav-progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
     return () => media.revert();
@@ -73,7 +66,6 @@ export default function App() {
       <Header />
       <main id="main-content">
         <Hero />
-        <Marquee />
         <About />
         <Work />
         <Experience />

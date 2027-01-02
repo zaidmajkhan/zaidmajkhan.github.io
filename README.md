@@ -9,8 +9,7 @@ Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, a 
 - React 19 and Vite 6, plain CSS
 
 - Hero video of a cargo train
-- GSAP and Lenis motion: video loader, stacked project cards, ladder, pool
-- SpotlightCard from React Bits
+- GSAP and Lenis motion: video loader, ladder, pool
 - Figtree and Newsreader typography
 - Cream, forest, gold, and water palette
 

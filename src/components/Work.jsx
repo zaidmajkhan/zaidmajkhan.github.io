@@ -1,3 +1,4 @@
+import Head from "./Head.jsx";
 import siteConfig from "../config/siteConfig.js";
 
 function GreenlitArt() {
@@ -84,7 +85,6 @@ const PROJECTS = [
     tags: ["Python", "Gmail API", "Google Sheets API", "MCP"],
     href: "https://github.com/zaidmajkhan/greenlit",
     Art: GreenlitArt,
-    tone: "forest",
   },
   {
     title: "PharmaSense",
@@ -93,7 +93,6 @@ const PROJECTS = [
     tags: ["Mobile", "Claude API"],
     href: "https://github.com/zaidmajkhan/PharmaSense",
     Art: PharmaArt,
-    tone: "sea",
   },
   {
     title: "Supply Chain Ops Copilot",
@@ -102,7 +101,6 @@ const PROJECTS = [
     tags: ["Python", "Claude API", "SQLite", "FastAPI", "PuLP"],
     href: "https://github.com/zaidmajkhan/supply-chain-copilot",
     Art: SupplyArt,
-    tone: "amber",
   },
 ];
 
@@ -110,10 +108,12 @@ export default function Work() {
   return (
     <section id="building" className="block work">
       <div className="wrap">
-        <h2 data-reveal>Selected work</h2>
+        <Head n="02" label="Projects" title="Selected work">
+          Three builds, each with its repo.
+        </Head>
         <div className="stack">
-          {PROJECTS.map(({ Art, ...project }, i) => (
-            <article key={project.title} className={`project ${project.tone}`} style={{ "--i": i }}>
+          {PROJECTS.map(({ Art, ...project }) => (
+            <article key={project.title} className="project" data-reveal>
               <div className="project-copy">
                 <span className="pill">{project.status}</span>
                 <h3>{project.title}</h3>
@@ -123,7 +123,7 @@ export default function Work() {
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
-                <a className="btn gold track-cta" href={project.href} target="_blank" rel="noreferrer" data-track={`Repo ${project.title}`}>
+                <a className="btn line track-cta" href={project.href} target="_blank" rel="noreferrer" data-track={`Repo ${project.title}`}>
                   View repo
                 </a>
               </div>
@@ -132,7 +132,7 @@ export default function Work() {
           ))}
         </div>
         <p className="more">
-          <a className="btn glass track-cta" href={siteConfig.githubUrl} target="_blank" rel="noreferrer" data-track="GitHub Building">
+          <a className="btn line track-cta" href={siteConfig.githubUrl} target="_blank" rel="noreferrer" data-track="GitHub Building">
             More on GitHub
           </a>
         </p>
