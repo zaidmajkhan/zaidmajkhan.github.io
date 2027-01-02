@@ -42,6 +42,29 @@ function Gears() {
   );
 }
 
+const OUTSIDE = ["Basketball", "Colognes", "Reading", "Sports", "Stocks and finance"];
+
+/** One rendered shelf. The labels sit in five columns that line up with the five things on it. */
+function Shelf() {
+  return (
+    <div className="outside">
+      <div className="wrap">
+        <h3>Outside of work</h3>
+      </div>
+      <div className="shelf" tabIndex={0} role="group" aria-label="Things I like outside of work">
+        <div className="shelf-track">
+          <img src="/shots/shelf.webp" alt="A green and brass shelf with a basketball, two cologne bottles, a stack of books, a football, and a small candlestick chart" width="2600" height="867" loading="lazy" decoding="async" />
+          <ul>
+            {OUTSIDE.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function About() {
   return (
     <section id="about" className="about">
@@ -61,6 +84,7 @@ export default function About() {
           </p>
         </div>
       </div>
+      <Shelf />
     </section>
   );
 }

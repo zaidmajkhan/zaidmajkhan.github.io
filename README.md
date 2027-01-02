@@ -8,7 +8,7 @@ Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, sh
 
 - React 19 and Vite 6, plain CSS
 - GSAP ScrollTrigger and Lenis for scroll, Motion for small state changes
-- Archivo, self-hosted
+- STIX Two Text, self-hosted. It is the modern open version of Times New Roman
 
 ## Content
 
@@ -18,7 +18,8 @@ Personal portfolio for **Zaid Khan**, ISEN at Texas A&M (3.8). Research labs, sh
 
 ## How the page works
 
-- The opening, the broken track, and the rocket are 3D scenes rendered in Blender. The opening is a looping video. The other two are frame sequences in `public/film` that `src/components/Film.jsx` plays from scroll position.
+- The scenes are 3D renders made in Blender (`scenes/`). The opening is a looping video, and the broken track is a frame sequence in `public/film` that `src/components/Film.jsx` plays from scroll position.
+- `src/components/Cradle.jsx` is a Newton's cradle with one ball per job. Every degree of swing was rendered, and a small pendulum simulation picks the frame. Drag an end ball to swing it.
 - `src/marbles.js` drops marbles on the name. They collide with a distance map rendered from the same scene (`public/film/hero-*-map.png`).
 - `src/water.js` is the skills pool: a small WebGL2 wave simulation plus one shading pass.
 - Reduced motion shows stills, and every section reads without the effects.

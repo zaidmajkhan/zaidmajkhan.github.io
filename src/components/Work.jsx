@@ -20,10 +20,11 @@ function GapFilm({ alt }) {
   );
 }
 
+/** The story in front, its scene behind. */
 function Entry({ work }) {
   return (
     <article className="job" id={`work-${work.id}`}>
-      <div className="job-picture">
+      <div className="job-back">
         {work.film ? (
           <GapFilm alt={work.alt} />
         ) : (
@@ -31,29 +32,23 @@ function Entry({ work }) {
             {work.phones ? <Phones /> : null}
           </Shot>
         )}
-        <div className="wrap job-title">
-          <p>
+      </div>
+      <div className="wrap job-front">
+        <div className="job-story">
+          <p className="job-kind">
             {work.kind}. <span className={work.status === "In progress" ? "shimmer" : ""}>{work.status}.</span>
           </p>
           <h3>{work.title}</h3>
-          <p>{work.line}</p>
-        </div>
-      </div>
-      <div className="wrap job-facts">
-        <div>
-          <h4>Problem</h4>
-          <p>{work.problem}</p>
-        </div>
-        <div>
-          <h4>What I did</h4>
-          <p>{work.did}</p>
-        </div>
-        <div>
-          <h4>{work.status.startsWith("In progress") ? "Next" : work.status.startsWith("Ongoing") ? "Where it stands" : "Result"}</h4>
-          <p>{work.result}</p>
-        </div>
-        <div className="job-more">
-          <p className="tools">{work.tools}</p>
+          <p className="job-line">{work.line}</p>
+          <dl>
+            {work.story.map(([name, text]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+          {work.tools ? <p className="tools">{work.tools}</p> : null}
           <p className="job-links">
             {work.page ? (
               <a className="btn gloss track-cta" href={work.page} data-track={`Case ${work.title}`}>
@@ -82,7 +77,7 @@ export default function Work() {
     <section id="building" className="work">
       <div className="wrap work-head">
         <Lines lines={["Work"]} />
-        <p>Software, operations, and research. Three of these have full case studies with screens, decisions, and code.</p>
+        <p>Software, operations, and research. The three software projects have full case studies.</p>
       </div>
       {WORK.map((work) => (
         <Entry key={work.id} work={work} />

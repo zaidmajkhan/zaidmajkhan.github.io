@@ -10,11 +10,13 @@ def build(portrait=False):
     
     sweep(M['green'],back=10 if not portrait else 12,width=90,h=44,r=7)
     if not portrait:
-        letters('ZAID',"arch66.ttf",3.72,.95,M['ivory'],M['enamel'],(-.72,0,0),bev=.045,align='RIGHT'); letters('KHAN',"arch66.ttf",3.72,.95,M['ivory'],M['enamel'],(.86,0,0),bev=.045,align='LEFT')
+        for w,x,al in (('ZAID',-.60,'RIGHT'),('KHAN',.80,'LEFT')):
+            o=letters(w,'stix-bold.ttf',3.05,.95,M['ivory'],M['enamel'],(x,0,0),bev=.035,align=al); o.scale.x*=.86; o.scale.y*=1.12
         H=helix(7.3,4.2,1.45,7.9,4.3,3,math.pi/2)
         P=[(18,7.4,9.6),(11.5,6.1,8.5)]+H+[(5.0,5.1,3.98),(3.1,3.9,3.62),(1.5,2.5,3.24),(.5,1.1,2.8),(.16,-.6,2.15),(.1,-2.1,1.42),(-.15,-3.4,.92),(-1.1,-4.5,.74),(-2.3,-5.1,.66),(-2.7,-5.9,.58),(-1.8,-6.5,.51),(.2,-6.35,.44),(2.6,-6.0,.36),(5.6,-5.9,.26),(9,-6.2,.16),(13,-6.9,.08)]
     else:
-        letters('ZAID',"arch66.ttf",3.5,.9,M['ivory'],M['enamel'],(-.25,1.6,3.05),bev=.045); letters('KHAN',"arch66.ttf",3.5,.9,M['ivory'],M['enamel'],(.1,0,0),bev=.045)
+        for w,x,y,z in (('ZAID',-.25,1.6,3.05),('KHAN',.1,0,0)):
+            o=letters(w,'stix-bold.ttf',2.62,.9,M['ivory'],M['enamel'],(x,y,z),bev=.035); o.scale.x*=.84; o.scale.y*=1.14
         box((-.25,1.6,2.95),(6.0,1.3,.2),M['lacq'],bev=.06)
         for x in (-2.9,2.4): cyl((x,1.6,0),(x,1.6,2.9),.09,M['brassd'])
         H=helix(1.3,4.6,1.15,9.9,6.6,3,math.pi/2)

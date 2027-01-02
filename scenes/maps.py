@@ -20,4 +20,4 @@ for port,name,W,H in ((False,'wide',1920,1080),(True,'tall',900,1600)):
     render(f'mask_{name}.png',W//2,H//2,6)
     a=np.asarray(Image.open(f'mask_{name}.png').convert('L'))>100
     d=(edt(~a)-edt(a))*2; k=(480,270) if not port else (270,480)
-    im=Image.fromarray(np.clip(d+128,0,255).astype('uint8')).resize(k,Image.BILINEAR); im.save(f'map_{name}.png')
+    im=Image.fromarray(np.clip(d+128,0,255).astype('uint8')).resize(k,Image.BILINEAR); im.save(f'../../../../../home/user/zaidmajkhan.github.io/public/film/hero-{name}-map.png') if False else im.save(f'map_{name}.png')

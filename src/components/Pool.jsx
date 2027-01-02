@@ -56,7 +56,7 @@ export default function Pool() {
       const time = now / 1000;
       if (!begun) begun = now;
       if (!splashed && now - begun > 250) {
-        /* The ball from the ladder lands here */
+        /* One splash as the pool comes into view */
         splashed = true;
         water.drop(across ? section.clientWidth / 2 : ropes[0] * 0.62, 190, 46, 0.55);
       }

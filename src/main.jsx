@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/archivo/standard.css";
+import "@fontsource-variable/stix-two-text/wght.css";
+import "@fontsource-variable/stix-two-text/wght-italic.css";
 import App from "./App.jsx";
 import "./index.css";
 

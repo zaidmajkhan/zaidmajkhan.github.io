@@ -44,7 +44,7 @@ function Build({ build }) {
         </ul>
       </div>
       <div className="planned">
-        <h2>Next</h2>
+        <h2>Still building</h2>
         <ul>
           {build.next.map((item) => (
             <li key={item}>{item}</li>
