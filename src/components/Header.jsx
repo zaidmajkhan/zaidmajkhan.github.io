@@ -1,116 +1,108 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Director from "./Director.jsx";
+import { Mark } from "./Hero.jsx";
+import { Swap } from "./Text.jsx";
 
 const NAV = [
-  { href: "#about", label: "About" },
-  { href: "#building", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#credentials", label: "Proof" },
-  { href: "#contact", label: "Contact" },
+  ["#building", "Work"],
+  ["#experience", "Experience"],
+  ["#skills", "Skills"],
+  ["#about", "About"],
+  ["#contact", "Contact"],
 ];
 
-export default function Header({ mobileOpen, setMobileOpen }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [overHero, setOverHero] = useState(true);
+/** away: on a case study page, so links lead back to the home page. */
+export default function Header({ away: elsewhere = false }) {
+  const base = elsewhere ? "/" : "";
+  const [open, setOpen] = useState(false);
+  const [away, setAway] = useState(false);
+  const [map, setMap] = useState(false);
+  const [tab, setTab] = useState("");
+  const [solid, setSolid] = useState(false);
+  const openMap = useCallback(() => setMap(true), []);
+  const button = useRef(null);
 
+  /* Underline the section being read, like the tabs in the game */
   useEffect(() => {
+    if (elsewhere) return undefined;
+    const spots = NAV.map(([href]) => document.querySelector(href));
     const onScroll = () => {
-      setScrolled(window.scrollY > 16);
-      const hero = document.getElementById("hero");
-      setOverHero(!!hero && hero.getBoundingClientRect().bottom > 92);
+      const line = window.innerHeight * 0.55;
+      const passed = spots.findLastIndex((spot) => spot?.getBoundingClientRect().top < line);
+      setTab(NAV[passed]?.[0] ?? "");
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [elsewhere]);
+
+  /* Step aside while reading down, come back on the way up */
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > window.innerHeight * 0.9);
+      if (Math.abs(y - last) < 6) return;
+      setAway(y > last && y > window.innerHeight * 0.6);
+      last = y;
     };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const syncChrome = () => {
-      const hero = document.getElementById("hero");
-      const filling = !!hero && hero.getBoundingClientRect().bottom >= window.innerHeight - 2;
-      document.documentElement.classList.toggle("hero-open", filling);
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", "#00160c");
-    };
-    syncChrome();
-    window.addEventListener("scroll", syncChrome, { passive: true });
-    window.addEventListener("resize", syncChrome);
-    return () => {
-      window.removeEventListener("scroll", syncChrome);
-      window.removeEventListener("resize", syncChrome);
-    };
-  }, [overHero]);
+    window.addEventListener("open-map", openMap);
+    return () => window.removeEventListener("open-map", openMap);
+  }, [openMap]);
 
-  const light = overHero && !scrolled && !mobileOpen;
-  const solid = scrolled || mobileOpen || !overHero;
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      button.current.focus();
+    };
+    const onDown = (event) => !event.target.closest(".nav") && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4 ${light ? "is-over-hero" : ""} ${solid ? "is-solid" : ""}`}>
-      <div
-        className={`wrap flex items-center justify-between rounded-2xl px-3 py-2 transition-[background,box-shadow,border-color,backdrop-filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:px-4 ${
-          solid
-            ? "border border-cream/15 bg-[#00160c] shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl"
-            : "border border-transparent bg-transparent shadow-none"
-        }`}
-      >
-        <a
-          href="#hero"
-          className="brand-mark inline-flex min-h-11 min-w-11 items-center justify-center font-display text-[1.7rem] leading-none tracking-[-0.03em] text-cream focus-ring"
-          aria-label="Zaid Khan, back to top"
-        >
-          ZK
-        </a>
-
-        <nav className="nav-pill" aria-label="Primary">
-          {NAV.map((item) => (
-            <a key={item.href} href={item.href} data-nav className="nav-link focus-ring">
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-2 lg:flex">
-          <a
-            href="#contact"
-            className="btn btn-ghost-cream track-cta focus-ring"
-            data-track="Request Resume Header"
-            data-resume-request
-          >
+    <>
+      <header className="nav" data-open={open} data-away={away && !open} data-solid={solid}>
+        <div className="wrap nav-row">
+          <a className="brand" href={elsewhere ? "/" : "#hero"} aria-label={elsewhere ? "Zaid Khan, home" : "Zaid Khan, back to top"}>
+            <Mark />
+            <span>
+              <b>Zaid Khan</b>
+              <small>ISE, Texas A&amp;M</small>
+            </span>
+          </a>
+          <nav aria-label="Primary" id="menu" onClick={() => setOpen(false)}>
+            {NAV.map(([href, label]) => (
+              <a key={href} href={`${base}${href}`} data-tab={tab === href} aria-current={tab === href ? "true" : undefined}>
+                {label}
+              </a>
+            ))}
+            {elsewhere ? null : (
+              <button type="button" className="map-button" onClick={() => setMap(true)}>
+                Star map
+              </button>
+            )}
+          </nav>
+          <a className="btn gloss track-cta" href={elsewhere ? "/#contact" : "#contact"} data-track="Request Resume Header" data-resume-request>
             Request resume
           </a>
-          <a
-            href="#contact"
-            className="btn btn-cream track-cta focus-ring"
-            data-track="Contact Header"
-          >
-            Contact
-          </a>
+          <button ref={button} type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+            <Swap>{open ? "Close" : "Menu"}</Swap>
+          </button>
         </div>
-
-        <button
-          type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-cream/70 text-cream focus-ring lg:hidden"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          <span className="relative block h-3.5 w-5" aria-hidden="true">
-            <span
-              className={`absolute left-0 block h-px w-5 bg-current transition-all duration-200 ease-[cubic-bezier(0.65,0,0.35,1)] ${
-                mobileOpen ? "top-1.5 rotate-[38deg]" : "top-0.5 rotate-0"
-              }`}
-            />
-            <span
-              className={`absolute left-0 block h-px w-5 bg-current transition-all duration-200 ease-[cubic-bezier(0.65,0,0.35,1)] ${
-                mobileOpen ? "bottom-1.5 -rotate-[38deg]" : "bottom-0.5 rotate-0"
-              }`}
-            />
-          </span>
-        </button>
-      </div>
-    </header>
+      </header>
+      {elsewhere ? null : <Director open={map} onOpen={openMap} onClose={() => setMap(false)} />}
+    </>
   );
 }

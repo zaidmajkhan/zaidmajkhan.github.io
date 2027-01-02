@@ -1,8 +1,14 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
+
+const cases = ["greenlit", "pharmasense", "supply-chain-copilot"];
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   base: "/",
+  build: {
+    rollupOptions: {
+      input: ["index.html", ...cases.map((id) => `work/${id}/index.html`)],
+    },
+  },
 });
